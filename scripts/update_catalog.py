@@ -51,6 +51,7 @@ class WikiPageParser(HTMLParser):
         self.in_cell = False
         self.cell_buffer: list[str] = []
         self.cell_links: list[str] = []
+        self.creator_links: list[str] = []
         self.cells: list[dict] = []
         self.rows: list[dict] = []
         self.current_row: list[dict] | None = None
@@ -122,6 +123,16 @@ def code_from_cell(cell: dict) -> str | None:
     return None
 
 
+def extract_expiry_date(cells: list[dict], *, inactive: bool = False) -> str | None:
+    """Return the end date; a lone active-table date is not assumed to be an expiry."""
+    if len(cells) <= 3:
+        return None
+    dates = re.findall(r"\d{4}-\d{2}-\d{2}", cells[3].get("text", ""))
+    if inactive and dates:
+        return dates[-1]
+    return dates[-1] if len(dates) >= 2 else None
+
+
 def parse_wiki_page(html_text: str) -> tuple[list[dict], list[str]]:
     parser = WikiPageParser()
     parser.feed(html_text)
@@ -170,12 +181,7 @@ def main() -> None:
             verified_temp.add(first)
             item = by_code.get(folded)
             previous_status = item.get("status") if item else None
-            expiry = None
-            if len(cells) > 3:
-                dates = re.findall(r"\d{4}-\d{2}-\d{2}", cells[3]["text"])
-                # A single date may be a start/announcement date, not an expiry.
-                if len(dates) >= 2:
-                    expiry = dates[-1]
+            expiry = extract_expiry_date(cells)
             effective_expiry = expiry or (item.get("expiresAt") if item else None)
             status = "expired" if effective_expiry and dt.date.fromisoformat(effective_expiry) < today else "active"
             expiry = effective_expiry
@@ -204,6 +210,9 @@ def main() -> None:
                 was_expired = item.get("status") == "expired"
                 item["category"] = "temporary"
                 item["status"] = "expired"
+                inactive_expiry = extract_expiry_date(cells, inactive=True)
+                if inactive_expiry:
+                    item["expiresAt"] = inactive_expiry
                 item["lastVerifiedAt"] = today_text
                 source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
                 if source not in item["sources"]:
