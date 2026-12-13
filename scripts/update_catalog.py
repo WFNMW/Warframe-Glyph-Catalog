@@ -123,6 +123,12 @@ def code_from_cell(cell: dict) -> str | None:
     return None
 
 
+def is_active_codes_section(section: str) -> bool:
+    """Avoid treating 'inactive codes' as an active section."""
+    normalized = " ".join(section.casefold().split())
+    return "inactive codes" not in normalized and "active codes" in normalized
+
+
 def is_time_limited_active_code(cells: list[dict]) -> bool:
     """A dated active promo is time-limited unless its end is explicitly indefinite."""
     if len(cells) <= 3:
@@ -190,7 +196,7 @@ def main() -> None:
         if "glyph" not in type_text:
             continue
         folded = first.casefold()
-        if "active codes" in section:
+        if is_active_codes_section(section):
             item = by_code.get(folded)
             source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
             time_limited = is_time_limited_active_code(cells)
