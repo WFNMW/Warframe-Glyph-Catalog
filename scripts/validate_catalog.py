@@ -12,7 +12,7 @@ history = json.loads((ROOT / "data/history.json").read_text(encoding="utf-8"))
 
 # Exercise the Wiki parser with a small fixture before relying on live source extraction.
 sys.path.insert(0, str(ROOT / "scripts"))
-from update_catalog import extract_expiry_date, is_time_limited_active_code, parse_wiki_page
+from update_catalog import extract_expiry_date, is_active_codes_section, is_time_limited_active_code, parse_wiki_page
 
 fixture = """
 <h2>Creator Glyphs</h2>
@@ -28,6 +28,9 @@ assert is_time_limited_active_code([{}, {}, {}, {"text": "2026-07-01 to 2027-05-
 assert is_time_limited_active_code([{}, {}, {}, {"text": "2025-12-25"}])
 assert not is_time_limited_active_code([{}, {}, {}, {"text": "2026-10-01 to Indefinite"}])
 assert not is_time_limited_active_code([{}, {}, {}, {"text": ""}])
+assert is_active_codes_section("active codes")
+assert not is_active_codes_section("inactive codes"), "Inactive rows must never enter the active-code branch"
+assert not is_active_codes_section("Archived inactive codes")
 
 assert catalog.get("schemaVersion") == 1
 assert isinstance(catalog.get("records"), list)
