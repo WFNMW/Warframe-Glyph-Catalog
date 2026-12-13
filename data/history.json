@@ -2,6 +2,33 @@
   "schemaVersion": 1,
   "events": [
     {
+      "type": "expiration-audit",
+      "date": "2026-12-13",
+      "description": "Manually rechecked all three temporary entries against the current Warframe Wiki and Digital Extremes announcements. MOVEMBER2026 ended at 01:59 BRT on 2026-12-01; Pride2026 remains listed through 2027-05-31; MISTLETOE2025 remains listed active without an announced end date.",
+      "codes": {
+        "MOVEMBER2026": {
+          "status": "expired",
+          "expiresAt": "2026-12-01",
+          "timezone": "America/Sao_Paulo"
+        },
+        "Pride2026": {
+          "status": "active",
+          "expiresAt": "2027-05-31"
+        },
+        "MISTLETOE2025": {
+          "status": "active",
+          "expiresAt": null
+        }
+      },
+      "sources": [
+        "https://www.warframe.com/pt-br/news/novembro-azul-2026-movember",
+        "https://forums.warframe.com/topic/1530897-movember-2026-faq-megathread/",
+        "https://wiki.warframe.com/w/Promo_Codes",
+        "https://www.warframe.com/pt-br/news/2026-pt-br"
+      ],
+      "totalRecords": 264
+    },
+    {
       "type": "source-attribution",
       "date": "2026-12-13",
       "description": "Added a reference source to every existing catalog record without changing code validity or expiration status.",

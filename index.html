@@ -86,6 +86,13 @@
       text-decoration: none;
       font-size: 0.95rem;
       transition: transform 0.15s, background 0.2s;
+      max-width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: center;
+      justify-content: center;
+      line-height: 1.25;
     }
 
     .official-link:hover {
@@ -100,6 +107,9 @@
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 10px;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .controls-bar {
@@ -164,6 +174,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      max-width: 100%;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -180,6 +192,8 @@
       color: var(--text);
       border: none;
       padding: 10px 4px;
+      min-width: 0;
+      max-width: 100%;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
@@ -196,7 +210,9 @@
       font-size: 0.88rem;
       font-weight: 600;
       padding: 0 6px;
-      white-space: nowrap;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .grid {
@@ -277,15 +293,21 @@
     }
 
     .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
       gap: 8px;
       width: 100%;
+      min-width: 0;
       margin-top: auto;
     }
 
     .btn {
-      flex: 1;
-      padding: 9px 10px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 2.6rem;
+      padding: 9px 8px;
       border: none;
       border-radius: 8px;
       font-size: 0.85rem;
@@ -297,6 +319,11 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+      text-align: center;
+      line-height: 1.25;
     }
 
     .btn:active {
@@ -370,11 +397,10 @@
         font-size: 0.88rem;
       }
       .actions {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
         gap: 6px;
       }
       .btn {
-        width: 100%;
         padding: 8px;
       }
     }
@@ -426,6 +452,7 @@
       color: var(--text);
       font-size: 1.05rem;
       font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
   </style>
@@ -1018,6 +1045,13 @@
         const categoryRecords = filtered.filter(record => category === "expired"
           ? record.category === "temporary" && record.status === "expired"
           : record.category === category && !(record.category === "temporary" && record.status === "expired"));
+        if (category === "temporary") {
+          categoryRecords.sort((a, b) => {
+            const dateA = a.expiresAt ? Date.parse(\`\${a.expiresAt}T00:00:00Z\`) : Number.POSITIVE_INFINITY;
+            const dateB = b.expiresAt ? Date.parse(\`\${b.expiresAt}T00:00:00Z\`) : Number.POSITIVE_INFINITY;
+            return (dateA - dateB) || a.code.localeCompare(b.code, "en", { sensitivity: "base" });
+          });
+        }
         if (!categoryRecords.length) return;
 
         const heading = document.createElement("h2");

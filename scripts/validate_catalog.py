@@ -2,11 +2,28 @@
 """Validate catalog JSON and static-site integration before publication."""
 import json
 import re
+import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 catalog = json.loads((ROOT / "data/glyphs.json").read_text(encoding="utf-8"))
 history = json.loads((ROOT / "data/history.json").read_text(encoding="utf-8"))
+
+# Exercise the Wiki parser with a small fixture before relying on live source extraction.
+sys.path.insert(0, str(ROOT / "scripts"))
+from update_catalog import extract_expiry_date, parse_wiki_page
+
+fixture = """
+<h2>Creator Glyphs</h2>
+<table><tr><td><a href="/promocode?code=FixtureCreator">FixtureCreator</a></td><td>Glyph</td></tr></table>
+"""
+_, fixture_links = parse_wiki_page(fixture)
+assert any("code=FixtureCreator" in link for link in fixture_links), "Creator-section links were not extracted"
+assert extract_expiry_date([{}, {}, {}, {"text": "2025-12-25"}]) is None, "A single active date must not be treated as an expiry"
+assert extract_expiry_date([{}, {}, {}, {"text": "2026-07-01 to 2027-05-31"}]) == "2027-05-31"
+assert extract_expiry_date([{}, {}, {}, {"text": "2026-12-01"}], inactive=True) == "2026-12-01"
+
 assert catalog.get("schemaVersion") == 1
 assert isinstance(catalog.get("records"), list)
 records = catalog["records"]
@@ -22,10 +39,17 @@ for item in records:
     assert isinstance(item.get("sources"), list)
     if item.get("expiresAt") is not None:
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["expiresAt"])
+        date.fromisoformat(item["expiresAt"])
 assert history.get("schemaVersion") == 1 and isinstance(history.get("events"), list)
+pages = []
 for page in ("index.html", "Warframe Glyph Catalog.html"):
-    text = (ROOT / page).read_text(encoding="utf-8")
-    assert "data/glyphs.json" in text, f"{page} does not load the JSON catalog"
-    assert "CATEGORY_LABELS" in text, f"{page} is missing category labels"
+    page_text = (ROOT / page).read_text(encoding="utf-8")
+    pages.append(page_text)
+    assert "data/glyphs.json" in page_text, f"{page} does not load the JSON catalog"
+    assert "CATEGORY_LABELS" in page_text, f"{page} is missing category labels"
+    assert re.search(r"\.actions\s*\{[^}]*display:\s*grid", page_text, re.S), f"{page} does not use adaptive action layout"
+    assert re.search(r"\.btn\s*\{[^}]*min-width:\s*0", page_text, re.S), f"{page} buttons can still overflow narrow cards"
+    assert "categoryRecords.sort" in page_text, f"{page} does not sort temporary codes by expiry"
+assert pages[0] == pages[1], "The two published HTML pages must remain identical"
 assert (ROOT / "data/glyphs.json").is_file()
 print(f"Validated {len(records)} unique glyph codes.")
