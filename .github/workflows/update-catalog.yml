@@ -1,6 +1,12 @@
 name: Update Catalog and Deploy
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/**"
+      - "scripts/**"
+      - ".github/workflows/update-catalog.yml"
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
