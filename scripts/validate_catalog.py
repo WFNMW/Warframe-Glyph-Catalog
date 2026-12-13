@@ -11,7 +11,7 @@ assert catalog.get("schemaVersion") == 1
 assert isinstance(catalog.get("records"), list)
 records = catalog["records"]
 codes = [item.get("code", "").strip() for item in records]
-assert len(records) >= 200, f"Unexpectedly small catalog: {len(records)}"
+assert len(records) >= 264, f"Unexpectedly small catalog: {len(records)}"
 assert all(codes), "Blank code found"
 assert len({code.casefold() for code in codes}) == len(codes), "Duplicate code found"
 allowed_categories = {"temporary", "creator", "community", "unclassified"}
