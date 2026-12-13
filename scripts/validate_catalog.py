@@ -22,8 +22,10 @@ fixture_rows, fixture_links = parse_wiki_page(fixture)
 assert not fixture_rows, "The creator-list fixture should not need table rows"
 assert any("code=FixtureCreator" in link for link in fixture_links), "Creator-list links were not extracted"
 assert extract_expiry_date([{}, {}, {}, {"text": "2025-12-25"}]) is None, "A single active date must not be treated as an expiry"
+assert extract_expiry_date([{}, {}, {}, {"text": "2024-12-18"}], inactive=True) is None, "A single inactive-table date may be a start date, not an expiry"
 assert extract_expiry_date([{}, {}, {}, {"text": "2026-07-01 to 2027-05-31"}]) == "2027-05-31"
-assert extract_expiry_date([{}, {}, {}, {"text": "2026-12-01"}], inactive=True) == "2026-12-01"
+assert extract_expiry_date([{}, {}, {}, {"text": "2025-06-01 to 2026-06-30"}], inactive=True) == "2026-06-30"
+assert extract_expiry_date([{}, {}, {}, {"text": "2026-12-01"}], inactive=True) is None
 assert is_time_limited_active_code([{}, {}, {}, {"text": "2026-07-01 to 2027-05-31"}])
 assert is_time_limited_active_code([{}, {}, {}, {"text": "2025-12-25"}])
 assert not is_time_limited_active_code([{}, {}, {}, {"text": "2026-10-01 to Indefinite"}])
