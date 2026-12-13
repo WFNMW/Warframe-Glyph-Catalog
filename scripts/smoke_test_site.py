@@ -69,9 +69,24 @@ def main() -> None:
                 "status": response.status
             }) if "glyphs.json" in response.url else None)
 
-            # Images are not needed to verify catalog rendering. Abort external Wiki
-            # requests so the test is deterministic and does not depend on image CDN.
-            page.route("https://wiki.warframe.com/**", lambda route: route.abort())
+            # Keep the browser test deterministic without producing failed-resource
+            # console messages: return an empty Wiki image index and a valid 1px SVG.
+            page.route(
+                "https://wiki.warframe.com/api.php**",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body='{"query":{"pages":{}}}',
+                ),
+            )
+            page.route(
+                "https://wiki.warframe.com/images/**",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="image/svg+xml",
+                    body='<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>',
+                ),
+            )
 
             base_url = f"http://127.0.0.1:{server.server_port}/"
             response = page.goto(base_url, wait_until="domcontentloaded")
