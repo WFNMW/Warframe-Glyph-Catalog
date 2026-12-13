@@ -377,6 +377,46 @@
         padding: 8px;
       }
     }
+    .last-updated {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: right;
+    }
+
+    .code-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    .code-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .code-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-hover);
+    }
+
+    .status-active { color: var(--success); }
+    .status-expired { color: #ff8a80; }
+    .status-unknown { color: var(--muted); }
+
     .category-heading {
       grid-column: 1 / -1;
       margin: 18px 0 2px;
@@ -425,6 +465,7 @@
         </select>
       </div>
       <span class="stats" id="stats">264 glyphs</span>
+      <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
     </div>
 
     <main class="grid" id="list"></main>
@@ -664,6 +705,19 @@
       ja: { temporary: "期間限定プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", unclassified: "未分類" }
     };
 
+    const CATALOG_UI_LABELS = {
+      en: { lastChecked: "Last checked", notChecked: "Not checked yet", active: "Listed active", expired: "Expired", unknown: "Validity unknown", expires: "Expires", noExpiry: "Expiration not announced", source: "Source" },
+      zh: { lastChecked: "上次检查", notChecked: "尚未检查", active: "标记为有效", expired: "已过期", unknown: "有效性未知", expires: "到期", noExpiry: "未公布到期时间", source: "来源" },
+      hi: { lastChecked: "अंतिम जाँच", notChecked: "अभी जाँच नहीं हुई", active: "सक्रिय सूची में", expired: "समाप्त", unknown: "वैधता अज्ञात", expires: "समाप्ति", noExpiry: "समाप्ति की तारीख घोषित नहीं", source: "स्रोत" },
+      es: { lastChecked: "Última revisión", notChecked: "Aún no revisado", active: "Listado como activo", expired: "Caducado", unknown: "Validez desconocida", expires: "Caduca", noExpiry: "Sin fecha de caducidad anunciada", source: "Fuente" },
+      fr: { lastChecked: "Dernière vérification", notChecked: "Pas encore vérifié", active: "Indiqué comme actif", expired: "Expiré", unknown: "Validité inconnue", expires: "Expire le", noExpiry: "Aucune date d'expiration annoncée", source: "Source" },
+      ar: { lastChecked: "آخر تحقق", notChecked: "لم يتم التحقق بعد", active: "مدرج كنشط", expired: "منتهي الصلاحية", unknown: "الصلاحية غير معروفة", expires: "ينتهي في", noExpiry: "لم يُعلن عن تاريخ انتهاء", source: "المصدر" },
+      bn: { lastChecked: "সর্বশেষ পরীক্ষা", notChecked: "এখনও পরীক্ষা করা হয়নি", active: "সক্রিয় হিসেবে তালিকাভুক্ত", expired: "মেয়াদ শেষ", unknown: "বৈধতা অজানা", expires: "মেয়াদ শেষ", noExpiry: "মেয়াদ শেষের তারিখ ঘোষণা করা হয়নি", source: "উৎস" },
+      pt: { lastChecked: "Última verificação", notChecked: "Ainda não verificado", active: "Listado como ativo", expired: "Expirado", unknown: "Validade desconhecida", expires: "Expira em", noExpiry: "Expiração não anunciada", source: "Fonte" },
+      ru: { lastChecked: "Последняя проверка", notChecked: "Ещё не проверялось", active: "Указан как активный", expired: "Истёк", unknown: "Срок действия неизвестен", expires: "Истекает", noExpiry: "Дата окончания не объявлена", source: "Источник" },
+      ja: { lastChecked: "最終確認", notChecked: "未確認", active: "有効として掲載", expired: "期限切れ", unknown: "有効性不明", expires: "有効期限", noExpiry: "終了日は未発表", source: "出典" }
+    };
+
     const LANG_KEY = "wf_glyph_lang_v2";
     let currentLang = "en";
     try {
@@ -680,6 +734,7 @@
     // All 264 glyph codes sorted alphabetically
     let GLYPH_RECORDS = [];
     let GLYPH_CODES = [];
+    let catalogLastCheckedAt = null;
 
     async function loadGlyphCatalog() {
       const response = await fetch('./data/glyphs.json', { cache: 'no-store' });
@@ -697,6 +752,7 @@
       }
       GLYPH_RECORDS = records.slice().sort((a, b) => a.code.localeCompare(b.code, 'en', { sensitivity: 'base' }));
       GLYPH_CODES = GLYPH_RECORDS.map(item => item.code);
+      catalogLastCheckedAt = data.lastCheckedAt || null;
     }
 
     const WIKI_OVERRIDES = {
@@ -891,6 +947,7 @@
     const clearBtn = document.getElementById("clearSearch");
     const statsEl = document.getElementById("stats");
     const langSelect = document.getElementById("langSelect");
+    const lastUpdatedEl = document.getElementById("lastUpdated");
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -923,6 +980,12 @@
       document.getElementById("t-footer1").textContent = dict.footer1;
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
+      updateLastChecked();
+    }
+
+    function updateLastChecked() {
+      const labels = CATALOG_UI_LABELS[currentLang] || CATALOG_UI_LABELS.en;
+      lastUpdatedEl.textContent = `${labels.lastChecked}: ${catalogLastCheckedAt || labels.notChecked}`;
     }
 
     function render(filter = searchEl.value) {
@@ -981,6 +1044,32 @@
               <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener">${escapeHtml(dict.redeem)}</a>
             </div>
           `;
+
+          const meta = document.createElement("div");
+          meta.className = "code-meta";
+          const labels = CATALOG_UI_LABELS[currentLang] || CATALOG_UI_LABELS.en;
+          if (record.category === "temporary") {
+            const status = document.createElement("span");
+            status.className = `status-pill status-${record.status || "unknown"}`;
+            status.textContent = labels[record.status] || labels.unknown;
+            meta.appendChild(status);
+
+            const expiry = document.createElement("span");
+            expiry.textContent = record.expiresAt
+              ? `${labels.expires}: ${record.expiresAt}`
+              : labels.noExpiry;
+            meta.appendChild(expiry);
+          }
+          (record.sources || []).forEach(source => {
+            if (!source || typeof source.url !== "string" || !source.url.startsWith("https://")) return;
+            const link = document.createElement("a");
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = source.name || labels.source;
+            meta.appendChild(link);
+          });
+          if (meta.childNodes.length) card.querySelector(".actions").before(meta);
 
           const copyBtn = card.querySelector(".copy-btn");
           copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
@@ -1054,7 +1143,7 @@
 
     applyStaticTranslations();
     getWikiGlyphIndex();
-    loadGlyphCatalog().then(() => render()).catch((error) => {
+    loadGlyphCatalog().then(() => { updateLastChecked(); render(); }).catch((error) => {
       console.error('Unable to load glyph catalog:', error);
       listEl.innerHTML = '<div class="empty-state">Unable to load the catalog. Please refresh the page later.</div>';
       statsEl.textContent = 'Catalog unavailable';
