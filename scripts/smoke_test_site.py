@@ -26,6 +26,32 @@ COPY_LABELS = {
     "ru": "Копировать",
     "ja": "コピー",
 }
+
+NAV_CATEGORY_LABELS = {
+    "en": "Categories",
+    "zh": "分类",
+    "hi": "श्रेणियाँ",
+    "es": "Categorías",
+    "fr": "Catégories",
+    "ar": "الفئات",
+    "bn": "বিভাগ",
+    "pt": "Categorias",
+    "ru": "Категории",
+    "ja": "カテゴリー",
+}
+BACK_TO_TOP_LABELS = {
+    "en": "Back to top",
+    "zh": "返回顶部",
+    "hi": "ऊपर जाएँ",
+    "es": "Volver arriba",
+    "fr": "Retour en haut",
+    "ar": "العودة إلى الأعلى",
+    "bn": "উপরে ফিরে যান",
+    "pt": "Voltar ao topo",
+    "ru": "Наверх",
+    "ja": "トップへ戻る",
+}
+
 REDEEM_LABELS = {
     "en": "Redeem",
     "zh": "兑换",
@@ -136,6 +162,9 @@ def main() -> None:
                 assert actual_redeem == REDEEM_LABELS[language], (
                     f"{language}: redeem label mismatch: {actual_redeem!r}"
                 )
+                assert page.locator("#categoryNavLabel").inner_text().strip() == NAV_CATEGORY_LABELS[language]
+                assert page.locator("#categoryNav").get_attribute("aria-label") == NAV_CATEGORY_LABELS[language]
+                assert page.locator("#backToTop").get_attribute("aria-label") == BACK_TO_TOP_LABELS[language]
 
                 for width in (1440, 375, 320):
                     page.set_viewport_size({"width": width, "height": 900})
@@ -143,7 +172,7 @@ def main() -> None:
                     metrics = page.evaluate("""() => {
                       const viewport = window.innerWidth;
                       const overflow = [...document.querySelectorAll(
-                        '.official-link, .info-pill, .controls-bar, .card, .btn'
+                        '.official-link, .info-pill, .controls-bar, .category-nav, .category-nav-button, .category-nav-select, .card, .btn, .back-to-top'
                       )].filter(element => {
                         const rect = element.getBoundingClientRect();
                         return rect.left < -1 || rect.right > viewport + 1;
@@ -170,16 +199,47 @@ def main() -> None:
             assert not console_errors, f"Browser console errors: {console_errors}"
             assert not failed_requests, f"Failed network requests: {failed_requests}"
 
+            # Desktop category shortcuts scroll to the matching section.
+            assert page.locator("#categoryNavButtons .category-nav-button").count() >= 3
+            creator_button = page.locator('#categoryNavButtons .category-nav-button[data-target-id="category-creator"]')
+            assert creator_button.count() == 1, "Creator category shortcut is missing"
+            creator_button.click()
+            page.wait_for_function(
+                "document.querySelector('#category-creator') && document.querySelector('#category-creator').getBoundingClientRect().top <= 240"
+            )
+            assert creator_button.get_attribute("aria-current") == "location"
+
+            # The floating top button appears only after scrolling and returns to the top.
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            page.wait_for_function("document.querySelector('#backToTop').classList.contains('is-visible')")
+            assert page.locator("#backToTop").is_visible()
+            page.locator("#backToTop").click()
+            page.wait_for_function("window.scrollY < 10")
+            assert not page.locator("#backToTop").is_visible()
+
             # Verify the search field still filters after changing languages.
             page.locator("#search").fill("Pride2026")
             assert page.locator("#list article.card").count() == 1, (
                 "Search did not filter the catalog"
             )
+            assert page.locator("#categoryNavButtons .category-nav-button").count() == 1
+
+            # Mobile uses a compact category selector instead of a row of buttons.
+            page.set_viewport_size({"width": 375, "height": 900})
+            page.locator("#search").fill("")
+            mobile_select = page.locator("#categoryNavSelect")
+            assert mobile_select.is_visible(), "Mobile category selector is not visible"
+            assert not page.locator("#categoryNavButtons").is_visible()
+            mobile_select.select_option("category-community")
+            page.wait_for_function(
+                "document.querySelector('#category-community') && document.querySelector('#category-community').getBoundingClientRect().top <= 260"
+            )
+            assert mobile_select.input_value() == "category-community"
 
             browser.close()
             print(
                 f"Browser smoke test passed: {EXPECTED_COUNT} cards, 10 languages, "
-                "desktop 1440px and mobile 375px/320px, search, no JS errors."
+                "category navigation, back-to-top, desktop 1440px and mobile 375px/320px, search, no JS errors."
             )
     finally:
         server.shutdown()
