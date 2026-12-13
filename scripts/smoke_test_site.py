@@ -199,6 +199,9 @@ def main() -> None:
             assert not console_errors, f"Browser console errors: {console_errors}"
             assert not failed_requests, f"Failed network requests: {failed_requests}"
 
+            # Reset the viewport after the translation/responsive matrix.
+            page.set_viewport_size({"width": 1440, "height": 1000})
+
             # Desktop category shortcuts scroll to the matching section.
             assert page.locator("#categoryNavButtons .category-nav-button").count() >= 3
             creator_button = page.locator('#categoryNavButtons .category-nav-button[data-target-id="category-creator"]')
