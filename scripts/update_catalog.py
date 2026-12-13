@@ -66,10 +66,14 @@ class WikiPageParser(HTMLParser):
             self.in_cell = True
             self.cell_buffer = []
             self.cell_links = []
-        elif tag == "a" and self.in_cell:
+        elif tag == "a":
             href = attrs_dict.get("href")
             if href:
-                self.cell_links.append(urllib.parse.urljoin("https://wiki.warframe.com", href))
+                full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
+                if "creator glyph" in self.heading:
+                    self.creator_links.append(full_url)
+                if self.in_cell:
+                    self.cell_links.append(full_url)
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"h2", "h3", "h4"} and self.in_heading:
@@ -118,10 +122,10 @@ def code_from_cell(cell: dict) -> str | None:
     return None
 
 
-def parse_wiki_table(html_text: str) -> list[dict]:
+def parse_wiki_page(html_text: str) -> tuple[list[dict], list[str]]:
     parser = WikiPageParser()
     parser.feed(html_text)
-    return parser.rows
+    return parser.rows, parser.creator_links
 
 
 def source_record(name: str, url: str) -> dict:
@@ -140,8 +144,8 @@ def main() -> None:
     if len(by_code) != len(records) or len(records) < 200:
         raise RuntimeError("Existing catalog failed safety checks; refusing to update.")
 
-    promo_rows = parse_wiki_table(fetch_page("Promo_Codes"))
-    glyph_rows = parse_wiki_table(fetch_page("Glyph"))
+    promo_rows, _ = parse_wiki_page(fetch_page("Promo_Codes"))
+    glyph_rows, creator_page_links = parse_wiki_page(fetch_page("Glyph"))
     if not promo_rows or not glyph_rows:
         raise RuntimeError("One or more source pages returned no usable tables.")
 
@@ -168,7 +172,8 @@ def main() -> None:
             expiry = None
             if len(cells) > 3:
                 dates = re.findall(r"\d{4}-\d{2}-\d{2}", cells[3]["text"])
-                if dates:
+                # A single date may be a start/announcement date, not an expiry.
+                if len(dates) >= 2:
                     expiry = dates[-1]
             status = "expired" if expiry and dt.date.fromisoformat(expiry) < today else "active"
             if item is None:
@@ -188,17 +193,20 @@ def main() -> None:
             source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
             if source not in item["sources"]:
                 item["sources"].append(source)
-            if status == "expired":
+            if status == "expired" and item.get("_previousStatus") != "expired":
                 expirations.append(first)
+            item.pop("_previousStatus", None)
         elif "inactive codes" in section:
             item = by_code.get(folded)
             if item is not None:
+                was_expired = item.get("status") == "expired"
                 item["status"] = "expired"
                 item["lastVerifiedAt"] = today_text
                 source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
                 if source not in item["sources"]:
                     item["sources"].append(source)
-                expirations.append(first)
+                if not was_expired:
+                    expirations.append(first)
 
     # Creator links are read only from the Creator Glyphs section.
     for row in glyph_rows:
@@ -211,6 +219,11 @@ def main() -> None:
                 candidates.append(text_candidate)
             for candidate in filter(None, candidates):
                 verified_creator.add(candidate)
+
+    for link in creator_page_links:
+        candidate = code_from_link(link)
+        if candidate:
+            verified_creator.add(candidate)
 
     # A source-format change must not silently publish an empty/partial refresh.
     if not verified_temp or not verified_creator:
