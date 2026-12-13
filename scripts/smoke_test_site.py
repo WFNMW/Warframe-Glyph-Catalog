@@ -162,7 +162,7 @@ def main() -> None:
                 assert actual_redeem == REDEEM_LABELS[language], (
                     f"{language}: redeem label mismatch: {actual_redeem!r}"
                 )
-                assert page.locator("#categoryNavLabel").inner_text().strip() == NAV_CATEGORY_LABELS[language]
+                assert page.locator("#categoryNavLabel").text_content().strip() == NAV_CATEGORY_LABELS[language]
                 assert page.locator("#categoryNav").get_attribute("aria-label") == NAV_CATEGORY_LABELS[language]
                 assert page.locator("#backToTop").get_attribute("aria-label") == BACK_TO_TOP_LABELS[language]
 
