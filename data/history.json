@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "events": [
     {
+      "type": "source-attribution",
+      "date": "2026-12-13",
+      "description": "Added a reference source to every existing catalog record without changing code validity or expiration status.",
+      "totalRecords": 264
+    },
+    {
       "type": "migration",
       "date": "2026-12-13",
       "description": "Moved the existing 264 glyph codes into structured JSON records. Categories are provisional; validity remains unknown until checked against sources.",
