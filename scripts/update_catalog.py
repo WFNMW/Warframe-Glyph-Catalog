@@ -206,6 +206,9 @@ def main() -> None:
             continue
         for cell in row["cells"]:
             candidates = [code_from_link(link) for link in cell["links"]]
+            text_candidate = cell["text"].strip()
+            if CODE_RE.fullmatch(text_candidate):
+                candidates.append(text_candidate)
             for candidate in filter(None, candidates):
                 verified_creator.add(candidate)
 
