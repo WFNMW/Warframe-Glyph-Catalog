@@ -1,6 +1,8 @@
 name: Validate Catalog
 
 on:
+  push:
+    branches: ["implementation/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
