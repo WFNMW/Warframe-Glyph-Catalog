@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T22:22:30+00:00",
+  "generatedAt": "2026-12-13T22:23:59+00:00",
   "lastCheckedAt": "2026-12-13",
   "records": [
     {
       "code": "1999-QUINCY",
       "category": "temporary",
-      "status": "active",
-      "expiresAt": null,
+      "status": "expired",
+      "expiresAt": "2024-12-18",
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -20,8 +20,8 @@
     {
       "code": "1999-VOICEPLAY",
       "category": "temporary",
-      "status": "active",
-      "expiresAt": null,
+      "status": "expired",
+      "expiresAt": "2024-12-18",
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -928,8 +928,8 @@
     {
       "code": "CONQUERA2024",
       "category": "temporary",
-      "status": "active",
-      "expiresAt": null,
+      "status": "expired",
+      "expiresAt": "2024-10-01",
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -1605,8 +1605,8 @@
     },
     {
       "code": "FalseProfit",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -1903,8 +1903,8 @@
     },
     {
       "code": "GuardianCon2018",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -1971,8 +1971,8 @@
     },
     {
       "code": "HOD-Triburos",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -2481,8 +2481,8 @@
     },
     {
       "code": "LaborOfLove",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -2549,8 +2549,8 @@
     },
     {
       "code": "Leyzar-dlp",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -3113,8 +3113,8 @@
     },
     {
       "code": "NineYear22",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -3426,8 +3426,8 @@
     {
       "code": "Pride2022",
       "category": "temporary",
-      "status": "active",
-      "expiresAt": null,
+      "status": "expired",
+      "expiresAt": "2022-12-31",
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -3607,8 +3607,8 @@
     },
     {
       "code": "QTCC10kBundle",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -3635,8 +3635,8 @@
     },
     {
       "code": "QTCC5kReward",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -4511,8 +4511,8 @@
     },
     {
       "code": "TheDeadHaveDebts",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -4701,8 +4701,8 @@
     },
     {
       "code": "Tweet4Tenno",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {
@@ -5069,8 +5069,8 @@
     },
     {
       "code": "WarWithin",
-      "category": "unclassified",
-      "status": "active",
+      "category": "temporary",
+      "status": "expired",
       "expiresAt": null,
       "sources": [
         {

@@ -8,6 +8,33 @@
         "https://wiki.warframe.com/w/Promo_Codes",
         "https://wiki.warframe.com/w/Glyph"
       ],
+      "added": [],
+      "markedExpired": [
+        "1999-QUINCY",
+        "1999-VOICEPLAY",
+        "CONQUERA2024",
+        "FalseProfit",
+        "GuardianCon2018",
+        "HOD-Triburos",
+        "LaborOfLove",
+        "Leyzar-dlp",
+        "NineYear22",
+        "Pride2022",
+        "QTCC10kBundle",
+        "QTCC5kReward",
+        "TheDeadHaveDebts",
+        "Tweet4Tenno",
+        "WarWithin"
+      ],
+      "totalRecords": 306
+    },
+    {
+      "type": "automatic-check",
+      "date": "2026-12-13",
+      "sources": [
+        "https://wiki.warframe.com/w/Promo_Codes",
+        "https://wiki.warframe.com/w/Glyph"
+      ],
       "added": [
         "1999-QUINCY",
         "1999-VOICEPLAY",
