@@ -693,16 +693,16 @@
     };
 
     const CATEGORY_LABELS = {
-      en: { temporary: "Temporary Promo Codes", creator: "Content Creator Glyphs", community: "Community Glyphs", unclassified: "Needs Classification" },
-      zh: { temporary: "限时促销代码", creator: "内容创作者浮印", community: "社区浮印", unclassified: "待分类" },
-      hi: { temporary: "अस्थायी प्रोमो कोड", creator: "कंटेंट क्रिएटर ग्लिफ़", community: "समुदाय ग्लिफ़", unclassified: "वर्गीकरण बाकी" },
-      es: { temporary: "Códigos promocionales temporales", creator: "Glifos de creadores", community: "Glifos de la comunidad", unclassified: "Pendientes de clasificar" },
-      fr: { temporary: "Codes promotionnels temporaires", creator: "Glyphes de créateurs", community: "Glyphes communautaires", unclassified: "À classer" },
-      ar: { temporary: "أكواد ترويجية مؤقتة", creator: "رموز منشئي المحتوى", community: "رموز المجتمع", unclassified: "بانتظار التصنيف" },
-      bn: { temporary: "অস্থায়ী প্রোমো কোড", creator: "কনটেন্ট ক্রিয়েটর গ্লিফ", community: "কমিউনিটি গ্লিফ", unclassified: "শ্রেণিবিন্যাস বাকি" },
-      pt: { temporary: "Códigos promocionais temporários", creator: "Glifos de criadores de conteúdo", community: "Glifos da comunidade", unclassified: "Aguardando classificação" },
-      ru: { temporary: "Временные промокоды", creator: "Глифы авторов контента", community: "Глифы сообщества", unclassified: "Ожидает классификации" },
-      ja: { temporary: "期間限定プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", unclassified: "未分類" }
+      en: { temporary: "Temporary Promo Codes", creator: "Content Creator Glyphs", community: "Community Glyphs", unclassified: "Needs Classification", expired: "Expired Promo Codes" },
+      zh: { temporary: "限时促销代码", creator: "内容创作者浮印", community: "社区浮印", unclassified: "待分类", expired: "已过期的促销代码" },
+      hi: { temporary: "अस्थायी प्रोमो कोड", creator: "कंटेंट क्रिएटर ग्लिफ़", community: "समुदाय ग्लिफ़", unclassified: "वर्गीकरण बाकी", expired: "समाप्त प्रोमो कोड" },
+      es: { temporary: "Códigos promocionales temporales", creator: "Glifos de creadores", community: "Glifos de la comunidad", unclassified: "Pendientes de clasificar", expired: "Códigos promocionales caducados" },
+      fr: { temporary: "Codes promotionnels temporaires", creator: "Glyphes de créateurs", community: "Glyphes communautaires", unclassified: "À classer", expired: "Codes promotionnels expirés" },
+      ar: { temporary: "أكواد ترويجية مؤقتة", creator: "رموز منشئي المحتوى", community: "رموز المجتمع", unclassified: "بانتظار التصنيف", expired: "أكواد ترويجية منتهية" },
+      bn: { temporary: "অস্থায়ী প্রোমো কোড", creator: "কনটেন্ট ক্রিয়েটর গ্লিফ", community: "কমিউনিটি গ্লিফ", unclassified: "শ্রেণিবিন্যাস বাকি", expired: "মেয়াদোত্তীর্ণ প্রোমো কোড" },
+      pt: { temporary: "Códigos promocionais temporários", creator: "Glifos de criadores de conteúdo", community: "Glifos da comunidade", unclassified: "Aguardando classificação", expired: "Códigos promocionais expirados" },
+      ru: { temporary: "Временные промокоды", creator: "Глифы авторов контента", community: "Глифы сообщества", unclassified: "Ожидает классификации", expired: "Истёкшие промокоды" },
+      ja: { temporary: "期間限定プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", unclassified: "未分類", expired: "期限切れのプロモコード" }
     };
 
     const CATALOG_UI_LABELS = {
@@ -747,7 +747,7 @@
       const codes = records.map(item => item && typeof item.code === 'string' ? item.code.trim() : '');
       const normalized = codes.map(code => code.toLowerCase());
       const validCategories = new Set(['temporary', 'creator', 'community', 'unclassified']);
-      if (codes.length !== 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length || records.some(item => !validCategories.has(item.category))) {
+      if (codes.length < 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length || records.some(item => !validCategories.has(item.category))) {
         throw new Error('Catalog validation failed.');
       }
       GLYPH_RECORDS = records.slice().sort((a, b) => a.code.localeCompare(b.code, 'en', { sensitivity: 'base' }));
@@ -972,12 +972,12 @@
       document.documentElement.dir = dict.dir || "ltr";
       document.title = dict.docTitle;
       document.getElementById("t-title").textContent = dict.title;
-      document.getElementById("t-subtitle").textContent = dict.subtitle;
+      document.getElementById("t-subtitle").textContent = dict.subtitle.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
       document.getElementById("t-official").textContent = dict.official;
       document.getElementById("t-pill").textContent = dict.pill;
       searchEl.placeholder = dict.searchPlaceholder;
       clearBtn.title = dict.clearTitle;
-      document.getElementById("t-footer1").textContent = dict.footer1;
+      document.getElementById("t-footer1").textContent = dict.footer1.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
       updateLastChecked();
@@ -1011,10 +1011,12 @@
       }
 
       const fragment = document.createDocumentFragment();
-      const categoryOrder = ["temporary", "creator", "community", "unclassified"];
+      const categoryOrder = ["temporary", "creator", "community", "unclassified", "expired"];
 
       categoryOrder.forEach(category => {
-        const categoryRecords = filtered.filter(record => record.category === category);
+        const categoryRecords = filtered.filter(record => category === "expired"
+          ? record.category === "temporary" && record.status === "expired"
+          : record.category === category && !(record.category === "temporary" && record.status === "expired"));
         if (!categoryRecords.length) return;
 
         const heading = document.createElement("h2");
@@ -1143,7 +1145,7 @@
 
     applyStaticTranslations();
     getWikiGlyphIndex();
-    loadGlyphCatalog().then(() => { updateLastChecked(); render(); }).catch((error) => {
+    loadGlyphCatalog().then(() => { applyStaticTranslations(); render(); }).catch((error) => {
       console.error('Unable to load glyph catalog:', error);
       listEl.innerHTML = '<div class="empty-state">Unable to load the catalog. Please refresh the page later.</div>';
       statsEl.textContent = 'Catalog unavailable';
