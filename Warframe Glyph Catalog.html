@@ -1267,7 +1267,7 @@
         if (!headings.length) return;
         let current = headings[0];
         headings.forEach(heading => {
-          if (heading.getBoundingClientRect().top <= 200) current = heading;
+          if (heading.getBoundingClientRect().top <= 250) current = heading;
         });
         setActiveCategory(current.id);
       };
