@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "events": [
     {
+      "type": "automatic-check",
+      "date": "2026-12-13",
+      "sources": [
+        "https://wiki.warframe.com/w/Promo_Codes",
+        "https://wiki.warframe.com/w/Glyph"
+      ],
+      "added": [],
+      "markedExpired": [],
+      "totalRecords": 306
+    },
+    {
       "type": "expiry-date-clarification",
       "date": "2026-12-13",
       "description": "Corrected the interpretation of the Wiki's 'Dates Active' column: a single date is not treated as an expiration, even in the Inactive Codes table, because it may be the start/announcement date. Only ranges provide a confirmed end date; MOVEMBER2026 retains its separately confirmed Digital Extremes expiration. These codes remain expired based on the Wiki's Inactive Codes section, but their exact expiration dates are unknown.",
