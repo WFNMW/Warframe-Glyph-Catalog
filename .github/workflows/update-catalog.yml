@@ -1,0 +1,70 @@
+name: Update Catalog and Deploy
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: catalog-update-and-pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate current catalog
+        run: python scripts/validate_catalog.py
+
+      - name: Refresh catalog from public Wiki sources
+        run: python scripts/update_catalog.py
+
+      - name: Validate refreshed catalog
+        run: python scripts/validate_catalog.py
+
+      - name: Commit catalog changes
+        run: |
+          if ! git diff --quiet -- data/glyphs.json data/history.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/glyphs.json data/history.json
+            git commit -m "chore: refresh Warframe glyph catalog"
+            git push origin main
+          else
+            echo "No catalog changes to commit."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

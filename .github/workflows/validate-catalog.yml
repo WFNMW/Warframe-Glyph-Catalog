@@ -1,0 +1,31 @@
+name: Validate Catalog
+
+on:
+  push:
+    branches: ["implementation/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile scripts/update_catalog.py scripts/validate_catalog.py
+      - name: Validate committed data
+        run: python scripts/validate_catalog.py
+      - name: Test live source extraction
+        run: python scripts/update_catalog.py
+      - name: Validate refreshed data
+        run: python scripts/validate_catalog.py

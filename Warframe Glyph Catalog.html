@@ -377,6 +377,56 @@
         padding: 8px;
       }
     }
+    .last-updated {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: right;
+    }
+
+    .code-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    .code-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .code-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-hover);
+    }
+
+    .status-active { color: var(--success); }
+    .status-expired { color: #ff8a80; }
+    .status-unknown { color: var(--muted); }
+
+    .category-heading {
+      grid-column: 1 / -1;
+      margin: 18px 0 2px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
@@ -415,6 +465,7 @@
         </select>
       </div>
       <span class="stats" id="stats">264 glyphs</span>
+      <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
     </div>
 
     <main class="grid" id="list"></main>
@@ -641,6 +692,32 @@
       }
     };
 
+    const CATEGORY_LABELS = {
+      en: { temporary: "Temporary Promo Codes", creator: "Content Creator Glyphs", community: "Community Glyphs", unclassified: "Needs Classification", expired: "Expired Promo Codes" },
+      zh: { temporary: "限时促销代码", creator: "内容创作者浮印", community: "社区浮印", unclassified: "待分类", expired: "已过期的促销代码" },
+      hi: { temporary: "अस्थायी प्रोमो कोड", creator: "कंटेंट क्रिएटर ग्लिफ़", community: "समुदाय ग्लिफ़", unclassified: "वर्गीकरण बाकी", expired: "समाप्त प्रोमो कोड" },
+      es: { temporary: "Códigos promocionales temporales", creator: "Glifos de creadores", community: "Glifos de la comunidad", unclassified: "Pendientes de clasificar", expired: "Códigos promocionales caducados" },
+      fr: { temporary: "Codes promotionnels temporaires", creator: "Glyphes de créateurs", community: "Glyphes communautaires", unclassified: "À classer", expired: "Codes promotionnels expirés" },
+      ar: { temporary: "أكواد ترويجية مؤقتة", creator: "رموز منشئي المحتوى", community: "رموز المجتمع", unclassified: "بانتظار التصنيف", expired: "أكواد ترويجية منتهية" },
+      bn: { temporary: "অস্থায়ী প্রোমো কোড", creator: "কনটেন্ট ক্রিয়েটর গ্লিফ", community: "কমিউনিটি গ্লিফ", unclassified: "শ্রেণিবিন্যাস বাকি", expired: "মেয়াদোত্তীর্ণ প্রোমো কোড" },
+      pt: { temporary: "Códigos promocionais temporários", creator: "Glifos de criadores de conteúdo", community: "Glifos da comunidade", unclassified: "Aguardando classificação", expired: "Códigos promocionais expirados" },
+      ru: { temporary: "Временные промокоды", creator: "Глифы авторов контента", community: "Глифы сообщества", unclassified: "Ожидает классификации", expired: "Истёкшие промокоды" },
+      ja: { temporary: "期間限定プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", unclassified: "未分類", expired: "期限切れのプロモコード" }
+    };
+
+    const CATALOG_UI_LABELS = {
+      en: { lastChecked: "Last checked", notChecked: "Not checked yet", active: "Listed active", expired: "Expired", unknown: "Validity unknown", expires: "Expires", noExpiry: "Expiration not announced", source: "Source" },
+      zh: { lastChecked: "上次检查", notChecked: "尚未检查", active: "标记为有效", expired: "已过期", unknown: "有效性未知", expires: "到期", noExpiry: "未公布到期时间", source: "来源" },
+      hi: { lastChecked: "अंतिम जाँच", notChecked: "अभी जाँच नहीं हुई", active: "सक्रिय सूची में", expired: "समाप्त", unknown: "वैधता अज्ञात", expires: "समाप्ति", noExpiry: "समाप्ति की तारीख घोषित नहीं", source: "स्रोत" },
+      es: { lastChecked: "Última revisión", notChecked: "Aún no revisado", active: "Listado como activo", expired: "Caducado", unknown: "Validez desconocida", expires: "Caduca", noExpiry: "Sin fecha de caducidad anunciada", source: "Fuente" },
+      fr: { lastChecked: "Dernière vérification", notChecked: "Pas encore vérifié", active: "Indiqué comme actif", expired: "Expiré", unknown: "Validité inconnue", expires: "Expire le", noExpiry: "Aucune date d'expiration annoncée", source: "Source" },
+      ar: { lastChecked: "آخر تحقق", notChecked: "لم يتم التحقق بعد", active: "مدرج كنشط", expired: "منتهي الصلاحية", unknown: "الصلاحية غير معروفة", expires: "ينتهي في", noExpiry: "لم يُعلن عن تاريخ انتهاء", source: "المصدر" },
+      bn: { lastChecked: "সর্বশেষ পরীক্ষা", notChecked: "এখনও পরীক্ষা করা হয়নি", active: "সক্রিয় হিসেবে তালিকাভুক্ত", expired: "মেয়াদ শেষ", unknown: "বৈধতা অজানা", expires: "মেয়াদ শেষ", noExpiry: "মেয়াদ শেষের তারিখ ঘোষণা করা হয়নি", source: "উৎস" },
+      pt: { lastChecked: "Última verificação", notChecked: "Ainda não verificado", active: "Listado como ativo", expired: "Expirado", unknown: "Validade desconhecida", expires: "Expira em", noExpiry: "Expiração não anunciada", source: "Fonte" },
+      ru: { lastChecked: "Последняя проверка", notChecked: "Ещё не проверялось", active: "Указан как активный", expired: "Истёк", unknown: "Срок действия неизвестен", expires: "Истекает", noExpiry: "Дата окончания не объявлена", source: "Источник" },
+      ja: { lastChecked: "最終確認", notChecked: "未確認", active: "有効として掲載", expired: "期限切れ", unknown: "有効性不明", expires: "有効期限", noExpiry: "終了日は未発表", source: "出典" }
+    };
+
     const LANG_KEY = "wf_glyph_lang_v2";
     let currentLang = "en";
     try {
@@ -655,61 +732,28 @@
     }
 
     // All 264 glyph codes sorted alphabetically
-    const GLYPH_CODES = [
-      "4MORI4N", "6ixGatsu", "AdmiralBahroo", "AeonKnight86", "AGayGuyPlays",
-      "Akari", "AlainLove", "AlexanderDario", "Amprov", "AnaviIvy",
-      "AngryUnicorn", "AnjetCat", "AnnoyingKillah", "ArgonSix", "AshiSogiTenno",
-      "AsuraTenshi", "AuntieTan", "Avelna", "Aznitrous", "BigJimID",
-      "BlackOni", "BlazingCobalt", "BlueberryCat", "BrazilCommunityDiscord", "Bricky",
-      "Brighan", "BrotherDaz", "Brozime", "BUFF00N", "BurnBxx",
-      "Bwana", "CalamityDeath", "CaleyEmerald", "CanOfCraig", "Carchara",
-      "CARRYTHEFIRE", "Casardis", "CephalonSquared", "ChacyTay", "Char",
-      "Chelestra", "Cleonaturin", "Codoma", "CohhCarnage", "ColdScar",
-      "ColdTiger", "ConclaveDiscord", "ConfusedWarframe", "CopyKavat", "Cpt_Kim",
-      "Crowdi", "Cyanfacade", "DAIDAIKIRI", "DanieltheDemon", "Danily",
-      "DasterCreations", "DatLoon", "DayJoBo", "DebbySheen", "DeejayKnight",
-      "DeepBlueBeard", "Destrohido", "DeuceTheGamer", "DillyFrame", "DimitriV2",
-      "Disfusional", "DjTechLive", "DKDiamantes", "DNexus", "Dyana",
-      "Dynoes", "EdRick", "Edui16", "ElGrineerExiliado", "EliceGameplay",
-      "Elnoraeleo", "Emovj", "EmpyreanCap", "Endotti_", "Eterion",
-      "ExtraCredits", "FacelessBeanie", "FashionFrameIsEndGame", "FatedsChronicles", "FeelLikeAPlayer",
-      "FerreusDemon", "Finlaena", "FloofyDwagon", "FR4G-TP", "FreddyCaps",
-      "FrostyNovaPrime", "Frozenballz", "Gara", "GermanCommunityDiscord", "Gingy",
-      "GlamShatterskull", "Golden", "GrindHardSquad", "H3dsh0t", "HappinessDark",
-      "Hjemdg", "Homiinvocado", "HotsHomStories", "Hydroxate", "iFlynn",
-      "IISlip", "Ikedo", "Im7heClown", "InfernoTheFireLord", "Infodiversao",
-      "ItsJustToe", "Iwoply", "JamieVoiceOver", "JessiThrower", "JoeyZero",
-      "Joriale", "JustHailey", "JustRLC", "K1llerBarbie", "KavatsSchroedinger",
-      "KenshinWF", "KingGothalion", "Kirarahime", "Kiwad", "Kr1ptonPlayer",
-      "Kretduy", "L1feWater", "LadyNovita", "LadyTheLaddy", "LeoDoodling",
-      "LeyzarGamingViews", "LightMicke", "LilLexi", "LucianPlaysAllDay", "LynxAria",
-      "Macho", "MadFury", "Makarimorph", "MaoMix", "MarcoMeatball",
-      "MCGamerCZ", "MCMonkeys", "MeCore", "MedusaCaptures", "MHBlacky",
-      "MichelPostma", "MikeTheBard", "Mischka", "MissFwuffy", "MisterGamer",
-      "MISTLETOE2025", "MjikThize", "Mogamu", "MOVEMBER2026", "MrRoadBlock",
-      "MrSteelWar", "MrWarframeGuy", "MuSingTian", "N00blShowtek", "Nomnom",
-      "NoSympathyy", "Np161", "OddieOwl", "OOSIJ", "OriginalWickedfun",
-      "OrpheusDeluxe", "Ozku", "PammyJammy", "Pandaahh", "PapaTLion",
-      "Parvos", "PlagueDirector", "PlexiCosplay", "PokketNinja", "PostiTV",
-      "Pride2026", "PrimedAverage", "ProfessorBroman", "Purkinje", "PurpleFlurp",
-      "Pyrah", "PyrrhicSerenity", "QueenMisrule", "QuiteShallow", "r/warframe",
-      "RagingTerror", "Rahetalius", "Rahny", "RainbowWaffles", "RelentlessZen",
-      "ReyGanso", "Riesling", "Rippz0r", "Ritens", "RoyalPrat",
-      "RustyFin", "Sapmatic", "SarahTsang", "Scallion", "ScarletMoon",
-      "Searyn", "SerdarSari", "Sharlazard", "Shenpai", "ShenZhao",
-      "Sherpa", "Shul", "Shy_AnaBanana", "SiejoUmbra", "SilentMashiko",
-      "SillFix", "Silvervale", "SkillUp", "Smettbonia", "Smoodie",
-      "Sn0wRC", "SnootyDeath", "SpaceWaifu", "Spandy", "SPECIALEFFECT",
-      "Str8opticroyal", "Strippin", "StudioCyen", "TacticalPotato", "Tanchan",
-      "TBGKaru", "Teawrex", "TheGamio", "TheKengineer", "TinBears",
-      "TioMario", "TioRamon", "Tortoise", "TotalN3wb", "TrashFrame",
-      "Triburos", "Twila", "UnrealYuki", "UpsideDownSmore", "UreiFen",
-      "VAMP6X6X6X", "Vamppire", "Varlinator", "VashCowaii", "Vernoc",
-      "VoidFissureBR", "Voli", "VoltTheHero", "VVhiteAngel", "WalterDV",
-      "Wanderbots", "WarframeCommunityDiscord", "WarframeRunway", "WarframeWiki", "WealWest",
-      "WideScreenJohn", "Woxli", "xBocchanVTx", "Xenogelion", "XxVampixx",
-      "YourLuckyClover", "Zarionis", "Zkoichi", "Zxpfer"
-    ].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+    let GLYPH_RECORDS = [];
+    let GLYPH_CODES = [];
+    let catalogLastCheckedAt = null;
+
+    async function loadGlyphCatalog() {
+      const response = await fetch('./data/glyphs.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+      const data = await response.json();
+      if (!data || data.schemaVersion !== 1 || !Array.isArray(data.records)) {
+        throw new Error('Invalid catalog data format.');
+      }
+      const records = data.records;
+      const codes = records.map(item => item && typeof item.code === 'string' ? item.code.trim() : '');
+      const normalized = codes.map(code => code.toLowerCase());
+      const validCategories = new Set(['temporary', 'creator', 'community', 'unclassified']);
+      if (codes.length < 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length || records.some(item => !validCategories.has(item.category))) {
+        throw new Error('Catalog validation failed.');
+      }
+      GLYPH_RECORDS = records.slice().sort((a, b) => a.code.localeCompare(b.code, 'en', { sensitivity: 'base' }));
+      GLYPH_CODES = GLYPH_RECORDS.map(item => item.code);
+      catalogLastCheckedAt = data.lastCheckedAt || null;
+    }
 
     const WIKI_OVERRIDES = {
       "r/warframe": ["RedditGlyph.png", "RWarframeGlyph.png", "WarframeSubredditGlyph.png"],
@@ -903,6 +947,7 @@
     const clearBtn = document.getElementById("clearSearch");
     const statsEl = document.getElementById("stats");
     const langSelect = document.getElementById("langSelect");
+    const lastUpdatedEl = document.getElementById("lastUpdated");
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -927,14 +972,20 @@
       document.documentElement.dir = dict.dir || "ltr";
       document.title = dict.docTitle;
       document.getElementById("t-title").textContent = dict.title;
-      document.getElementById("t-subtitle").textContent = dict.subtitle;
+      document.getElementById("t-subtitle").textContent = dict.subtitle.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
       document.getElementById("t-official").textContent = dict.official;
       document.getElementById("t-pill").textContent = dict.pill;
       searchEl.placeholder = dict.searchPlaceholder;
       clearBtn.title = dict.clearTitle;
-      document.getElementById("t-footer1").textContent = dict.footer1;
+      document.getElementById("t-footer1").textContent = dict.footer1.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
+      updateLastChecked();
+    }
+
+    function updateLastChecked() {
+      const labels = CATALOG_UI_LABELS[currentLang] || CATALOG_UI_LABELS.en;
+      lastUpdatedEl.textContent = `${labels.lastChecked}: ${catalogLastCheckedAt || labels.notChecked}`;
     }
 
     function render(filter = searchEl.value) {
@@ -943,12 +994,12 @@
       clearBtn.style.display = query ? "block" : "none";
 
       const filtered = query
-        ? GLYPH_CODES.filter(code => code.toLowerCase().includes(query))
-        : GLYPH_CODES;
+        ? GLYPH_RECORDS.filter(record => record.code.toLowerCase().includes(query))
+        : GLYPH_RECORDS;
 
-      statsEl.textContent = filtered.length === GLYPH_CODES.length
-        ? dict.totalGlyphs(GLYPH_CODES.length)
-        : dict.filteredGlyphs(filtered.length, GLYPH_CODES.length);
+      statsEl.textContent = filtered.length === GLYPH_RECORDS.length
+        ? dict.totalGlyphs(GLYPH_RECORDS.length)
+        : dict.filteredGlyphs(filtered.length, GLYPH_RECORDS.length);
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
@@ -960,34 +1011,74 @@
       }
 
       const fragment = document.createDocumentFragment();
+      const categoryOrder = ["temporary", "creator", "community", "unclassified", "expired"];
 
-      filtered.forEach(code => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.dataset.code = code;
+      categoryOrder.forEach(category => {
+        const categoryRecords = filtered.filter(record => category === "expired"
+          ? record.category === "temporary" && record.status === "expired"
+          : record.category === category && !(record.category === "temporary" && record.status === "expired"));
+        if (!categoryRecords.length) return;
 
-        const redeemUrl = `https://www.warframe.com/promocode?code=${encodeURIComponent(code)}`;
+        const heading = document.createElement("h2");
+        heading.className = "category-heading";
+        heading.textContent = (CATEGORY_LABELS[currentLang] || CATEGORY_LABELS.en)[category];
+        fragment.appendChild(heading);
 
-        card.innerHTML = `
-          <div class="glyph-box">
-            <img class="glyph-img" alt="${escapeHtml(dict.glyphAltPrefix)} ${escapeHtml(code)}" style="display:none;">
-            <div class="glyph-placeholder">
-              <span class="initials">${escapeHtml(getInitials(code))}</span>
-              <span>${escapeHtml(dict.glyphLabel)}</span>
+        categoryRecords.forEach(record => {
+          const code = record.code;
+          const card = document.createElement("article");
+          card.className = "card";
+          card.dataset.code = code;
+
+          const redeemUrl = `https://www.warframe.com/promocode?code=${encodeURIComponent(code)}`;
+
+          card.innerHTML = `
+            <div class="glyph-box">
+              <img class="glyph-img" alt="${escapeHtml(dict.glyphAltPrefix)} ${escapeHtml(code)}" style="display:none;">
+              <div class="glyph-placeholder">
+                <span class="initials">${escapeHtml(getInitials(code))}</span>
+                <span>${escapeHtml(dict.glyphLabel)}</span>
+              </div>
             </div>
-          </div>
-          <div class="code-name">${escapeHtml(code)}</div>
-          <div class="actions">
-            <button type="button" class="btn copy-btn">${escapeHtml(dict.copy)}</button>
-            <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener">${escapeHtml(dict.redeem)}</a>
-          </div>
-        `;
+            <div class="code-name">${escapeHtml(code)}</div>
+            <div class="actions">
+              <button type="button" class="btn copy-btn">${escapeHtml(dict.copy)}</button>
+              <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener">${escapeHtml(dict.redeem)}</a>
+            </div>
+          `;
 
-        const copyBtn = card.querySelector(".copy-btn");
-        copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
+          const meta = document.createElement("div");
+          meta.className = "code-meta";
+          const labels = CATALOG_UI_LABELS[currentLang] || CATALOG_UI_LABELS.en;
+          if (record.category === "temporary") {
+            const status = document.createElement("span");
+            status.className = `status-pill status-${record.status || "unknown"}`;
+            status.textContent = labels[record.status] || labels.unknown;
+            meta.appendChild(status);
 
-        fragment.appendChild(card);
-        observer.observe(card);
+            const expiry = document.createElement("span");
+            expiry.textContent = record.expiresAt
+              ? `${labels.expires}: ${record.expiresAt}`
+              : labels.noExpiry;
+            meta.appendChild(expiry);
+          }
+          (record.sources || []).forEach(source => {
+            if (!source || typeof source.url !== "string" || !source.url.startsWith("https://")) return;
+            const link = document.createElement("a");
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = source.name || labels.source;
+            meta.appendChild(link);
+          });
+          if (meta.childNodes.length) card.querySelector(".actions").before(meta);
+
+          const copyBtn = card.querySelector(".copy-btn");
+          copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
+
+          fragment.appendChild(card);
+          observer.observe(card);
+        });
       });
 
       listEl.innerHTML = "";
@@ -1054,7 +1145,11 @@
 
     applyStaticTranslations();
     getWikiGlyphIndex();
-    render();
+    loadGlyphCatalog().then(() => { applyStaticTranslations(); render(); }).catch((error) => {
+      console.error('Unable to load glyph catalog:', error);
+      listEl.innerHTML = '<div class="empty-state">Unable to load the catalog. Please refresh the page later.</div>';
+      statsEl.textContent = 'Catalog unavailable';
+    });
   </script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "type": "migration",
+      "date": "2026-12-13",
+      "description": "Moved the existing 264 glyph codes into structured JSON records. Categories are provisional; validity remains unknown until checked against sources.",
+      "counts": {
+        "creator": 254,
+        "community": 7,
+        "temporary": 3
+      }
+    }
+  ]
+}
