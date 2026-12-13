@@ -8,7 +8,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "data" / "glyphs.json").read_text(encoding="utf-8"))
@@ -51,12 +51,23 @@ def main() -> None:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     errors: list[str] = []
+    console_errors: list[str] = []
+    failed_requests: list[str] = []
+    catalog_responses: list[dict[str, object]] = []
 
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
             page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
+            page.on("requestfailed", lambda request: failed_requests.append(
+                f"{request.url}: {request.failure}"
+            ))
+            page.on("response", lambda response: catalog_responses.append({
+                "url": response.url,
+                "status": response.status
+            }) if "glyphs.json" in response.url else None)
 
             # Images are not needed to verify catalog rendering. Abort external Wiki
             # requests so the test is deterministic and does not depend on image CDN.
@@ -66,11 +77,32 @@ def main() -> None:
             response = page.goto(base_url, wait_until="domcontentloaded")
             assert response and response.status == 200, "index.html did not return HTTP 200"
 
-            page.wait_for_function(
-                "(expected) => document.querySelectorAll('#list article.card').length === expected",
-                arg=EXPECTED_COUNT,
-                timeout=20000,
-            )
+            try:
+                page.wait_for_function(
+                    "(expected) => document.querySelectorAll('#list article.card').length === expected",
+                    arg=EXPECTED_COUNT,
+                    timeout=20000,
+                )
+            except PlaywrightTimeoutError as error:
+                diagnostics = page.evaluate("""() => ({
+                  stats: document.querySelector('#stats')?.textContent,
+                  lastUpdated: document.querySelector('#lastUpdated')?.textContent,
+                  cardCount: document.querySelectorAll('#list article.card').length,
+                  headings: [...document.querySelectorAll('#list h2')].map(x => x.textContent),
+                  listText: document.querySelector('#list')?.innerText?.slice(0, 1000),
+                  loadingState: document.querySelector('#loadingState')?.outerHTML,
+                  listHtml: document.querySelector('#list')?.innerHTML?.slice(0, 2000)
+                })""")
+                raise AssertionError(
+                    "Catalog rendering timed out. "
+                    + json.dumps({
+                        "diagnostics": diagnostics,
+                        "pageErrors": errors,
+                        "consoleErrors": console_errors,
+                        "failedRequests": failed_requests[:20],
+                        "catalogResponses": catalog_responses
+                    }, ensure_ascii=False)
+                ) from error
             assert page.locator("#stats").inner_text().strip(), "Catalog count is blank"
             assert "unavailable" not in page.locator("#stats").inner_text().lower()
 
@@ -120,6 +152,8 @@ def main() -> None:
 
             assert page.locator("#list article.card").count() == EXPECTED_COUNT
             assert not errors, f"JavaScript runtime errors: {errors}"
+            assert not console_errors, f"Browser console errors: {console_errors}"
+            assert not failed_requests, f"Failed network requests: {failed_requests}"
 
             # Verify the search field still filters after changing languages.
             page.locator("#search").fill("Pride2026")
