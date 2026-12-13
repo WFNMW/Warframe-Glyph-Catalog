@@ -1143,7 +1143,7 @@
 
     applyStaticTranslations();
     getWikiGlyphIndex();
-    loadGlyphCatalog().then(() => render()).catch((error) => {
+    loadGlyphCatalog().then(() => { updateLastChecked(); render(); }).catch((error) => {
       console.error('Unable to load glyph catalog:', error);
       listEl.innerHTML = '<div class="empty-state">Unable to load the catalog. Please refresh the page later.</div>';
       statsEl.textContent = 'Catalog unavailable';
