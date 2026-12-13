@@ -7,7 +7,7 @@
       "code": "1999-QUINCY",
       "category": "temporary",
       "status": "expired",
-      "expiresAt": "2024-12-18",
+      "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -21,7 +21,7 @@
       "code": "1999-VOICEPLAY",
       "category": "temporary",
       "status": "expired",
-      "expiresAt": "2024-12-18",
+      "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -929,7 +929,7 @@
       "code": "CONQUERA2024",
       "category": "temporary",
       "status": "expired",
-      "expiresAt": "2024-10-01",
+      "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
@@ -3427,7 +3427,7 @@
       "code": "Pride2022",
       "category": "temporary",
       "status": "expired",
-      "expiresAt": "2022-12-31",
+      "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
