@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedAt": null,
-  "lastCheckedAt": null,
+  "lastCheckedAt": "2026-12-13",
   "records": [
     {
       "code": "4MORI4N",
@@ -2106,7 +2106,7 @@
     {
       "code": "MISTLETOE2025",
       "category": "temporary",
-      "status": "unknown",
+      "status": "active",
       "expiresAt": null,
       "sources": [
         {
@@ -2114,8 +2114,8 @@
           "url": "https://wiki.warframe.com/w/Promo_Codes"
         }
       ],
-      "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "firstSeenAt": "2025-12-25",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MjikThize",
@@ -2148,16 +2148,24 @@
     {
       "code": "MOVEMBER2026",
       "category": "temporary",
-      "status": "unknown",
-      "expiresAt": null,
+      "status": "expired",
+      "expiresAt": "2026-12-01",
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
           "url": "https://wiki.warframe.com/w/Promo_Codes"
+        },
+        {
+          "name": "Digital Extremes — Movember 2026 Wrap Up",
+          "url": "https://www.warframe.com/pt-br/news/novembro-azul-2026-movember"
+        },
+        {
+          "name": "Warframe Forums — Movember 2026 FAQ",
+          "url": "https://forums.warframe.com/topic/1530897-movember-2026-faq-megathread/"
         }
       ],
-      "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "firstSeenAt": "2026-11-02",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MrRoadBlock",
@@ -2456,16 +2464,20 @@
     {
       "code": "Pride2026",
       "category": "temporary",
-      "status": "unknown",
-      "expiresAt": null,
+      "status": "active",
+      "expiresAt": "2027-05-31",
       "sources": [
         {
           "name": "Warframe Wiki — Promo Codes",
           "url": "https://wiki.warframe.com/w/Promo_Codes"
+        },
+        {
+          "name": "Digital Extremes — Pride 2026",
+          "url": "https://www.warframe.com/pt-br/news/2026-pt-br"
         }
       ],
-      "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "firstSeenAt": "2026-07-01",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PrimedAverage",
