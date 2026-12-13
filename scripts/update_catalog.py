@@ -169,6 +169,7 @@ def main() -> None:
         if "active codes" in section:
             verified_temp.add(first)
             item = by_code.get(folded)
+            previous_status = item.get("status") if item else None
             expiry = None
             if len(cells) > 3:
                 dates = re.findall(r"\d{4}-\d{2}-\d{2}", cells[3]["text"])
@@ -193,9 +194,8 @@ def main() -> None:
             source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
             if source not in item["sources"]:
                 item["sources"].append(source)
-            if status == "expired" and item.get("_previousStatus") != "expired":
+            if status == "expired" and previous_status != "expired":
                 expirations.append(first)
-            item.pop("_previousStatus", None)
         elif "inactive codes" in section:
             item = by_code.get(folded)
             if item is not None:
