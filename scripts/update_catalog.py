@@ -157,8 +157,11 @@ def main() -> None:
 
     promo_rows, _ = parse_wiki_page(fetch_page("Promo_Codes"))
     glyph_rows, creator_page_links = parse_wiki_page(fetch_page("Glyph"))
-    if not promo_rows or not glyph_rows:
-        raise RuntimeError("One or more source pages returned no usable tables.")
+    if not promo_rows or not creator_page_links:
+        raise RuntimeError(
+            "One or more source pages returned no usable content "
+            f"(promo_rows={len(promo_rows)}, creator_links={len(creator_page_links)})."
+        )
 
     additions: list[str] = []
     expirations: list[str] = []
