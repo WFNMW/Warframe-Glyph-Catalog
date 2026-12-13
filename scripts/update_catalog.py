@@ -130,7 +130,7 @@ def is_time_limited_active_code(cells: list[dict]) -> bool:
     active_dates = cells[3].get("text", "").casefold()
     if "indefinite" in active_dates:
         return False
-    return bool(re.search(r"\\d{4}-\\d{2}-\\d{2}", active_dates))
+    return bool(re.search(r"\d{4}-\d{2}-\d{2}", active_dates))
 
 
 def extract_expiry_date(cells: list[dict], *, inactive: bool = False) -> str | None:
