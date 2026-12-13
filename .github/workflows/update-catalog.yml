@@ -47,6 +47,15 @@ jobs:
       - name: Validate refreshed catalog
         run: python scripts/validate_catalog.py
 
+      - name: Install Chromium smoke-test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Test the catalog in a real browser
+        run: python scripts/smoke_test_site.py
+
       - name: Commit catalog changes
         run: |
           if ! git diff --quiet -- data/glyphs.json data/history.json; then
