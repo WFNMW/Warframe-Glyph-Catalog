@@ -496,7 +496,7 @@
       <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
     </div>
 
-    <main class="grid" id="list"></main>
+    <main class="grid" id="list"><div class="empty-state" id="loadingState" role="status" aria-live="polite">Loading Warframe Glyph Catalog…</div></main>
 
     <footer>
       <p id="t-footer1">Portable catalog of 264 Warframe glyph codes • Dark Theme • Desktop &amp; Mobile friendly.</p>
@@ -977,17 +977,25 @@
     const langSelect = document.getElementById("langSelect");
     const lastUpdatedEl = document.getElementById("lastUpdated");
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const card = entry.target;
-        observer.unobserve(card);
-        const code = card.dataset.code;
-        const img = card.querySelector(".glyph-img");
-        const placeholder = card.querySelector(".glyph-placeholder");
-        resolveGlyphImage(img, placeholder, code);
-      });
-    }, { rootMargin: "250px" });
+    function loadCardImage(card) {
+      const img = card.querySelector(".glyph-img");
+      const placeholder = card.querySelector(".glyph-placeholder");
+      resolveGlyphImage(img, placeholder, card.dataset.code);
+    }
+
+    const observer = typeof window.IntersectionObserver === "function"
+      ? new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const card = entry.target;
+            observer.unobserve(card);
+            loadCardImage(card);
+          });
+        }, { rootMargin: "250px" })
+      : {
+          observe: loadCardImage,
+          unobserve: () => {}
+        };
 
     function getInitials(code) {
       const clean = code.replace(/[^a-zA-Z0-9]/g, "");
@@ -1047,8 +1055,8 @@
           : record.category === category && !(record.category === "temporary" && record.status === "expired"));
         if (category === "temporary") {
           categoryRecords.sort((a, b) => {
-            const dateA = a.expiresAt ? Date.parse(\`\${a.expiresAt}T00:00:00Z\`) : Number.POSITIVE_INFINITY;
-            const dateB = b.expiresAt ? Date.parse(\`\${b.expiresAt}T00:00:00Z\`) : Number.POSITIVE_INFINITY;
+            const dateA = a.expiresAt ? Date.parse(`${a.expiresAt}T00:00:00Z`) : Number.POSITIVE_INFINITY;
+            const dateB = b.expiresAt ? Date.parse(`${b.expiresAt}T00:00:00Z`) : Number.POSITIVE_INFINITY;
             return (dateA - dateB) || a.code.localeCompare(b.code, "en", { sensitivity: "base" });
           });
         }
@@ -1180,9 +1188,14 @@
 
     applyStaticTranslations();
     getWikiGlyphIndex();
-    loadGlyphCatalog().then(() => { applyStaticTranslations(); render(); }).catch((error) => {
+    loadGlyphCatalog().then(() => {
+      applyStaticTranslations();
+      render();
+    }).catch((error) => {
       console.error('Unable to load glyph catalog:', error);
-      listEl.innerHTML = '<div class="empty-state">Unable to load the catalog. Please refresh the page later.</div>';
+      const message = error && error.message ? error.message : "Unknown loading error";
+      listEl.innerHTML = '<div class="empty-state" role="alert">Unable to load the catalog. ' +
+        escapeHtml(message) + '. Please refresh the page later.</div>';
       statsEl.textContent = 'Catalog unavailable';
     });
   </script>
