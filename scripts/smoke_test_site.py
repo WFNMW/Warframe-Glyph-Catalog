@@ -63,7 +63,7 @@ def main() -> None:
             page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
             page.on("requestfailed", lambda request: failed_requests.append(
                 f"{request.url}: {request.failure}"
-            ))
+            ) if "wiki.warframe.com" not in request.url else None)
             page.on("response", lambda response: catalog_responses.append({
                 "url": response.url,
                 "status": response.status
