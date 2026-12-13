@@ -655,61 +655,22 @@
     }
 
     // All 264 glyph codes sorted alphabetically
-    const GLYPH_CODES = [
-      "4MORI4N", "6ixGatsu", "AdmiralBahroo", "AeonKnight86", "AGayGuyPlays",
-      "Akari", "AlainLove", "AlexanderDario", "Amprov", "AnaviIvy",
-      "AngryUnicorn", "AnjetCat", "AnnoyingKillah", "ArgonSix", "AshiSogiTenno",
-      "AsuraTenshi", "AuntieTan", "Avelna", "Aznitrous", "BigJimID",
-      "BlackOni", "BlazingCobalt", "BlueberryCat", "BrazilCommunityDiscord", "Bricky",
-      "Brighan", "BrotherDaz", "Brozime", "BUFF00N", "BurnBxx",
-      "Bwana", "CalamityDeath", "CaleyEmerald", "CanOfCraig", "Carchara",
-      "CARRYTHEFIRE", "Casardis", "CephalonSquared", "ChacyTay", "Char",
-      "Chelestra", "Cleonaturin", "Codoma", "CohhCarnage", "ColdScar",
-      "ColdTiger", "ConclaveDiscord", "ConfusedWarframe", "CopyKavat", "Cpt_Kim",
-      "Crowdi", "Cyanfacade", "DAIDAIKIRI", "DanieltheDemon", "Danily",
-      "DasterCreations", "DatLoon", "DayJoBo", "DebbySheen", "DeejayKnight",
-      "DeepBlueBeard", "Destrohido", "DeuceTheGamer", "DillyFrame", "DimitriV2",
-      "Disfusional", "DjTechLive", "DKDiamantes", "DNexus", "Dyana",
-      "Dynoes", "EdRick", "Edui16", "ElGrineerExiliado", "EliceGameplay",
-      "Elnoraeleo", "Emovj", "EmpyreanCap", "Endotti_", "Eterion",
-      "ExtraCredits", "FacelessBeanie", "FashionFrameIsEndGame", "FatedsChronicles", "FeelLikeAPlayer",
-      "FerreusDemon", "Finlaena", "FloofyDwagon", "FR4G-TP", "FreddyCaps",
-      "FrostyNovaPrime", "Frozenballz", "Gara", "GermanCommunityDiscord", "Gingy",
-      "GlamShatterskull", "Golden", "GrindHardSquad", "H3dsh0t", "HappinessDark",
-      "Hjemdg", "Homiinvocado", "HotsHomStories", "Hydroxate", "iFlynn",
-      "IISlip", "Ikedo", "Im7heClown", "InfernoTheFireLord", "Infodiversao",
-      "ItsJustToe", "Iwoply", "JamieVoiceOver", "JessiThrower", "JoeyZero",
-      "Joriale", "JustHailey", "JustRLC", "K1llerBarbie", "KavatsSchroedinger",
-      "KenshinWF", "KingGothalion", "Kirarahime", "Kiwad", "Kr1ptonPlayer",
-      "Kretduy", "L1feWater", "LadyNovita", "LadyTheLaddy", "LeoDoodling",
-      "LeyzarGamingViews", "LightMicke", "LilLexi", "LucianPlaysAllDay", "LynxAria",
-      "Macho", "MadFury", "Makarimorph", "MaoMix", "MarcoMeatball",
-      "MCGamerCZ", "MCMonkeys", "MeCore", "MedusaCaptures", "MHBlacky",
-      "MichelPostma", "MikeTheBard", "Mischka", "MissFwuffy", "MisterGamer",
-      "MISTLETOE2025", "MjikThize", "Mogamu", "MOVEMBER2026", "MrRoadBlock",
-      "MrSteelWar", "MrWarframeGuy", "MuSingTian", "N00blShowtek", "Nomnom",
-      "NoSympathyy", "Np161", "OddieOwl", "OOSIJ", "OriginalWickedfun",
-      "OrpheusDeluxe", "Ozku", "PammyJammy", "Pandaahh", "PapaTLion",
-      "Parvos", "PlagueDirector", "PlexiCosplay", "PokketNinja", "PostiTV",
-      "Pride2026", "PrimedAverage", "ProfessorBroman", "Purkinje", "PurpleFlurp",
-      "Pyrah", "PyrrhicSerenity", "QueenMisrule", "QuiteShallow", "r/warframe",
-      "RagingTerror", "Rahetalius", "Rahny", "RainbowWaffles", "RelentlessZen",
-      "ReyGanso", "Riesling", "Rippz0r", "Ritens", "RoyalPrat",
-      "RustyFin", "Sapmatic", "SarahTsang", "Scallion", "ScarletMoon",
-      "Searyn", "SerdarSari", "Sharlazard", "Shenpai", "ShenZhao",
-      "Sherpa", "Shul", "Shy_AnaBanana", "SiejoUmbra", "SilentMashiko",
-      "SillFix", "Silvervale", "SkillUp", "Smettbonia", "Smoodie",
-      "Sn0wRC", "SnootyDeath", "SpaceWaifu", "Spandy", "SPECIALEFFECT",
-      "Str8opticroyal", "Strippin", "StudioCyen", "TacticalPotato", "Tanchan",
-      "TBGKaru", "Teawrex", "TheGamio", "TheKengineer", "TinBears",
-      "TioMario", "TioRamon", "Tortoise", "TotalN3wb", "TrashFrame",
-      "Triburos", "Twila", "UnrealYuki", "UpsideDownSmore", "UreiFen",
-      "VAMP6X6X6X", "Vamppire", "Varlinator", "VashCowaii", "Vernoc",
-      "VoidFissureBR", "Voli", "VoltTheHero", "VVhiteAngel", "WalterDV",
-      "Wanderbots", "WarframeCommunityDiscord", "WarframeRunway", "WarframeWiki", "WealWest",
-      "WideScreenJohn", "Woxli", "xBocchanVTx", "Xenogelion", "XxVampixx",
-      "YourLuckyClover", "Zarionis", "Zkoichi", "Zxpfer"
-    ].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+    let GLYPH_CODES = [];
+
+    async function loadGlyphCatalog() {
+      const response = await fetch('./data/glyphs.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+      const data = await response.json();
+      if (!data || data.schemaVersion !== 1 || !Array.isArray(data.records)) {
+        throw new Error('Invalid catalog data format.');
+      }
+      const codes = data.records.map(item => item && typeof item.code === 'string' ? item.code.trim() : '');
+      const normalized = codes.map(code => code.toLowerCase());
+      if (codes.length !== 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length) {
+        throw new Error('Catalog validation failed.');
+      }
+      GLYPH_CODES = codes.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    }
 
     const WIKI_OVERRIDES = {
       "r/warframe": ["RedditGlyph.png", "RWarframeGlyph.png", "WarframeSubredditGlyph.png"],
@@ -1054,7 +1015,11 @@
 
     applyStaticTranslations();
     getWikiGlyphIndex();
-    render();
+    loadGlyphCatalog().then(() => render()).catch((error) => {
+      console.error('Unable to load glyph catalog:', error);
+      listEl.innerHTML = '<div class="empty-state">Unable to load the catalog. Please refresh the page later.</div>';
+      statsEl.textContent = 'Catalog unavailable';
+    });
   </script>
 </body>
 </html>
