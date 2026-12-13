@@ -1,8 +1,36 @@
 {
   "schemaVersion": 1,
-  "generatedAt": null,
+  "generatedAt": "2026-12-13T22:22:30+00:00",
   "lastCheckedAt": "2026-12-13",
   "records": [
+    {
+      "code": "1999-QUINCY",
+      "category": "temporary",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "1999-VOICEPLAY",
+      "category": "temporary",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
     {
       "code": "4MORI4N",
       "category": "creator",
@@ -12,10 +40,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "6ixGatsu",
@@ -26,10 +58,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AdmiralBahroo",
@@ -40,10 +76,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AeonKnight86",
@@ -54,10 +94,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AGayGuyPlays",
@@ -68,10 +112,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Akari",
@@ -82,10 +130,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AlainLove",
@@ -96,10 +148,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AlexanderDario",
@@ -110,10 +166,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Amprov",
@@ -124,10 +184,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AnaviIvy",
@@ -138,10 +202,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AngryUnicorn",
@@ -152,10 +220,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AnjetCat",
@@ -166,10 +238,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AnnoyingKillah",
@@ -180,10 +256,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ArgonSix",
@@ -194,10 +274,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AshiSogiTenno",
@@ -208,10 +292,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AsuraTenshi",
@@ -222,10 +310,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Aungelecette-dlp",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2020-06-22",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "AuntieTan",
@@ -236,10 +342,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Avelna",
@@ -250,10 +360,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Aznitrous",
@@ -264,10 +378,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BigJimID",
@@ -278,10 +396,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BlackOni",
@@ -292,10 +414,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BlazingCobalt",
@@ -306,10 +432,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BlueberryCat",
@@ -320,10 +450,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BrazilCommunityDiscord",
@@ -348,10 +482,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Brighan",
@@ -362,10 +500,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BrotherDaz",
@@ -376,10 +518,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Brozime",
@@ -390,10 +536,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "BruteBrown",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BUFF00N",
@@ -404,10 +568,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Bugbreach",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "BurnBxx",
@@ -418,10 +600,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Bwana",
@@ -432,10 +618,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CalamityDeath",
@@ -446,10 +636,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CaleyEmerald",
@@ -460,10 +654,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CanOfCraig",
@@ -474,10 +672,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Carchara",
@@ -488,24 +690,32 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CARRYTHEFIRE",
       "category": "creator",
-      "status": "unknown",
+      "status": "active",
       "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Casardis",
@@ -516,10 +726,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CephalonSquared",
@@ -530,10 +744,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ChacyTay",
@@ -544,10 +762,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Char",
@@ -558,10 +780,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Chelestra",
@@ -572,10 +798,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Cleonaturin",
@@ -600,10 +830,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CohhCarnage",
@@ -614,10 +848,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ColdScar",
@@ -628,10 +866,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ColdTiger",
@@ -642,10 +884,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ConclaveDiscord",
@@ -670,10 +916,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "CONQUERA2024",
+      "category": "temporary",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "CopyKavat",
@@ -684,10 +948,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Cott-Brozime",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2021-05-12",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Cpt_Kim",
@@ -698,10 +980,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Crowdi",
@@ -712,10 +998,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Cyanfacade",
@@ -726,10 +1016,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "D4NK3R",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DAIDAIKIRI",
@@ -740,10 +1048,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DanieltheDemon",
@@ -754,10 +1066,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Danily",
@@ -768,10 +1084,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DasterCreations",
@@ -782,10 +1102,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DatLoon",
@@ -796,10 +1120,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DayJoBo",
@@ -810,10 +1138,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DebbySheen",
@@ -824,10 +1156,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DeejayKnight",
@@ -838,10 +1174,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DeepBlueBeard",
@@ -852,10 +1192,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Destrohido",
@@ -866,10 +1210,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DeuceTheGamer",
@@ -880,10 +1228,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DillyFrame",
@@ -894,10 +1246,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DimitriV2",
@@ -908,10 +1264,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Disfusional",
@@ -922,10 +1282,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DjTechLive",
@@ -936,10 +1300,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DKDiamantes",
@@ -950,10 +1318,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "DNexus",
@@ -964,10 +1336,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Dyana",
@@ -978,10 +1354,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Dynoes",
@@ -992,10 +1372,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "EdRick",
@@ -1006,10 +1390,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Edui16",
@@ -1026,6 +1414,34 @@
       "lastVerifiedAt": null
     },
     {
+      "code": "Eduiy16",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "EGirlTenno",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
       "code": "ElGrineerExiliado",
       "category": "creator",
       "status": "unknown",
@@ -1034,10 +1450,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "EliceGameplay",
@@ -1048,10 +1468,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Elnoraeleo",
@@ -1062,10 +1486,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Emovj",
@@ -1076,10 +1504,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "EmpyreanCap",
@@ -1090,10 +1522,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Endotti_",
@@ -1104,10 +1540,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Eterion",
@@ -1118,10 +1558,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ExtraCredits",
@@ -1132,10 +1576,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FacelessBeanie",
@@ -1146,10 +1594,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "FalseProfit",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FashionFrameIsEndGame",
@@ -1160,10 +1626,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FatedsChronicles",
@@ -1174,10 +1644,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FeelLikeAPlayer",
@@ -1188,10 +1662,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FerreusDemon",
@@ -1202,10 +1680,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Finlaena",
@@ -1216,10 +1698,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FloofyDwagon",
@@ -1230,10 +1716,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FR4G-TP",
@@ -1244,10 +1734,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FreddyCaps",
@@ -1258,10 +1752,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "FrostyNovaPrime",
@@ -1272,10 +1770,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Frozenballz",
@@ -1286,10 +1788,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Gara",
@@ -1300,10 +1806,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "GermanCommunityDiscord",
@@ -1328,10 +1838,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "GlamShatterskull",
@@ -1342,24 +1856,32 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Golden",
       "category": "creator",
-      "status": "unknown",
+      "status": "active",
       "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "GrindHardSquad",
@@ -1370,10 +1892,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "GuardianCon2018",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "H3dsh0t",
@@ -1384,10 +1924,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "HappinessDark",
@@ -1398,10 +1942,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Hjemdg",
@@ -1412,10 +1960,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "HOD-Triburos",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Homiinvocado",
@@ -1426,10 +1992,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "HotsHomStories",
@@ -1440,10 +2010,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Hydroxate",
@@ -1454,10 +2028,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "iFlynn",
@@ -1468,10 +2046,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "IISlip",
@@ -1482,10 +2064,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Ikedo",
@@ -1496,10 +2082,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Im7heClown",
@@ -1510,10 +2100,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "InfernoTheFireLord",
@@ -1524,10 +2118,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Infodiversao",
@@ -1538,10 +2136,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Ironmouse",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ItsJustToe",
@@ -1552,10 +2168,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Iwoply",
@@ -1566,10 +2186,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "JamieVoiceOver",
@@ -1580,10 +2204,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "JessiThrower",
@@ -1594,10 +2222,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "JoeyZero",
@@ -1608,10 +2240,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Joriale",
@@ -1622,10 +2258,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "JustHailey",
@@ -1636,10 +2276,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "JustRLC",
@@ -1650,10 +2294,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "K1llerBarbie",
@@ -1664,10 +2312,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Kakitaros",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "KavatsSchroedinger",
@@ -1678,10 +2344,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "KenshinWF",
@@ -1692,10 +2362,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "KingGothalion",
@@ -1706,10 +2380,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Kirarahime",
@@ -1720,10 +2398,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Kiwad",
@@ -1734,10 +2416,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Kr1ptonPlayer",
@@ -1748,10 +2434,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Kretduy",
@@ -1762,10 +2452,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "L1feWater",
@@ -1776,10 +2470,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "LaborOfLove",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LadyNovita",
@@ -1790,10 +2502,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LadyTheLaddy",
@@ -1804,10 +2520,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LeoDoodling",
@@ -1818,10 +2538,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Leyzar-dlp",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LeyzarGamingViews",
@@ -1832,10 +2570,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LightMicke",
@@ -1846,10 +2588,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LilLexi",
@@ -1860,10 +2606,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LucianPlaysAllDay",
@@ -1874,10 +2624,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "LuckyGoblin",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "LynxAria",
@@ -1888,10 +2656,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Macho",
@@ -1902,10 +2674,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Mactics",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MadFury",
@@ -1916,10 +2706,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Makarimorph",
@@ -1930,10 +2724,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MaoMix",
@@ -1944,10 +2742,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MarcoMeatball",
@@ -1958,10 +2760,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MCGamerCZ",
@@ -1972,10 +2778,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MCMonkeys",
@@ -1986,10 +2796,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MeCore",
@@ -2000,10 +2814,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MedusaCaptures",
@@ -2014,10 +2832,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MHBlacky",
@@ -2028,10 +2850,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MichelPostma",
@@ -2042,10 +2868,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MikeTheBard",
@@ -2056,10 +2886,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Mischka",
@@ -2070,10 +2904,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MissFwuffy",
@@ -2084,10 +2922,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MisterGamer",
@@ -2098,10 +2940,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MISTLETOE2025",
@@ -2126,10 +2972,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Mogamu",
@@ -2140,10 +2990,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MOVEMBER2026",
@@ -2176,10 +3030,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MrSteelWar",
@@ -2190,10 +3048,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MrWarframeGuy",
@@ -2204,10 +3066,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "MuSingTian",
@@ -2218,10 +3084,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "N00blShowtek",
@@ -2232,10 +3102,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "NineYear22",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Nomnom",
@@ -2246,10 +3134,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "NoSympathyy",
@@ -2260,10 +3152,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Np161",
@@ -2274,10 +3170,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "OddieOwl",
@@ -2288,10 +3188,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "OOSIJ",
@@ -2302,10 +3206,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "OriginalWickedfun",
@@ -2316,10 +3224,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "OrpheusDeluxe",
@@ -2330,10 +3242,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Ozku",
@@ -2344,10 +3260,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PammyJammy",
@@ -2358,10 +3278,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Pandaahh",
@@ -2372,10 +3296,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PapaTLion",
@@ -2386,10 +3314,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Parvos",
@@ -2406,6 +3338,20 @@
       "lastVerifiedAt": null
     },
     {
+      "code": "PherpLancer",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
       "code": "PlagueDirector",
       "category": "creator",
       "status": "unknown",
@@ -2414,10 +3360,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PlexiCosplay",
@@ -2428,10 +3378,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PokketNinja",
@@ -2442,10 +3396,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PostiTV",
@@ -2456,10 +3414,56 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Pride2022",
+      "category": "temporary",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Pride2023",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2026-02-04",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Pride2025",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2026-06-30",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Pride2026",
@@ -2488,10 +3492,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ProfessorBroman",
@@ -2502,10 +3510,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Purkinje",
@@ -2516,10 +3528,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PurpleFlurp",
@@ -2530,10 +3546,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Pyrah",
@@ -2544,10 +3564,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "PyrrhicSerenity",
@@ -2558,10 +3582,70 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "QTCC",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2022-08-09",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "QTCC10kBundle",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "QTCC2",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2022-08-09",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "QTCC5kReward",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "QueenMisrule",
@@ -2572,10 +3656,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "QuiteShallow",
@@ -2586,10 +3674,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "r/warframe",
@@ -2614,10 +3706,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Rahetalius",
@@ -2628,10 +3724,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Rahny",
@@ -2642,10 +3742,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "RainbowWaffles",
@@ -2656,10 +3760,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "RelentlessZen",
@@ -2670,10 +3778,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "RememberUs",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2022-06-12",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ReyGanso",
@@ -2684,10 +3810,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Riesling",
@@ -2698,10 +3828,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Rippz0r",
@@ -2712,10 +3846,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Ritens",
@@ -2726,10 +3864,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "RoboMythos",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "RoyalPrat",
@@ -2740,10 +3896,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "RustyFin",
@@ -2754,10 +3914,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Sapmatic",
@@ -2768,10 +3932,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SarahTsang",
@@ -2782,10 +3950,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Scallion",
@@ -2796,10 +3968,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ScarletMoon",
@@ -2810,10 +3986,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Searyn",
@@ -2824,10 +4004,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SerdarSari",
@@ -2838,10 +4022,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Sharlazard",
@@ -2852,10 +4040,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Shenpai",
@@ -2866,10 +4058,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "ShenZhao",
@@ -2880,10 +4076,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Sherpa",
@@ -2894,10 +4094,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "ShiroKosha",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Shul",
@@ -2908,10 +4126,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Shy_AnaBanana",
@@ -2922,10 +4144,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SiejoUmbra",
@@ -2936,10 +4162,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SilentMashiko",
@@ -2950,10 +4180,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SillFix",
@@ -2964,10 +4198,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Silvervale",
@@ -2978,10 +4216,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SkillUp",
@@ -2992,10 +4234,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Smettbonia",
@@ -3006,10 +4252,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Smoodie",
@@ -3020,10 +4270,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Sn0wRC",
@@ -3034,10 +4288,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SnootyDeath",
@@ -3048,10 +4306,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SpaceWaifu",
@@ -3062,10 +4324,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Spandy",
@@ -3076,24 +4342,32 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "SPECIALEFFECT",
       "category": "creator",
-      "status": "unknown",
+      "status": "active",
       "expiresAt": null,
       "sources": [
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Str8opticroyal",
@@ -3104,10 +4378,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Strippin",
@@ -3118,10 +4396,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "StudioCyen",
@@ -3132,10 +4414,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TacticalPotato",
@@ -3146,10 +4432,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Tanchan",
@@ -3160,10 +4450,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TBGKaru",
@@ -3174,10 +4468,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Teawrex",
@@ -3188,10 +4486,42 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "TennoBen",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "TheDeadHaveDebts",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TheGamio",
@@ -3202,10 +4532,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TheKengineer",
@@ -3216,10 +4550,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Thepanda8",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TinBears",
@@ -3230,10 +4582,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TioMario",
@@ -3244,10 +4600,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TioRamon",
@@ -3258,10 +4618,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Tortoise",
@@ -3272,10 +4636,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TotalN3wb",
@@ -3286,10 +4654,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "TrashFrame",
@@ -3300,10 +4672,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Triburos",
@@ -3314,10 +4690,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Tweet4Tenno",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Twila",
@@ -3328,10 +4722,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "UnrealYuki",
@@ -3342,10 +4740,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "UpsideDownSmore",
@@ -3356,10 +4758,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "UreiFen",
@@ -3370,10 +4776,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "VAMP6X6X6X",
@@ -3384,10 +4794,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Vamppire",
@@ -3398,10 +4812,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Varlinator",
@@ -3412,10 +4830,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "VashCowaii",
@@ -3426,10 +4848,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Vernoc",
@@ -3440,10 +4866,42 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "ViceroyCyndr",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "VikHayes",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "VoidFissureBR",
@@ -3454,10 +4912,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Voli",
@@ -3468,10 +4930,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "VoltTheHero",
@@ -3482,10 +4948,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "Voruna",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2026-04-15",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "VVhiteAngel",
@@ -3496,10 +4980,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "WalterDV",
@@ -3510,10 +4998,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Wanderbots",
@@ -3524,10 +5016,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "WarframeCommunityDiscord",
@@ -3572,6 +5068,20 @@
       "lastVerifiedAt": null
     },
     {
+      "code": "WarWithin",
+      "category": "unclassified",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
       "code": "WealWest",
       "category": "creator",
       "status": "unknown",
@@ -3580,10 +5090,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "WF20-4Gamer",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2020-11-01",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "WideScreenJohn",
@@ -3594,10 +5122,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Woxli",
@@ -3608,10 +5140,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "xBocchanVTx",
@@ -3622,10 +5158,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Xenogelion",
@@ -3636,10 +5176,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "XiaoGuang",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "XxVampixx",
@@ -3650,10 +5208,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "YourLuckyClover",
@@ -3664,10 +5226,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Zarionis",
@@ -3678,10 +5244,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Zkoichi",
@@ -3692,10 +5262,28 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
+    },
+    {
+      "code": "ZliDe",
+      "category": "creator",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-13"
     },
     {
       "code": "Zxpfer",
@@ -3706,10 +5294,14 @@
         {
           "name": "Warframe Wiki — Creator Glyphs",
           "url": "https://wiki.warframe.com/w/Glyph"
+        },
+        {
+          "name": "Warframe Wiki — Glyph / Creator Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
         }
       ],
       "firstSeenAt": null,
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-13"
     }
   ]
 }
