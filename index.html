@@ -1055,8 +1055,8 @@
           : record.category === category && !(record.category === "temporary" && record.status === "expired"));
         if (category === "temporary") {
           categoryRecords.sort((a, b) => {
-            const dateA = a.expiresAt ? Date.parse(\`\${a.expiresAt}T00:00:00Z\`) : Number.POSITIVE_INFINITY;
-            const dateB = b.expiresAt ? Date.parse(\`\${b.expiresAt}T00:00:00Z\`) : Number.POSITIVE_INFINITY;
+            const dateA = a.expiresAt ? Date.parse(`${a.expiresAt}T00:00:00Z`) : Number.POSITIVE_INFINITY;
+            const dateB = b.expiresAt ? Date.parse(`${b.expiresAt}T00:00:00Z`) : Number.POSITIVE_INFINITY;
             return (dateA - dateB) || a.code.localeCompare(b.code, "en", { sensitivity: "base" });
           });
         }
