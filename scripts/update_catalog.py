@@ -140,12 +140,14 @@ def is_time_limited_active_code(cells: list[dict]) -> bool:
 
 
 def extract_expiry_date(cells: list[dict], *, inactive: bool = False) -> str | None:
-    """Return the end date; a lone active-table date is not assumed to be an expiry."""
+    """Return a confirmed end date only when the source provides a date range.
+
+    The Wiki column is named "Dates Active"; a single date can be a start date,
+    even in its inactive table, and must not be mistaken for the expiration date.
+    """
     if len(cells) <= 3:
         return None
     dates = re.findall(r"\d{4}-\d{2}-\d{2}", cells[3].get("text", ""))
-    if inactive and dates:
-        return dates[-1]
     return dates[-1] if len(dates) >= 2 else None
 
 
