@@ -377,6 +377,16 @@
         padding: 8px;
       }
     }
+    .category-heading {
+      grid-column: 1 / -1;
+      margin: 18px 0 2px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
@@ -641,6 +651,19 @@
       }
     };
 
+    const CATEGORY_LABELS = {
+      en: { temporary: "Temporary Promo Codes", creator: "Content Creator Glyphs", community: "Community Glyphs", unclassified: "Needs Classification" },
+      zh: { temporary: "限时促销代码", creator: "内容创作者浮印", community: "社区浮印", unclassified: "待分类" },
+      hi: { temporary: "अस्थायी प्रोमो कोड", creator: "कंटेंट क्रिएटर ग्लिफ़", community: "समुदाय ग्लिफ़", unclassified: "वर्गीकरण बाकी" },
+      es: { temporary: "Códigos promocionales temporales", creator: "Glifos de creadores", community: "Glifos de la comunidad", unclassified: "Pendientes de clasificar" },
+      fr: { temporary: "Codes promotionnels temporaires", creator: "Glyphes de créateurs", community: "Glyphes communautaires", unclassified: "À classer" },
+      ar: { temporary: "أكواد ترويجية مؤقتة", creator: "رموز منشئي المحتوى", community: "رموز المجتمع", unclassified: "بانتظار التصنيف" },
+      bn: { temporary: "অস্থায়ী প্রোমো কোড", creator: "কনটেন্ট ক্রিয়েটর গ্লিফ", community: "কমিউনিটি গ্লিফ", unclassified: "শ্রেণিবিন্যাস বাকি" },
+      pt: { temporary: "Códigos promocionais temporários", creator: "Glifos de criadores de conteúdo", community: "Glifos da comunidade", unclassified: "Aguardando classificação" },
+      ru: { temporary: "Временные промокоды", creator: "Глифы авторов контента", community: "Глифы сообщества", unclassified: "Ожидает классификации" },
+      ja: { temporary: "期間限定プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", unclassified: "未分類" }
+    };
+
     const LANG_KEY = "wf_glyph_lang_v2";
     let currentLang = "en";
     try {
@@ -655,6 +678,7 @@
     }
 
     // All 264 glyph codes sorted alphabetically
+    let GLYPH_RECORDS = [];
     let GLYPH_CODES = [];
 
     async function loadGlyphCatalog() {
@@ -664,12 +688,15 @@
       if (!data || data.schemaVersion !== 1 || !Array.isArray(data.records)) {
         throw new Error('Invalid catalog data format.');
       }
-      const codes = data.records.map(item => item && typeof item.code === 'string' ? item.code.trim() : '');
+      const records = data.records;
+      const codes = records.map(item => item && typeof item.code === 'string' ? item.code.trim() : '');
       const normalized = codes.map(code => code.toLowerCase());
-      if (codes.length !== 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length) {
+      const validCategories = new Set(['temporary', 'creator', 'community', 'unclassified']);
+      if (codes.length !== 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length || records.some(item => !validCategories.has(item.category))) {
         throw new Error('Catalog validation failed.');
       }
-      GLYPH_CODES = codes.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+      GLYPH_RECORDS = records.slice().sort((a, b) => a.code.localeCompare(b.code, 'en', { sensitivity: 'base' }));
+      GLYPH_CODES = GLYPH_RECORDS.map(item => item.code);
     }
 
     const WIKI_OVERRIDES = {
@@ -904,12 +931,12 @@
       clearBtn.style.display = query ? "block" : "none";
 
       const filtered = query
-        ? GLYPH_CODES.filter(code => code.toLowerCase().includes(query))
-        : GLYPH_CODES;
+        ? GLYPH_RECORDS.filter(record => record.code.toLowerCase().includes(query))
+        : GLYPH_RECORDS;
 
-      statsEl.textContent = filtered.length === GLYPH_CODES.length
-        ? dict.totalGlyphs(GLYPH_CODES.length)
-        : dict.filteredGlyphs(filtered.length, GLYPH_CODES.length);
+      statsEl.textContent = filtered.length === GLYPH_RECORDS.length
+        ? dict.totalGlyphs(GLYPH_RECORDS.length)
+        : dict.filteredGlyphs(filtered.length, GLYPH_RECORDS.length);
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
@@ -921,34 +948,46 @@
       }
 
       const fragment = document.createDocumentFragment();
+      const categoryOrder = ["temporary", "creator", "community", "unclassified"];
 
-      filtered.forEach(code => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.dataset.code = code;
+      categoryOrder.forEach(category => {
+        const categoryRecords = filtered.filter(record => record.category === category);
+        if (!categoryRecords.length) return;
 
-        const redeemUrl = `https://www.warframe.com/promocode?code=${encodeURIComponent(code)}`;
+        const heading = document.createElement("h2");
+        heading.className = "category-heading";
+        heading.textContent = (CATEGORY_LABELS[currentLang] || CATEGORY_LABELS.en)[category];
+        fragment.appendChild(heading);
 
-        card.innerHTML = `
-          <div class="glyph-box">
-            <img class="glyph-img" alt="${escapeHtml(dict.glyphAltPrefix)} ${escapeHtml(code)}" style="display:none;">
-            <div class="glyph-placeholder">
-              <span class="initials">${escapeHtml(getInitials(code))}</span>
-              <span>${escapeHtml(dict.glyphLabel)}</span>
+        categoryRecords.forEach(record => {
+          const code = record.code;
+          const card = document.createElement("article");
+          card.className = "card";
+          card.dataset.code = code;
+
+          const redeemUrl = `https://www.warframe.com/promocode?code=${encodeURIComponent(code)}`;
+
+          card.innerHTML = `
+            <div class="glyph-box">
+              <img class="glyph-img" alt="${escapeHtml(dict.glyphAltPrefix)} ${escapeHtml(code)}" style="display:none;">
+              <div class="glyph-placeholder">
+                <span class="initials">${escapeHtml(getInitials(code))}</span>
+                <span>${escapeHtml(dict.glyphLabel)}</span>
+              </div>
             </div>
-          </div>
-          <div class="code-name">${escapeHtml(code)}</div>
-          <div class="actions">
-            <button type="button" class="btn copy-btn">${escapeHtml(dict.copy)}</button>
-            <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener">${escapeHtml(dict.redeem)}</a>
-          </div>
-        `;
+            <div class="code-name">${escapeHtml(code)}</div>
+            <div class="actions">
+              <button type="button" class="btn copy-btn">${escapeHtml(dict.copy)}</button>
+              <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener">${escapeHtml(dict.redeem)}</a>
+            </div>
+          `;
 
-        const copyBtn = card.querySelector(".copy-btn");
-        copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
+          const copyBtn = card.querySelector(".copy-btn");
+          copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
 
-        fragment.appendChild(card);
-        observer.observe(card);
+          fragment.appendChild(card);
+          observer.observe(card);
+        });
       });
 
       listEl.innerHTML = "";
