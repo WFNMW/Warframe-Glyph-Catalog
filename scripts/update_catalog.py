@@ -176,7 +176,9 @@ def main() -> None:
                 # A single date may be a start/announcement date, not an expiry.
                 if len(dates) >= 2:
                     expiry = dates[-1]
-            status = "expired" if expiry and dt.date.fromisoformat(expiry) < today else "active"
+            effective_expiry = expiry or (item.get("expiresAt") if item else None)
+            status = "expired" if effective_expiry and dt.date.fromisoformat(effective_expiry) < today else "active"
+            expiry = effective_expiry
             if item is None:
                 item = {
                     "code": first, "category": "temporary", "status": status,
@@ -200,6 +202,7 @@ def main() -> None:
             item = by_code.get(folded)
             if item is not None:
                 was_expired = item.get("status") == "expired"
+                item["category"] = "temporary"
                 item["status"] = "expired"
                 item["lastVerifiedAt"] = today_text
                 source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
