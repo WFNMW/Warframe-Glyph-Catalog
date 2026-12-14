@@ -139,6 +139,49 @@
       overflow-wrap: anywhere;
     }
 
+    .catalog-tabs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      direction: ltr;
+    }
+
+    .catalog-tab {
+      min-width: 92px;
+      height: 36px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.18s, background 0.18s, border-color 0.18s;
+    }
+
+    .catalog-tab:hover {
+      color: var(--text);
+      border-color: rgba(0, 212, 255, 0.55);
+    }
+
+    .catalog-tab.is-active {
+      color: #041017;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 3px 12px rgba(0, 212, 255, 0.16);
+    }
+
+    .catalog-tab:focus-visible,
+    .catalog-switch:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .controls-bar {
       position: sticky;
       top: 12px;
@@ -666,6 +709,37 @@
       outline-offset: 2px;
     }
 
+    .catalog-switch {
+      position: fixed;
+      right: 24px;
+      bottom: calc(24px + 48px + 10px + 102px + 8px);
+      z-index: 52;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 54px;
+      padding: 0;
+      border: 1px solid rgba(0, 212, 255, 0.55);
+      border-radius: 10px;
+      background: rgba(19, 24, 34, 0.97);
+      color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      direction: ltr;
+      font: inherit;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .catalog-switch:hover {
+      background: rgba(0, 212, 255, 0.14);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
     .back-to-top {
       position: fixed;
       right: 24px;
@@ -732,6 +806,13 @@
 
       .category-heading { scroll-margin-top: 215px; }
 
+      .catalog-switch {
+        right: 14px;
+        bottom: calc(16px + 44px + 8px + 102px + 8px);
+        width: 44px;
+        height: 50px;
+      }
+
       .back-to-top {
         right: 14px;
         bottom: 16px;
@@ -778,6 +859,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .back-to-top,
+      .catalog-switch,
+      .catalog-tab,
       .category-stepper-button,
       .glyph-size-button {
         transition: none;
@@ -804,6 +887,11 @@
         <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
       </div>
     </header>
+
+    <div class="catalog-tabs" id="catalogTabs" role="group" aria-label="Catalog categories">
+      <button type="button" class="catalog-tab is-active" id="glyphsTab" aria-pressed="true">Glyphs</button>
+      <button type="button" class="catalog-tab" id="itemsTab" aria-pressed="false">Items</button>
+    </div>
 
     <div class="controls-bar">
       <div class="search-wrapper">
@@ -841,6 +929,8 @@
       </p>
     </footer>
   </div>
+
+  <button type="button" class="catalog-switch" id="catalogSwitch" aria-label="Go to item codes" title="Go to item codes">›</button>
 
   <div class="glyph-size-control" id="glyphSizeControl" role="group" aria-label="Glyph display size">
     <button type="button" class="glyph-size-button" data-size="small" aria-label="Small glyphs" title="Small glyphs" aria-pressed="false">
@@ -1119,6 +1209,19 @@
       ja: { categoryNavigation: "カテゴリー移動", previousCategory: "前のカテゴリー", nextCategory: "次のカテゴリー", backToTop: "トップへ戻る" }
     };
 
+    const CATALOG_CATEGORY_UI_LABELS = {
+      en: { group: "Catalog categories", glyphs: "Glyphs", items: "Items", switchToItems: "Go to item codes", switchToGlyphs: "Go to glyph codes", itemsEmpty: "No item-reward codes have been cataloged yet. Confirmed codes will appear here.", itemsCount: n => `${n} items`, filteredItems: (shown, total) => `${shown} of ${total} items` },
+      zh: { group: "目录类别", glyphs: "浮印", items: "道具", switchToItems: "前往道具代码", switchToGlyphs: "返回浮印代码", itemsEmpty: "目前还没有收录道具奖励代码。经过确认的代码会显示在这里。", itemsCount: n => `${n} 个道具`, filteredItems: (shown, total) => `${total} 个道具中显示 ${shown} 个` },
+      hi: { group: "कैटलॉग श्रेणियाँ", glyphs: "ग्लिफ़", items: "आइटम", switchToItems: "आइटम कोड पर जाएँ", switchToGlyphs: "ग्लिफ़ कोड पर लौटें", itemsEmpty: "अभी तक कोई आइटम-इनाम कोड सूचीबद्ध नहीं है। पुष्टि किए गए कोड यहाँ दिखेंगे।", itemsCount: n => `${n} आइटम`, filteredItems: (shown, total) => `${total} में से ${shown} आइटम` },
+      es: { group: "Categorías del catálogo", glyphs: "Glifos", items: "Objetos", switchToItems: "Ir a los códigos de objetos", switchToGlyphs: "Volver a los códigos de glifos", itemsEmpty: "Todavía no hay códigos con recompensas de objetos registrados. Los códigos confirmados aparecerán aquí.", itemsCount: n => `${n} objetos`, filteredItems: (shown, total) => `${shown} de ${total} objetos` },
+      fr: { group: "Catégories du catalogue", glyphs: "Glyphes", items: "Objets", switchToItems: "Voir les codes d’objets", switchToGlyphs: "Revenir aux codes de glyphes", itemsEmpty: "Aucun code offrant des objets n’est encore répertorié. Les codes confirmés apparaîtront ici.", itemsCount: n => `${n} objets`, filteredItems: (shown, total) => `${shown} sur ${total} objets` },
+      ar: { group: "فئات الكتالوج", glyphs: "الرموز", items: "العناصر", switchToItems: "الانتقال إلى أكواد العناصر", switchToGlyphs: "العودة إلى أكواد الرموز", itemsEmpty: "لم تتم إضافة أكواد مكافآت العناصر بعد. ستظهر هنا الأكواد التي تم التحقق منها.", itemsCount: n => `${n} عنصر`, filteredItems: (shown, total) => `${shown} من ${total} عنصر` },
+      bn: { group: "ক্যাটালগের বিভাগ", glyphs: "গ্লিফ", items: "আইটেম", switchToItems: "আইটেম কোডে যান", switchToGlyphs: "গ্লিফ কোডে ফিরে যান", itemsEmpty: "এখনও কোনো আইটেম-পুরস্কারের কোড যোগ করা হয়নি। নিশ্চিত কোডগুলো এখানে দেখা যাবে।", itemsCount: n => `${n}টি আইটেম`, filteredItems: (shown, total) => `${total}টির মধ্যে ${shown}টি আইটেম` },
+      pt: { group: "Categorias do catálogo", glyphs: "Glifos", items: "Itens", switchToItems: "Ir para os códigos de itens", switchToGlyphs: "Voltar para os códigos de glifos", itemsEmpty: "Ainda não há códigos com recompensas de itens cadastrados. Os códigos confirmados aparecerão aqui.", itemsCount: n => `${n} itens`, filteredItems: (shown, total) => `${shown} de ${total} itens` },
+      ru: { group: "Категории каталога", glyphs: "Глифы", items: "Предметы", switchToItems: "Перейти к кодам предметов", switchToGlyphs: "Вернуться к кодам глифов", itemsEmpty: "Коды с наградами в виде предметов пока не добавлены. Проверенные коды появятся здесь.", itemsCount: n => `${n} предметов`, filteredItems: (shown, total) => `${shown} из ${total} предметов` },
+      ja: { group: "カタログのカテゴリ", glyphs: "グリフ", items: "アイテム", switchToItems: "アイテムコードへ移動", switchToGlyphs: "グリフコードに戻る", itemsEmpty: "アイテム報酬コードはまだ登録されていません。確認済みのコードがここに表示されます。", itemsCount: n => `${n} 個のアイテム`, filteredItems: (shown, total) => `${total} 個中 ${shown} 個のアイテム` }
+    };
+
     const GLYPH_SIZE_UI_LABELS = {
       en: { group: "Glyph display size", small: "Small glyphs", medium: "Medium glyphs", large: "Large glyphs" },
       zh: { group: "浮印大小", small: "小型浮印", medium: "中型浮印", large: "大型浮印" },
@@ -1370,6 +1473,10 @@
     }
 
     const listEl = document.getElementById("list");
+    const catalogTabsEl = document.getElementById("catalogTabs");
+    const glyphsTabEl = document.getElementById("glyphsTab");
+    const itemsTabEl = document.getElementById("itemsTab");
+    const catalogSwitchEl = document.getElementById("catalogSwitch");
     const searchEl = document.getElementById("search");
     const clearBtn = document.getElementById("clearSearch");
     const statsEl = document.getElementById("stats");
@@ -1382,6 +1489,39 @@
     const glyphSizeControlEl = document.getElementById("glyphSizeControl");
     const glyphSizeButtons = Array.from(glyphSizeControlEl.querySelectorAll("[data-size]"));
     const backToTopEl = document.getElementById("backToTop");
+    let activeCatalogCategory = "glyphs";
+
+    function updateCatalogCategoryControls() {
+      const labels = CATALOG_CATEGORY_UI_LABELS[currentLang] || CATALOG_CATEGORY_UI_LABELS.en;
+      const showingGlyphs = activeCatalogCategory === "glyphs";
+      catalogTabsEl.setAttribute("aria-label", labels.group);
+      glyphsTabEl.textContent = labels.glyphs;
+      itemsTabEl.textContent = labels.items;
+      glyphsTabEl.classList.toggle("is-active", showingGlyphs);
+      itemsTabEl.classList.toggle("is-active", !showingGlyphs);
+      glyphsTabEl.setAttribute("aria-pressed", showingGlyphs ? "true" : "false");
+      itemsTabEl.setAttribute("aria-pressed", showingGlyphs ? "false" : "true");
+      catalogSwitchEl.textContent = showingGlyphs ? "›" : "‹";
+      const switchLabel = showingGlyphs ? labels.switchToItems : labels.switchToGlyphs;
+      catalogSwitchEl.setAttribute("aria-label", switchLabel);
+      catalogSwitchEl.title = switchLabel;
+    }
+
+    function setCatalogCategory(category) {
+      if (!["glyphs", "items"].includes(category) || category === activeCatalogCategory) return;
+      activeCatalogCategory = category;
+      updateCatalogCategoryControls();
+      render(searchEl.value);
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
+    glyphsTabEl.addEventListener("click", () => setCatalogCategory("glyphs"));
+    itemsTabEl.addEventListener("click", () => setCatalogCategory("items"));
+    catalogSwitchEl.addEventListener("click", () => {
+      setCatalogCategory(activeCatalogCategory === "glyphs" ? "items" : "glyphs");
+    });
 
     function loadCardImage(card) {
       const img = card.querySelector(".glyph-img");
@@ -1458,6 +1598,7 @@
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
       updateGlyphSizeLabels();
+      updateCatalogCategoryControls();
       const navLabels = NAV_UI_LABELS[currentLang] || NAV_UI_LABELS.en;
       categoryStepperEl.setAttribute("aria-label", navLabels.categoryNavigation);
       previousCategoryEl.setAttribute("aria-label", navLabels.previousCategory);
@@ -1609,19 +1750,32 @@
       const query = filter.trim().toLowerCase();
       clearBtn.style.display = query ? "block" : "none";
 
+      const categoryLabels = CATALOG_CATEGORY_UI_LABELS[currentLang] || CATALOG_CATEGORY_UI_LABELS.en;
+      const sourceRecords = activeCatalogCategory === "items"
+        ? GLYPH_RECORDS.filter(record => record.catalogType === "items")
+        : GLYPH_RECORDS.filter(record => record.catalogType !== "items");
       const filtered = query
-        ? GLYPH_RECORDS.filter(record => record.code.toLowerCase().includes(query))
-        : GLYPH_RECORDS;
+        ? sourceRecords.filter(record => record.code.toLowerCase().includes(query))
+        : sourceRecords;
 
-      statsEl.textContent = filtered.length === GLYPH_RECORDS.length
-        ? dict.totalGlyphs(GLYPH_RECORDS.length)
-        : dict.filteredGlyphs(filtered.length, GLYPH_RECORDS.length);
+      if (activeCatalogCategory === "items") {
+        statsEl.textContent = filtered.length === sourceRecords.length
+          ? categoryLabels.itemsCount(sourceRecords.length)
+          : categoryLabels.filteredItems(filtered.length, sourceRecords.length);
+      } else {
+        statsEl.textContent = filtered.length === sourceRecords.length
+          ? dict.totalGlyphs(sourceRecords.length)
+          : dict.filteredGlyphs(filtered.length, sourceRecords.length);
+      }
 
       if (filtered.length === 0) {
         renderCategoryStepper([]);
+        const emptyMessage = activeCatalogCategory === "items"
+          ? categoryLabels.itemsEmpty
+          : dict.empty(filter);
         listEl.innerHTML = `
           <div class="empty-state">
-            ${dict.empty(filter)}
+            ${emptyMessage}
           </div>
         `;
         return;
