@@ -93,7 +93,7 @@ codes = [item.get("code", "").strip() for item in records]
 assert len(records) >= 264, f"Unexpectedly small catalog: {len(records)}"
 assert all(codes), "Blank code found"
 assert len({code.casefold() for code in codes}) == len(codes), "Duplicate code found"
-allowed_categories = {"temporary", "creator", "community", "unclassified"}
+allowed_categories = {"temporary", "permanent", "creator", "community"}
 allowed_statuses = {"unknown", "active", "expired"}
 for item in records:
     assert item.get("category") in allowed_categories, f"Invalid category: {item}"
@@ -120,6 +120,9 @@ for page in ("index.html", "Warframe Glyph Catalog.html"):
     assert re.search(r"\.actions\s*\{[^}]*display:\s*grid", page_text, re.S), f"{page} does not use adaptive action layout"
     assert re.search(r"\.btn\s*\{[^}]*min-width:\s*0", page_text, re.S), f"{page} buttons can still overflow narrow cards"
     assert "categoryRecords.sort" in page_text, f"{page} does not sort temporary codes by expiry"
+    assert 'const categoryOrder = ["temporary", "permanent", "creator", "community", "expired"]' in page_text, (
+        f"{page} must place permanent promo codes immediately after temporary promo codes"
+    )
     assert "new Date().toISOString().slice(0, 10)" in page_text, f"{page} must use the UTC calendar date for expiry"
     assert "isRecordExpired" in page_text and "record.expiresAt < todayUTC" in page_text, (
         f"{page} must move stale active records with a confirmed past expiry into the expired category"
