@@ -167,3 +167,11 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [ ] Executar os testes offline, smoke test Chromium, validação do catálogo e coleta real da Wiki no workflow de PR.
 - [ ] Confirmar que o número de registros, as categorias e o histórico após a coleta real refletem apenas códigos Glyph.
 - [ ] Confirmar o deploy completo após o merge.
+
+
+## Ajuste de validação — sequência dinâmica das categorias
+
+- [x] Atualizar o smoke test para derivar a ordem das categorias a partir dos registros presentes no catálogo.
+- [x] Incluir `Needs Classification` quando houver códigos globais sem categoria de criador/comunidade.
+- [x] Não exigir a categoria de expirados quando ela estiver vazia, preservando o comportamento da interface que oculta categorias sem registros.
+- [x] Verificar as setas até a última categoria visível e o retorno para a categoria anterior.
