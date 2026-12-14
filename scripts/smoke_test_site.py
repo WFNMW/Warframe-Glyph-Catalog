@@ -673,9 +673,9 @@ def main() -> None:
             assert not page.locator("#backToTop").is_visible()
 
             # A search result in one category hides the category arrows.
-            page.locator("#search").fill("Pride2026")
+            page.locator("#search").fill("CARRYTHEFIRE")
             assert page.locator("#list article.card").count() == 1, (
-                "Search did not filter the catalog"
+                "Search did not filter the glyph catalog"
             )
             assert page.locator("#categoryStepper").is_hidden()
 
