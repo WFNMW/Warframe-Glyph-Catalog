@@ -90,8 +90,6 @@ class ParsedWikiPage:
     community_codes: list[str]
     headings: set[str]
     table_headers: dict[str, list[list[str]]]
-    community_heading_paths: list[list[tuple[int, str]]]
-    community_anchor_debug: list[dict]
 
 
 class WikiPageParser(HTMLParser):
@@ -115,19 +113,8 @@ class WikiPageParser(HTMLParser):
         self.creator_links: list[str] = []
         self.community_links: list[str] = []
         self.community_codes: list[str] = []
-        self.in_community_code_list_item = False
-        self.in_community_code_anchor = False
-        self.community_code_anchor_buffer: list[str] = []
-        self.community_code_anchor_url = ""
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
-        self.community_heading_paths: list[list[tuple[int, str]]] = []
-        self.community_anchor_debug: list[dict] = []
-        self.in_debug_community_anchor = False
-        self.debug_community_anchor_buffer: list[str] = []
-        self.debug_community_anchor_url = ""
-        self.debug_community_anchor_path: list[tuple[int, str]] = []
-        self.debug_community_anchor_in_list = False
 
     def in_creator_community_code_section(self) -> bool:
         """The promo-code list is the Community Glyphs subsection under Creator Glyphs.
@@ -150,8 +137,6 @@ class WikiPageParser(HTMLParser):
             self.in_heading = True
             self.heading_tag = tag
             self.heading_buffer = []
-        elif tag == "li" and self.in_creator_community_code_section():
-            self.in_community_code_list_item = True
         elif tag == "table":
             self.table_headers = []
         elif tag == "tr":
@@ -168,82 +153,26 @@ class WikiPageParser(HTMLParser):
             section_titles = [title for _, title in self.heading_stack]
             in_community_code_section = self.in_creator_community_code_section()
             href = attrs_dict.get("href")
-            if any("community glyph" in title for title in section_titles):
-                self.in_debug_community_anchor = True
-                self.debug_community_anchor_buffer = []
-                self.debug_community_anchor_url = (
-                    urllib.parse.urljoin("https://wiki.warframe.com", href)
-                    if href else ""
-                )
-                self.debug_community_anchor_path = list(self.heading_stack)
-                self.debug_community_anchor_in_list = self.in_community_code_list_item
-            if in_community_code_section and self.in_community_code_list_item:
-                self.in_community_code_anchor = True
-                self.community_code_anchor_buffer = []
-                self.community_code_anchor_url = (
-                    urllib.parse.urljoin("https://wiki.warframe.com", href)
-                    if href else ""
-                )
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
-                if in_community_code_section and self.in_community_code_list_item:
-                    parsed_link = urllib.parse.urlparse(full_url)
-                    is_internal_wiki_page = (
-                        parsed_link.scheme == "https"
-                        and (parsed_link.hostname or "").casefold() == "wiki.warframe.com"
-                        and parsed_link.path.startswith("/w/")
-                    )
-                    if is_internal_wiki_page or code_from_link(full_url):
+                if in_community_code_section:
+                    community_code = code_from_link(full_url)
+                    if community_code:
                         self.community_links.append(full_url)
+                        self.community_codes.append(community_code)
                 elif any("creator glyph" in title for title in section_titles):
                     self.creator_links.append(full_url)
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "a" and self.in_debug_community_anchor:
-            self.community_anchor_debug.append({
-                "path": self.debug_community_anchor_path,
-                "inListItem": self.debug_community_anchor_in_list,
-                "href": self.debug_community_anchor_url,
-                "text": " ".join("".join(self.debug_community_anchor_buffer).split()),
-            })
-            self.in_debug_community_anchor = False
-            self.debug_community_anchor_buffer = []
-            self.debug_community_anchor_url = ""
-            self.debug_community_anchor_path = []
-            self.debug_community_anchor_in_list = False
-        if tag == "a" and self.in_community_code_anchor:
-            candidate = " ".join("".join(self.community_code_anchor_buffer).split())
-            parsed = urllib.parse.urlparse(self.community_code_anchor_url)
-            is_internal_wiki_page = (
-                parsed.scheme == "https"
-                and (parsed.hostname or "").casefold() == "wiki.warframe.com"
-                and parsed.path.startswith("/w/")
-            )
-            direct_promo_code = code_from_link(self.community_code_anchor_url)
-            if direct_promo_code:
-                self.community_codes.append(direct_promo_code)
-            elif (
-                is_internal_wiki_page
-                and is_valid_code_text(candidate)
-                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
-            ):
-                self.community_codes.append(candidate)
-            self.in_community_code_anchor = False
-            self.community_code_anchor_buffer = []
-            self.community_code_anchor_url = ""
-        elif tag == "li" and self.in_community_code_list_item:
-            self.in_community_code_list_item = False
-        elif tag in {"h2", "h3", "h4"} and self.in_heading:
+        if tag in {"h2", "h3", "h4"} and self.in_heading:
             self.heading = normalize_section(" ".join("".join(self.heading_buffer).split()))
             level = int(self.heading_tag[1])
             while self.heading_stack and self.heading_stack[-1][0] >= level:
                 self.heading_stack.pop()
             self.heading_stack.append((level, self.heading))
             self.headings.add(self.heading)
-            if self.heading == "community glyphs":
-                self.community_heading_paths.append(list(self.heading_stack))
             self.in_heading = False
         elif tag in {"td", "th"} and self.in_cell:
             cell = {
@@ -278,10 +207,6 @@ class WikiPageParser(HTMLParser):
             self.heading_buffer.append(data)
         if self.in_cell:
             self.cell_buffer.append(data)
-        if self.in_community_code_anchor:
-            self.community_code_anchor_buffer.append(data)
-        if self.in_debug_community_anchor:
-            self.debug_community_anchor_buffer.append(data)
 
 
 def parse_wiki_document(html_text: str) -> ParsedWikiPage:
@@ -295,8 +220,6 @@ def parse_wiki_document(html_text: str) -> ParsedWikiPage:
         community_codes=parser.community_codes,
         headings=parser.headings,
         table_headers=parser.table_headers_by_section,
-        community_heading_paths=parser.community_heading_paths,
-        community_anchor_debug=parser.community_anchor_debug,
     )
 
 
@@ -493,14 +416,6 @@ def main() -> None:
     promo_page = parse_wiki_document(fetch_page("Promo_Codes"))
     glyph_page = parse_wiki_document(fetch_page("Glyph"))
     validate_promo_structure(promo_page)
-    print("COMMUNITY_WIKI_STRUCTURE " + json.dumps({
-        "headingPaths": glyph_page.community_heading_paths,
-        "creatorCommunityAnchors": [
-            anchor for anchor in glyph_page.community_anchor_debug
-            if any(title == "creator glyphs" for _, title in anchor["path"])
-            and anchor["path"][-1][1] == "community glyphs"
-        ],
-    }, ensure_ascii=False))
     if not any("creator glyph" in heading for heading in glyph_page.headings):
         raise RuntimeError("Glyph page is missing its Creator Glyphs section; no files changed.")
     if not any("community glyph" in heading for heading in glyph_page.headings):
