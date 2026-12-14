@@ -110,6 +110,16 @@ for item in records:
     if item.get("expiresAt") is not None:
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["expiresAt"])
         date.fromisoformat(item["expiresAt"])
+    assert item.get("catalogType") in {None, "items"}, f"Invalid catalog type: {item}"
+    if item.get("catalogType") == "items":
+        assert item.get("category") in {"temporary", "permanent"}, f"Invalid item validity category: {item}"
+        assert isinstance(item.get("type"), str) and item["type"], f"Item record is missing reward type: {item}"
+        assert isinstance(item.get("context", ""), str), f"Malformed item context: {item}"
+        assert isinstance(item.get("rewards"), list), f"Item record is missing reward list: {item}"
+        assert all(isinstance(reward, str) and reward.strip() for reward in item["rewards"]), f"Malformed reward entry: {item}"
+item_records = [item for item in records if item.get("catalogType") == "items"]
+assert len(item_records) >= 5, f"Expected the initial verified item reward set, found {len(item_records)}"
+assert len({item["code"].casefold() for item in item_records}) == len(item_records)
 assert history.get("schemaVersion") == 1 and isinstance(history.get("events"), list)
 pages = []
 for page in ("index.html", "Warframe Glyph Catalog.html"):
@@ -143,6 +153,13 @@ for page in ("index.html", "Warframe Glyph Catalog.html"):
     assert 'id="previousCategory"' in page_text and 'id="nextCategory"' in page_text, f"{page} is missing category direction controls"
     assert 'id="backToTop"' in page_text, f"{page} is missing the back-to-top control"
     assert 'id="glyphSizeControl"' in page_text, f"{page} is missing the floating glyph size selector"
+    assert 'id="catalogSwitch"' in page_text and 'id="itemsTab"' in page_text, f"{page} is missing the main category switch"
+    assert "record.catalogType === \"items\"" in page_text, f"{page} does not split item and glyph records"
+    assert 'data-code-details' in page_text and 'function openRecordDetails(record, trigger)' in page_text, f"{page} is missing the shared details button and reward modal"
+    assert 'id="rewardModal"' in page_text and 'id="rewardModalList"' in page_text, f"{page} is missing the reward details dialog"
+    assert ".item-placeholder" in page_text and ".reward-details-btn" in page_text, f"{page} is missing the shared item-card layout"
+    assert re.search(r'\.glyph-size-control\s*\{[^}]*width:\s*42px', page_text, re.S), f"{page} floating controls should be narrowed on desktop"
+    assert re.search(r'\.catalog-switch\s*\{[^}]*width:\s*42px;[^}]*height:\s*68px', page_text, re.S), f"{page} category arrow should align with the narrowed rail and be taller"
     assert len(re.findall(r'data-size="(?:small|medium|large)"', page_text)) == 3, f"{page} must expose small, medium and large size options"
     assert "GLYPH_SIZE_KEY" in page_text, f"{page} does not persist the selected glyph size"
     assert "object-fit: contain" in page_text, f"{page} must preserve glyph image proportions"
