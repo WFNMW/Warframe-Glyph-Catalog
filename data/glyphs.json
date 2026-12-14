@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T04:10:01+00:00",
+  "generatedAt": "2026-12-14T04:23:38+00:00",
   "lastCheckedAt": "2026-12-14",
   "records": [
     {
@@ -701,7 +701,7 @@
     },
     {
       "code": "CARRYTHEFIRE",
-      "category": "creator",
+      "category": "unclassified",
       "status": "active",
       "expiresAt": null,
       "sources": [
@@ -1867,7 +1867,7 @@
     },
     {
       "code": "Golden",
-      "category": "creator",
+      "category": "unclassified",
       "status": "active",
       "expiresAt": null,
       "sources": [
@@ -3324,20 +3324,6 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
-      "code": "Parvos",
-      "category": "creator",
-      "status": "unknown",
-      "expiresAt": null,
-      "sources": [
-        {
-          "name": "Warframe Wiki — Creator Glyphs",
-          "url": "https://wiki.warframe.com/w/Glyph"
-        }
-      ],
-      "firstSeenAt": null,
-      "lastVerifiedAt": null
-    },
-    {
       "code": "PherpLancer",
       "category": "creator",
       "status": "unknown",
@@ -4353,7 +4339,7 @@
     },
     {
       "code": "SPECIALEFFECT",
-      "category": "creator",
+      "category": "unclassified",
       "status": "active",
       "expiresAt": null,
       "sources": [

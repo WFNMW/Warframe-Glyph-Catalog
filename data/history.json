@@ -10,6 +10,20 @@
       ],
       "added": [],
       "markedExpired": [],
+      "removedNonGlyph": [
+        "Parvos"
+      ],
+      "totalRecords": 305
+    },
+    {
+      "type": "automatic-check",
+      "date": "2026-12-14",
+      "sources": [
+        "https://wiki.warframe.com/w/Promo_Codes",
+        "https://wiki.warframe.com/w/Glyph"
+      ],
+      "added": [],
+      "markedExpired": [],
       "totalRecords": 306
     },
     {
