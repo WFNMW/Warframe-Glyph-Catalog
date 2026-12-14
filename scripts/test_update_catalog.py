@@ -34,11 +34,16 @@ def _promo_row(code: str, dates: str = "2026-12-01 to 2027-01-01") -> str:
 
 
 def _promo_page(active: tuple[str, ...] = (), inactive: tuple[str, ...] = ()) -> str:
-    html = ["<h2>Active Codes</h2><table>"]
+    headers = (
+        "<thead><tr><th>Code</th><th>Type</th><th>Context</th>"
+        "<th>Dates Active</th><th>Reward(s)</th><th>References</th></tr></thead><tbody>"
+    )
+    html = ["<h2>Active Codes</h2><table>", headers]
     html.extend(_promo_row(code, dates) for code, dates in active)
-    html.append("</table><h2>Inactive Codes</h2><table>")
+    html.append("</tbody></table><h2>Inactive Codes</h2><table>")
+    html.append(headers)
     html.extend(_promo_row(code, dates) for code, dates in inactive)
-    html.append("</table>")
+    html.append("</tbody></table>")
     return "".join(html)
 
 
@@ -121,6 +126,27 @@ class UpdaterFixtureTests(unittest.TestCase):
         self.assertEqual(len(links), 1)
         self.assertEqual(update_catalog.code_from_link(links[0]), "FixtureCreator")
 
+
+    def test_untrusted_link_does_not_fall_back_to_visible_code_text(self) -> None:
+        cell = {
+            "text": "FakeCode",
+            "links": ["https://evil.example/x?code=FakeCode"],
+        }
+        self.assertIsNone(update_catalog.code_from_cell(cell, allow_plain_text=True))
+
+    def test_plain_text_is_accepted_only_when_explicitly_enabled(self) -> None:
+        cell = {"text": "FixtureGlobalCode", "links": []}
+        self.assertIsNone(update_catalog.code_from_cell(cell))
+        self.assertEqual(update_catalog.code_from_cell(cell, allow_plain_text=True), "FixtureGlobalCode")
+
+    def test_promo_page_requires_both_structured_tables(self) -> None:
+        page = update_catalog.parse_wiki_document(
+            "<h2>Active Codes</h2><table><tr><th>Code</th><th>Type</th>"
+            "<th>Dates Active</th></tr></table>"
+        )
+        with self.assertRaisesRegex(RuntimeError, "structure is incomplete"):
+            update_catalog.validate_promo_structure(page)
+
     def test_expiry_requires_a_confirmed_date_range(self) -> None:
         self.assertIsNone(update_catalog.extract_expiry_date([{}, {}, {}, {"text": "2026-12-01"}]))
         self.assertEqual(
@@ -128,20 +154,16 @@ class UpdaterFixtureTests(unittest.TestCase):
             "2027-01-01",
         )
 
-    @unittest.expectedFailure
     def test_external_promo_link_is_rejected(self) -> None:
         self.assertIsNone(update_catalog.code_from_link("https://evil.example/x?code=FakeCode"))
 
-    @unittest.expectedFailure
     def test_non_promo_path_on_official_host_is_rejected(self) -> None:
         self.assertIsNone(update_catalog.code_from_link("https://www.warframe.com/other?code=FakeCode"))
 
-    @unittest.expectedFailure
     def test_arbitrary_cell_words_are_not_promo_codes(self) -> None:
         self.assertIsNone(update_catalog.code_from_cell({"text": "TBD", "links": []}))
         self.assertIsNone(update_catalog.code_from_cell({"text": "Creator", "links": []}))
 
-    @unittest.expectedFailure
     def test_zero_temporary_codes_is_a_valid_source_state(self) -> None:
         records = _large_baseline()
         promo = _promo_page(active=(("GlobalGlyph", "2026-12-01 to Indefinite"),))
@@ -208,17 +230,17 @@ class UpdaterFixtureTests(unittest.TestCase):
         )
         self.assertEqual(community["category"], "community")
 
-    @unittest.expectedFailure
     def test_truncated_creator_source_is_rejected_against_previous_catalog(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
         future = (today + dt.timedelta(days=7)).isoformat()
         records = _large_baseline()
+        for item in records:
+            item["sources"] = [{"name": "Warframe Wiki — Glyph / Creator Glyphs", "url": update_catalog.GLYPH_URL}]
         promo = _promo_page(active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),))
         glyphs = _glyph_page(creators=("OnlyOneCreatorSurvived",))
-        with self.assertRaises(RuntimeError):
+        with self.assertRaisesRegex(RuntimeError, "looks truncated"):
             self.run_update(records, promo, glyphs)
 
-    @unittest.expectedFailure
     def test_impossible_date_does_not_abort_other_valid_rows(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
         future = (today + dt.timedelta(days=7)).isoformat()
