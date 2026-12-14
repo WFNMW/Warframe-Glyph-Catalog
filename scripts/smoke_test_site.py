@@ -396,7 +396,10 @@ def main() -> None:
                         selectorHeight: selector.height,
                         topButtonLeft: topButton.left,
                         topButtonRight: topButton.right,
-                        topButtonTop: topButton.top
+                        topButtonTop: topButton.top,
+                         topButtonWidth: topButton.width,
+                         topButtonHeight: topButton.height,
+                         topButtonBorderRadius: getComputedStyle(document.querySelector('#backToTop')).borderRadius
                       };
                     }""")
                     assert metrics["glyphSize"] == size, f"{width}px: {size} selection did not apply: {metrics}"
@@ -414,6 +417,15 @@ def main() -> None:
                     )
                     assert abs(metrics["selectorRight"] - metrics["topButtonRight"]) <= 1, (
                         f"{width}px: size selector is not aligned with the back-to-top button: {metrics}"
+                    )
+                    assert abs(metrics["selectorWidth"] - metrics["topButtonWidth"]) <= 1, (
+                        f"{width}px: back-to-top button does not match the size selector width: {metrics}"
+                    )
+                    assert abs(metrics["topButtonWidth"] - metrics["topButtonHeight"]) <= 1, (
+                        f"{width}px: back-to-top button is not square: {metrics}"
+                    )
+                    assert metrics["topButtonBorderRadius"] == "10px", (
+                        f"{width}px: back-to-top button should use a square shape with rounded corners: {metrics}"
                     )
                     assert metrics["selectorBottom"] <= metrics["topButtonTop"] - 7, (
                         f"{width}px: size selector overlaps the back-to-top button: {metrics}"
