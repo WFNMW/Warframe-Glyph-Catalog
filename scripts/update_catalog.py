@@ -149,6 +149,8 @@ class WikiPageParser(HTMLParser):
                 self.current_row_is_header = False
             self.cell_buffer = []
             self.cell_links = []
+        elif tag == "br" and self.in_cell:
+            self.cell_buffer.append("\n")
         elif tag == "a":
             section_titles = [title for _, title in self.heading_stack]
             in_community_code_section = self.in_creator_community_code_section()
@@ -272,10 +274,21 @@ def codes_from_cell(cell: dict, *, allow_plain_text: bool = False) -> list[str]:
     ))
     if linked:
         return linked
-    if links or not allow_plain_text:
+    if not allow_plain_text:
         return []
+    for link in links:
+        try:
+            parsed = urllib.parse.urlparse(link)
+            trusted = (
+                parsed.scheme.casefold() == "https"
+                and (parsed.hostname or "").casefold() in ALLOWED_SOURCE_HOSTS
+            )
+        except (TypeError, ValueError):
+            trusted = False
+        if not trusted:
+            return []
     raw = html.unescape(cell.get("text", "")).strip()
-    candidates = re.split(r"[\r\n;,]+", raw)
+    candidates = re.split(r"[\s,;]+", raw)
     return list(dict.fromkeys(
         candidate for part in candidates
         if is_valid_code_text(candidate := part.strip())
@@ -297,8 +310,14 @@ def is_item_reward_row(type_text: str, rewards_text: str) -> bool:
         for part in re.split(r"[;,|]", type_text)
         if normalize_header(part)
     ]
+    rewards = rewards_text or ""
+    has_item_reward = bool(ITEM_REWARD_KEYWORDS.search(rewards))
     has_non_glyph_type = any(part not in {"glyph", "glyphs"} for part in type_parts)
-    return has_non_glyph_type or bool(ITEM_REWARD_KEYWORDS.search(rewards_text or ""))
+    if not type_parts:
+        return bool(rewards.strip()) and (
+            has_item_reward or not re.search(r"\bglyphs?\b", rewards, re.IGNORECASE)
+        )
+    return has_non_glyph_type or has_item_reward
 
 
 def split_reward_items(value: str) -> list[str]:
@@ -456,6 +475,8 @@ def update_item_records(
         )
         if not is_item_reward_row(type_text, rewards_text):
             continue
+        if not type_text:
+            type_text = "Items"
 
         codes = codes_from_cell(cells[code_index], allow_plain_text=True)
         if not codes:
