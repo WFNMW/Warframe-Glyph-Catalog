@@ -1395,7 +1395,7 @@
         throw new Error('Catalog validation failed.');
       }
       GLYPH_RECORDS = records.slice().sort((a, b) => a.code.localeCompare(b.code, 'en', { sensitivity: 'base' }));
-      GLYPH_CODES = GLYPH_RECORDS.map(item => item.code);
+      GLYPH_CODES = GLYPH_RECORDS.filter(item => item.catalogType !== "items").map(item => item.code);
       catalogLastCheckedAt = data.lastCheckedAt || null;
     }
 
