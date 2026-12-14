@@ -62,9 +62,11 @@ for page in ("index.html", "Warframe Glyph Catalog.html"):
     assert "categoryRecords.sort" in page_text, f"{page} does not sort temporary codes by expiry"
     assert 'id="loadingState"' in page_text, f"{page} needs a visible initial loading state"
     assert "typeof window.IntersectionObserver" in page_text, f"{page} needs a fallback when IntersectionObserver is unavailable"
-    assert 'id="categoryNav"' in page_text, f"{page} is missing category navigation"
+    assert 'id="categoryStepper"' in page_text, f"{page} is missing category step arrows"
+    assert 'id="previousCategory"' in page_text and 'id="nextCategory"' in page_text, f"{page} is missing category direction controls"
     assert 'id="backToTop"' in page_text, f"{page} is missing the back-to-top control"
-    assert "renderCategoryNav(visibleCategories)" in page_text, f"{page} does not refresh category navigation with filtered results"
+    assert "renderCategoryStepper(visibleCategories)" in page_text, f"{page} does not refresh category arrows with filtered results"
+    assert "categoryNavSelect" not in page_text and "category-nav-select" not in page_text, f"{page} still contains the full category selector"
     assert chr(92) + "`" not in page_text and chr(92) + "${" not in page_text, f"{page} contains escaped JavaScript template syntax"
 assert pages[0] == pages[1], "The two published HTML pages must remain identical"
 assert (ROOT / "data/glyphs.json").is_file()
