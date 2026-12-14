@@ -23,6 +23,7 @@ COMMUNITY_CODES = {
     "warframecommunitydiscord", "warframewiki", "warframerunway", "r/warframe",
 }
 CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{1,63}$")
+ALLOWED_SOURCE_HOSTS = {"wiki.warframe.com", "warframe.com", "www.warframe.com", "forums.warframe.com"}
 
 
 def fetch_page(title: str) -> str:
