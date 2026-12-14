@@ -210,3 +210,13 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Registrar `verifiedCommunityCodes` no histórico automático para auditar quais códigos foram efetivamente encontrados pela fonte.
 - [x] Confirmar validação, Chromium e publicação após o hotfix.
 - [x] Manter os sete códigos comunitários conhecidos como fallback de segurança e validar a coleta dinâmica por meio de URLs oficiais de resgate dentro da subseção identificada.
+
+
+## Ações dos cartões — links Wiki e códigos expirados (2026-12-14)
+
+- [x] Adicionar um botão Wiki abaixo de Resgatar em todos os cartões, apontando para a seção correta da Wiki conforme a categoria do registro.
+- [x] Direcionar promo-codes para Active Codes ou Inactive Codes na página Promo Codes; direcionar Creator e Community Glyphs para suas seções na página Glyph.
+- [x] Ocultar Copy e Resgatar para qualquer registro explicitamente expirado ou temporariamente expirado pela data UTC, mantendo Wiki.
+- [x] Preservar Copy, Resgatar e Wiki nos itens ativos ou com validade não confirmada.
+- [x] Cobrir destinos Wiki, ordem dos botões e ausência de Copy/Resgatar em itens expirados no smoke test Chromium.
+- [x] Manter as páginas HTML idênticas e executar validação, testes e publicação completos.
