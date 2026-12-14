@@ -36,6 +36,17 @@
     },
     {
       "type": "automatic-check",
+      "date": "2026-12-14",
+      "sources": [
+        "https://wiki.warframe.com/w/Promo_Codes",
+        "https://wiki.warframe.com/w/Glyph"
+      ],
+      "added": [],
+      "markedExpired": [],
+      "totalRecords": 306
+    },
+    {
+      "type": "automatic-check",
       "date": "2026-12-13",
       "sources": [
         "https://wiki.warframe.com/w/Promo_Codes",
