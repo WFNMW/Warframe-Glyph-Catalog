@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Browse Warframe glyph promo codes, creator glyphs and community glyphs. Copy codes or redeem them on the official Warframe website.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Warframe Glyph Catalog">
+  <meta property="og:description" content="Browse Warframe glyph promo codes, creator glyphs and community glyphs. Copy codes or redeem them on the official Warframe website.">
+  <meta property="og:url" content="https://wfnmw.github.io/Warframe-Glyph-Catalog/">
+  <link rel="canonical" href="https://wfnmw.github.io/Warframe-Glyph-Catalog/">
   <title>Warframe Glyph Catalog</title>
   <style>
     :root {
@@ -382,6 +388,11 @@
       background: var(--success);
       border-color: var(--success);
       color: #03140a;
+    }
+
+    .copy-btn.copy-failed {
+      border-color: #ff8a80;
+      color: #ff8a80;
     }
 
     .redeem-btn {
@@ -1277,15 +1288,19 @@
 
     async function resolveGlyphImage(imgEl, placeholderEl, code) {
       if (imageCache[code]) {
-        imgEl.src = imageCache[code];
+        const cachedUrl = imageCache[code];
         imgEl.onload = () => {
           imgEl.style.display = "block";
           placeholderEl.style.display = "none";
         };
         imgEl.onerror = () => {
           delete imageCache[code];
+          imgEl.removeAttribute("src");
+          imgEl.style.display = "none";
+          placeholderEl.style.display = "flex";
           resolveGlyphImage(imgEl, placeholderEl, code);
         };
+        imgEl.src = cachedUrl;
         return;
       }
 
@@ -1673,35 +1688,57 @@
     }
 
     function copyCode(code, btn) {
-      const dict = t();
       const onSuccess = () => {
-        btn.textContent = dict.copied;
+        btn.textContent = t().copied;
+        btn.classList.remove("copy-failed");
         btn.classList.add("copied");
+        btn.removeAttribute("title");
         setTimeout(() => {
           btn.textContent = t().copy;
           btn.classList.remove("copied");
         }, 1500);
       };
+      const onFailure = () => {
+        btn.textContent = t().copy;
+        btn.classList.remove("copied");
+        btn.classList.add("copy-failed");
+        btn.title = "Copy failed. Your browser did not allow clipboard access.";
+        setTimeout(() => btn.classList.remove("copy-failed"), 2500);
+      };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(onSuccess).catch(() => fallbackCopy(code, onSuccess));
+        Promise.resolve()
+          .then(() => navigator.clipboard.writeText(code))
+          .then(onSuccess)
+          .catch(() => {
+            if (fallbackCopy(code)) onSuccess();
+            else onFailure();
+          });
+      } else if (fallbackCopy(code)) {
+        onSuccess();
       } else {
-        fallbackCopy(code, onSuccess);
+        onFailure();
       }
     }
 
-    function fallbackCopy(text, callback) {
+    function fallbackCopy(text) {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
       ta.style.opacity = "0";
+      ta.style.pointerEvents = "none";
       document.body.appendChild(ta);
       ta.select();
+      let copied = false;
       try {
-        const copied = document.execCommand("copy");
-        if (copied) callback();
-      } catch (_) {}
-      document.body.removeChild(ta);
+        copied = document.execCommand("copy") === true;
+      } catch (_) {
+        copied = false;
+      } finally {
+        ta.remove();
+      }
+      return copied;
     }
 
     langSelect.addEventListener("change", (e) => {
