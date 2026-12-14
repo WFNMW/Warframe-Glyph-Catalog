@@ -1204,6 +1204,8 @@
     let visibleCategoryHeadings = [];
     let activeCategoryIndex = 0;
     let categoryStepScrollHandler = null;
+    let pendingCategoryIndex = null;
+    let pendingCategoryTimer = null;
 
     function setActiveCategory(index) {
       if (!visibleCategoryHeadings.length) return;
@@ -1215,18 +1217,41 @@
       nextCategoryEl.disabled = activeCategoryIndex >= visibleCategoryHeadings.length - 1;
     }
 
+    function clearPendingCategory() {
+      pendingCategoryIndex = null;
+      if (pendingCategoryTimer !== null) {
+        window.clearTimeout(pendingCategoryTimer);
+        pendingCategoryTimer = null;
+      }
+    }
+
     function scrollToCategory(index) {
       const category = visibleCategoryHeadings[index];
       if (!category) return;
       const heading = document.getElementById(category.id);
       if (!heading) return;
+
+      const previousIndex = activeCategoryIndex;
       const reduceMotion = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      clearPendingCategory();
+      pendingCategoryIndex = index;
+      setActiveCategory(index);
       heading.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
         block: "start"
       });
-      setActiveCategory(index);
+
+      if (reduceMotion) {
+        clearPendingCategory();
+        if (categoryStepScrollHandler) categoryStepScrollHandler();
+      } else {
+        pendingCategoryTimer = window.setTimeout(() => {
+          clearPendingCategory();
+          if (categoryStepScrollHandler) categoryStepScrollHandler();
+        }, 1800);
+      }
+      categoryNavigationDirection = Math.sign(index - previousIndex);
     }
 
     function navigateCategory(direction) {
@@ -1235,9 +1260,12 @@
       scrollToCategory(nextIndex);
     }
 
+    let categoryNavigationDirection = 0;
+
     function renderCategoryStepper(categories) {
       visibleCategoryHeadings = categories;
       activeCategoryIndex = 0;
+      clearPendingCategory();
       categoryStepperEl.hidden = categories.length < 2;
       if (categoryStepScrollHandler) {
         window.removeEventListener("scroll", categoryStepScrollHandler);
@@ -1249,6 +1277,24 @@
       categoryStepScrollHandler = () => {
         const headings = listEl.querySelectorAll(".category-heading");
         if (!headings.length) return;
+
+        if (pendingCategoryIndex !== null) {
+          const pendingHeading = document.getElementById(
+            visibleCategoryHeadings[pendingCategoryIndex]?.id || ""
+          );
+          if (pendingHeading) {
+            const targetTop = pendingHeading.getBoundingClientRect().top;
+            const reachedTarget = categoryNavigationDirection < 0
+              ? targetTop >= -50 && targetTop <= 250
+              : targetTop <= 250;
+            if (!reachedTarget) {
+              setActiveCategory(pendingCategoryIndex);
+              return;
+            }
+          }
+          clearPendingCategory();
+        }
+
         let currentIndex = 0;
         headings.forEach((heading, index) => {
           if (heading.getBoundingClientRect().top <= 250) currentIndex = index;
