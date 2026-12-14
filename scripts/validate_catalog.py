@@ -12,7 +12,7 @@ history = json.loads((ROOT / "data/history.json").read_text(encoding="utf-8"))
 
 # Exercise the Wiki parser with a small fixture before relying on live source extraction.
 sys.path.insert(0, str(ROOT / "scripts"))
-from update_catalog import extract_expiry_date, is_active_codes_section, is_time_limited_active_code, parse_wiki_page
+from update_catalog import CODE_RE, ALLOWED_SOURCE_HOSTS, extract_expiry_date, is_active_codes_section, is_time_limited_active_code, parse_wiki_page
 
 fixture = """
 <h2>Creator Glyphs</h2>
@@ -46,7 +46,15 @@ allowed_statuses = {"unknown", "active", "expired"}
 for item in records:
     assert item.get("category") in allowed_categories, f"Invalid category: {item}"
     assert item.get("status") in allowed_statuses, f"Invalid status: {item}"
-    assert isinstance(item.get("sources"), list)
+    assert CODE_RE.fullmatch(item.get("code", "")), f"Malformed promo code: {item.get('code')!r}"
+    assert isinstance(item.get("sources"), list) and item["sources"], f"Missing source provenance: {item.get('code')}"
+    for source in item["sources"]:
+        assert isinstance(source, dict) and source.get("url"), f"Malformed source entry: {item.get('code')}"
+        from urllib.parse import urlparse
+        parsed_source = urlparse(source["url"])
+        assert parsed_source.scheme == "https" and parsed_source.hostname in ALLOWED_SOURCE_HOSTS, (
+            f"Untrusted source URL for {item.get('code')}: {source['url']}"
+        )
     if item.get("expiresAt") is not None:
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["expiresAt"])
         date.fromisoformat(item["expiresAt"])
@@ -69,6 +77,9 @@ for page in ("index.html", "Warframe Glyph Catalog.html"):
     assert len(re.findall(r'data-size="(?:small|medium|large)"', page_text)) == 3, f"{page} must expose small, medium and large size options"
     assert "GLYPH_SIZE_KEY" in page_text, f"{page} does not persist the selected glyph size"
     assert "object-fit: contain" in page_text, f"{page} must preserve glyph image proportions"
+    assert 'name="description"' in page_text, f"{page} is missing its SEO description"
+    assert "copy-failed" in page_text and 'document.execCommand("copy") === true' in page_text, f"{page} must report clipboard failure without success styling"
+    assert "imgEl.onload" in page_text and "imgEl.onerror" in page_text, f"{page} must recover from failed cached glyph images"
     assert "renderCategoryStepper(visibleCategories)" in page_text, f"{page} does not refresh category arrows with filtered results"
     assert "categoryNavSelect" not in page_text and "category-nav-select" not in page_text, f"{page} still contains the full category selector"
     assert chr(92) + "`" not in page_text and chr(92) + "${" not in page_text, f"{page} contains escaped JavaScript template syntax"
