@@ -59,6 +59,12 @@
 - [x] Manter os controles compactos e sem sobreposição em telas móveis.
 - [x] Manter as duas páginas HTML idênticas.
 
+## Correção de validação — seletor vertical
+
+- [x] Atualizar o limite de altura do teste Chromium para aceitar o seletor vertical de três ícones (até 112px), sem relaxar os limites de largura.
+- [x] Confirmar no teste que o seletor continua mais alto do que largo, alinhado ao botão de voltar ao topo e sem sobreposição.
+- [x] Preservar os testes de responsividade em desktop e celulares de 375px e 320px.
+
 ## Regras para próximas alterações
 
 1. Preservar o funcionamento do catálogo, cache de imagens e resgate oficial.
