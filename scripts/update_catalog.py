@@ -30,6 +30,7 @@ COMMUNITY_CODE_FALLBACKS = (
     "r/warframe",
 )
 COMMUNITY_CODES = {code.casefold() for code in COMMUNITY_CODE_FALLBACKS}
+COMMUNITY_NON_CODE_LABELS = {"edit", "market", "platinum"}
 COMMUNITY_FALLBACK_SOURCE = {
     "name": "Warframe Forum — Glyph Codes",
     "url": "https://forums.warframe.com/topic/992008-free-promocodes-and-content-creator-glyphs/",
@@ -108,8 +109,10 @@ class WikiPageParser(HTMLParser):
         self.community_codes: list[str] = []
         self.in_community_list_item = False
         self.community_item_buffer: list[str] = []
-        self.in_community_anchor = False
-        self.community_anchor_buffer: list[str] = []
+        self.community_list_item_has_link = False
+        self.in_community_paragraph = False
+        self.community_paragraph_buffer: list[str] = []
+        self.community_paragraph_has_link = False
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
@@ -124,6 +127,13 @@ class WikiPageParser(HTMLParser):
         ):
             self.in_community_list_item = True
             self.community_item_buffer = []
+            self.community_list_item_has_link = False
+        elif tag == "p" and any(
+            "community glyph" in title for _, title in self.heading_stack
+        ):
+            self.in_community_paragraph = True
+            self.community_paragraph_buffer = []
+            self.community_paragraph_has_link = False
         elif tag == "table":
             self.table_headers = []
         elif tag == "tr":
@@ -145,8 +155,10 @@ class WikiPageParser(HTMLParser):
                     self.creator_links.append(full_url)
                 elif any("community glyph" in title for title in section_titles):
                     self.community_links.append(full_url)
-                    self.in_community_anchor = True
-                    self.community_anchor_buffer = []
+                if self.in_community_list_item:
+                    self.community_list_item_has_link = True
+                if self.in_community_paragraph:
+                    self.community_paragraph_has_link = True
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
@@ -169,18 +181,28 @@ class WikiPageParser(HTMLParser):
                 self.current_row.append(cell)
             self.in_cell = False
             self.current_cell_tag = ""
-        elif tag == "a" and self.in_community_anchor:
-            candidate = " ".join("".join(self.community_anchor_buffer).split())
-            if is_valid_code_text(candidate):
+        elif tag == "p" and self.in_community_paragraph:
+            candidate = " ".join("".join(self.community_paragraph_buffer).split())
+            if (
+                not self.community_paragraph_has_link
+                and is_valid_code_text(candidate)
+                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
+            ):
                 self.community_codes.append(candidate)
-            self.in_community_anchor = False
-            self.community_anchor_buffer = []
+            self.in_community_paragraph = False
+            self.community_paragraph_buffer = []
+            self.community_paragraph_has_link = False
         elif tag == "li" and self.in_community_list_item:
             candidate = " ".join("".join(self.community_item_buffer).split())
-            if is_valid_code_text(candidate):
+            if (
+                not self.community_list_item_has_link
+                and is_valid_code_text(candidate)
+                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
+            ):
                 self.community_codes.append(candidate)
             self.in_community_list_item = False
             self.community_item_buffer = []
+            self.community_list_item_has_link = False
         elif tag == "tr" and self.current_row is not None:
             if self.current_row:
                 if self.current_row_is_header and all(cell["tag"] == "th" for cell in self.current_row):
@@ -206,8 +228,8 @@ class WikiPageParser(HTMLParser):
             self.cell_buffer.append(data)
         if self.in_community_list_item:
             self.community_item_buffer.append(data)
-        if self.in_community_anchor:
-            self.community_anchor_buffer.append(data)
+        if self.in_community_paragraph:
+            self.community_paragraph_buffer.append(data)
 
 
 def parse_wiki_document(html_text: str) -> ParsedWikiPage:
@@ -402,6 +424,14 @@ def main() -> None:
     if catalog.get("schemaVersion") != 1 or not isinstance(catalog.get("records"), list):
         raise RuntimeError("Unsupported catalog schema; refusing to update.")
     records = catalog["records"]
+    removed_community_labels = []
+    for item in list(records):
+        if (
+            item.get("category") == "community"
+            and item.get("code", "").casefold() in COMMUNITY_NON_CODE_LABELS
+        ):
+            records.remove(item)
+            removed_community_labels.append(item["code"])
     by_code = {item["code"].casefold(): item for item in records}
     if len(by_code) != len(records) or len(records) < 200:
         raise RuntimeError("Existing catalog failed safety checks; refusing to update.")
@@ -686,6 +716,7 @@ def main() -> None:
         "added": sorted(set(additions), key=str.casefold),
         "markedExpired": sorted(set(expirations), key=str.casefold),
         "removedNonGlyph": sorted(set(removed_non_glyphs), key=str.casefold),
+        "removedInvalidCommunityLabels": sorted(set(removed_community_labels), key=str.casefold),
         "totalRecords": len(records),
     }
     history.setdefault("events", []).insert(0, event)
