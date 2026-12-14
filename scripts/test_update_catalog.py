@@ -281,16 +281,18 @@ class UpdaterFixtureTests(unittest.TestCase):
             page.creator_links,
         )
 
-    def test_community_code_is_extracted_from_wiki_list_label_without_redeem_url(self) -> None:
+    def test_community_code_is_extracted_from_standalone_text_without_redeem_url(self) -> None:
         html = """
         <h2>Community Glyphs</h2>
         <h3>Community Promo Codes</h3>
-        <ul><li><a href="/w/Community_Glyphs">NewCommunityX</a></li></ul>
+        <p>NewCommunityX</p>
+        <ul><li>AnotherCommunityY</li></ul>
         <h2>Creator Glyphs</h2>
         <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
         """
         page = update_catalog.parse_wiki_document(html)
         self.assertIn("NewCommunityX", page.community_codes)
+        self.assertIn("AnotherCommunityY", page.community_codes)
         self.assertNotIn("NewCommunityX", {
             update_catalog.code_from_link(link) for link in page.community_links
         })
@@ -307,6 +309,41 @@ class UpdaterFixtureTests(unittest.TestCase):
         self.assertIn(
             {"name": "Warframe Wiki — Glyph / Community Glyphs", "url": update_catalog.GLYPH_URL},
             item["sources"],
+        )
+
+    def test_community_parser_ignores_arbitrary_anchor_labels(self) -> None:
+        html = """
+        <h2>Community Glyphs</h2>
+        <p><a href="/w/Edit">edit</a></p>
+        <p><a href="/w/Market">Market</a></p>
+        <ul><li><a href="/w/Platinum">Platinum</a></li></ul>
+        <h2>Creator Glyphs</h2>
+        """
+        page = update_catalog.parse_wiki_document(html)
+        self.assertEqual(page.community_codes, [])
+
+    def test_previous_community_parser_false_positives_are_removed(self) -> None:
+        records = _large_baseline(
+            _record("edit", category="community"),
+            _record("Market", category="community"),
+            _record("Platinum", category="community"),
+        )
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        promo = _promo_page(
+            active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),)
+        )
+        catalog, history = self.run_update(
+            records, promo,
+            "<h2>Community Glyphs</h2><p>BrazilCommunityDiscord</p><h2>Creator Glyphs</h2>"
+        )
+        codes = {item["code"].casefold() for item in catalog["records"]}
+        self.assertNotIn("edit", codes)
+        self.assertNotIn("market", codes)
+        self.assertNotIn("platinum", codes)
+        self.assertEqual(
+            history["events"][0]["removedInvalidCommunityLabels"],
+            ["edit", "Market", "Platinum"],
         )
 
     def test_known_community_fallbacks_are_reverified_when_listed(self) -> None:
