@@ -568,6 +568,41 @@ class UpdaterFixtureTests(unittest.TestCase):
         ))
         self.assertTrue(update_catalog.is_item_reward_row("Decoration", "Golden Hand decoration"))
 
+    def test_parser_separates_adjacent_wiki_links_in_a_single_code_cell(self) -> None:
+        html = """
+        <h2>Active Codes</h2>
+        <table><thead><tr><th>Code</th><th>Type</th><th>Context</th>
+        <th>Dates Active</th><th>Reward(s)</th></tr></thead><tbody>
+        <tr><td><a href="/w/Old_Peace">OLDPEACE-QQKXJ</a><a href="/w/Old_Peace">OLDPEACE-UAH6A</a></td>
+        <td></td><td>The Old Peace promo</td><td>2025-12-10 to 2026-02-04</td>
+        <td>Nikana, Nikana Dax Skin, Dax Portrait</td></tr>
+        </tbody></table>
+        <h2>Inactive Codes</h2>
+        <table><thead><tr><th>Code</th><th>Type</th><th>Dates Active</th></tr></thead><tbody></tbody></table>
+        """
+        page = update_catalog.parse_wiki_document(html)
+        row = next(row for row in page.rows if row["section"] == "active codes")
+        codes = update_catalog.codes_from_cell(row["cells"][0], allow_plain_text=True)
+        self.assertEqual(codes, ["OLDPEACE-QQKXJ", "OLDPEACE-UAH6A"])
+        self.assertTrue(update_catalog.is_item_reward_row("", row["cells"][4]["text"]))
+        self.assertEqual(
+            update_catalog.split_reward_items(row["cells"][4]["text"]),
+            ["Nikana", "Nikana Dax Skin", "Dax Portrait"],
+        )
+
+    def test_blank_type_item_rewards_receive_a_safe_type_label(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        page = update_catalog.parse_wiki_document(_item_promo_page(
+            active=(("FixtureOldPeace", "", "The Old Peace promo", "2025-12-10 to 2026-02-04",
+                     "Nikana, Nikana Dax Skin, Dax Portrait"),)
+        ))
+        records: list[dict] = []
+        update_catalog.update_item_records(page, records, {}, today)
+        record = records[0]
+        self.assertEqual(record["catalogType"], "items")
+        self.assertEqual(record["type"], "Items")
+        self.assertEqual(record["status"], "expired")
+
     def test_item_code_cell_can_contain_multiple_official_codes(self) -> None:
         cell = {
             "text": "OLDPEACE-QQKXJ OLDPEACE-UAH6A",
