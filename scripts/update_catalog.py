@@ -5,10 +5,12 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import math
 import re
 import sys
 import urllib.parse
 import urllib.request
+from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -23,7 +25,19 @@ COMMUNITY_CODES = {
     "warframecommunitydiscord", "warframewiki", "warframerunway", "r/warframe",
 }
 CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{1,63}$")
-ALLOWED_SOURCE_HOSTS = {"wiki.warframe.com", "warframe.com", "www.warframe.com", "forums.warframe.com"}
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+PROMO_CODE_HOSTS = {"warframe.com", "www.warframe.com"}
+ALLOWED_SOURCE_HOSTS = {
+    "wiki.warframe.com", "warframe.com", "www.warframe.com", "forums.warframe.com"
+}
+RESERVED_CODE_TEXT = {
+    "active", "code", "creator", "inactive", "n/a", "na", "none",
+    "not available", "not applicable", "pending", "tbd", "unknown",
+}
+REQUIRED_PROMO_COLUMNS = {"code", "type", "dates active"}
+MIN_CREATOR_COVERAGE = 0.80
+MAX_NEW_CREATOR_RATIO = 0.25
+MIN_NEW_CREATOR_ALLOWANCE = 25
 
 
 def fetch_page(title: str) -> str:
@@ -43,7 +57,25 @@ def fetch_page(title: str) -> str:
     return parsed["text"]
 
 
+def normalize_section(value: str) -> str:
+    return " ".join(value.casefold().split())
+
+
+def normalize_header(value: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", value.casefold()).split())
+
+
+@dataclass
+class ParsedWikiPage:
+    rows: list[dict]
+    creator_links: list[str]
+    headings: set[str]
+    table_headers: dict[str, list[list[str]]]
+
+
 class WikiPageParser(HTMLParser):
+    """Extract table rows with their headers and links from the current section."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.heading = ""
@@ -52,20 +84,30 @@ class WikiPageParser(HTMLParser):
         self.in_cell = False
         self.cell_buffer: list[str] = []
         self.cell_links: list[str] = []
-        self.creator_links: list[str] = []
-        self.cells: list[dict] = []
-        self.rows: list[dict] = []
+        self.current_cell_tag = ""
         self.current_row: list[dict] | None = None
+        self.current_row_is_header = True
+        self.table_headers: list[str] = []
+        self.rows: list[dict] = []
+        self.creator_links: list[str] = []
+        self.headings: set[str] = set()
+        self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_dict = dict(attrs)
         if tag in {"h2", "h3", "h4"}:
             self.in_heading = True
             self.heading_buffer = []
+        elif tag == "table":
+            self.table_headers = []
         elif tag == "tr":
             self.current_row = []
+            self.current_row_is_header = True
         elif tag in {"td", "th"} and self.current_row is not None:
             self.in_cell = True
+            self.current_cell_tag = tag
+            if tag != "th":
+                self.current_row_is_header = False
             self.cell_buffer = []
             self.cell_links = []
         elif tag == "a":
@@ -79,20 +121,36 @@ class WikiPageParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"h2", "h3", "h4"} and self.in_heading:
-            self.heading = " ".join("".join(self.heading_buffer).split()).lower()
+            self.heading = normalize_section(" ".join("".join(self.heading_buffer).split()))
+            self.headings.add(self.heading)
             self.in_heading = False
         elif tag in {"td", "th"} and self.in_cell:
             cell = {
                 "text": " ".join("".join(self.cell_buffer).split()),
                 "links": list(self.cell_links),
+                "tag": self.current_cell_tag,
             }
             if self.current_row is not None:
                 self.current_row.append(cell)
             self.in_cell = False
+            self.current_cell_tag = ""
         elif tag == "tr" and self.current_row is not None:
             if self.current_row:
-                self.rows.append({"section": self.heading, "cells": self.current_row})
+                if self.current_row_is_header and all(cell["tag"] == "th" for cell in self.current_row):
+                    headers = [normalize_header(cell["text"]) for cell in self.current_row]
+                    self.table_headers = headers
+                    self.table_headers_by_section.setdefault(self.heading, []).append(headers)
+                else:
+                    self.rows.append({
+                        "section": self.heading,
+                        "headers": list(self.table_headers),
+                        "cells": [
+                            {"text": cell["text"], "links": cell["links"]}
+                            for cell in self.current_row
+                        ],
+                    })
             self.current_row = None
+            self.current_row_is_header = True
 
     def handle_data(self, data: str) -> None:
         if self.in_heading:
@@ -101,65 +159,179 @@ class WikiPageParser(HTMLParser):
             self.cell_buffer.append(data)
 
 
-def code_from_link(url: str) -> str | None:
-    parsed = urllib.parse.urlparse(url)
-    query = urllib.parse.parse_qs(parsed.query)
-    for key, values in query.items():
-        if key.lower() == "code" and values:
-            candidate = values[0].strip()
-            if CODE_RE.fullmatch(candidate):
-                return candidate
+def parse_wiki_document(html_text: str) -> ParsedWikiPage:
+    parser = WikiPageParser()
+    parser.feed(html_text)
+    parser.close()
+    return ParsedWikiPage(
+        rows=parser.rows,
+        creator_links=parser.creator_links,
+        headings=parser.headings,
+        table_headers=parser.table_headers_by_section,
+    )
+
+
+def parse_wiki_page(html_text: str) -> tuple[list[dict], list[str]]:
+    """Backward-compatible tuple wrapper used by existing lightweight checks."""
+    page = parse_wiki_document(html_text)
+    return page.rows, page.creator_links
+
+
+def has_required_promo_columns(headers: list[str]) -> bool:
+    return REQUIRED_PROMO_COLUMNS.issubset({normalize_header(value) for value in headers})
+
+
+def validate_promo_structure(page: ParsedWikiPage) -> None:
+    """Require both expected sections and their Code/Type/Dates Active table headers."""
+    required_sections = {"active codes", "inactive codes"}
+    missing_sections = required_sections - page.headings
+    missing_tables = {
+        section for section in required_sections
+        if not any(has_required_promo_columns(headers) for headers in page.table_headers.get(section, []))
+    }
+    if missing_sections or missing_tables:
+        raise RuntimeError(
+            "Promo Codes page structure is incomplete "
+            f"(missing_sections={sorted(missing_sections)}, "
+            f"missing_table_headers={sorted(missing_tables)}); no files changed."
+        )
+
+
+def header_index(headers: list[str], name: str) -> int | None:
+    aliases = {
+        "code": {"code"},
+        "type": {"type"},
+        "dates active": {"dates active", "date active"},
+    }
+    accepted = aliases.get(name, {name})
+    for index, header in enumerate(headers):
+        if normalize_header(header) in accepted:
+            return index
     return None
 
 
-def code_from_cell(cell: dict) -> str | None:
-    for link in cell["links"]:
+def is_valid_code_text(value: str) -> bool:
+    candidate = html.unescape(value).strip()
+    return bool(CODE_RE.fullmatch(candidate)) and candidate.casefold() not in RESERVED_CODE_TEXT
+
+
+def code_from_link(url: str) -> str | None:
+    """Accept only HTTPS links to the official Warframe promo-code endpoint."""
+    try:
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme.casefold() != "https":
+            return None
+        if (parsed.hostname or "").casefold() not in PROMO_CODE_HOSTS:
+            return None
+        if parsed.username or parsed.password or parsed.port not in (None, 443):
+            return None
+        if parsed.path.rstrip("/").casefold() != "/promocode":
+            return None
+        code_values = [
+            values
+            for key, values in urllib.parse.parse_qs(parsed.query, keep_blank_values=True).items()
+            if key.casefold() == "code"
+        ]
+        if len(code_values) != 1 or len(code_values[0]) != 1:
+            return None
+        candidate = code_values[0][0].strip()
+    except (TypeError, ValueError):
+        return None
+    return candidate if is_valid_code_text(candidate) else None
+
+
+def code_from_cell(cell: dict, *, allow_plain_text: bool = False) -> str | None:
+    """Read an official link, or plain text only from a verified Code column.
+
+    If a cell contains a link but it is not an approved official redemption URL,
+    never fall back to its visible text. That prevents third-party links from
+    being reinterpreted as trusted codes.
+    """
+    links = cell.get("links", [])
+    for link in links:
         candidate = code_from_link(link)
         if candidate:
             return candidate
-    text = html.unescape(cell["text"]).strip()
-    # Prefer a whole-cell code; never guess from arbitrary prose.
-    if CODE_RE.fullmatch(text):
-        return text
-    return None
+    if links or not allow_plain_text:
+        return None
+    text = html.unescape(cell.get("text", "")).strip()
+    return text if is_valid_code_text(text) else None
 
 
 def is_active_codes_section(section: str) -> bool:
     """Avoid treating 'inactive codes' as an active section."""
-    normalized = " ".join(section.casefold().split())
-    return "inactive codes" not in normalized and "active codes" in normalized
+    return normalize_section(section) == "active codes"
 
 
-def is_time_limited_active_code(cells: list[dict]) -> bool:
+def parse_iso_dates(text: str) -> list[dt.date]:
+    values = DATE_RE.findall(text)
+    parsed: list[dt.date] = []
+    for value in values:
+        try:
+            parsed.append(dt.date.fromisoformat(value))
+        except ValueError as exc:
+            raise ValueError(f"Invalid ISO date in Wiki row: {value}") from exc
+    return parsed
+
+
+def is_time_limited_active_code(cells: list[dict], date_index: int = 3) -> bool:
     """A dated active promo is time-limited unless its end is explicitly indefinite."""
-    if len(cells) <= 3:
+    if len(cells) <= date_index:
         return False
-    active_dates = cells[3].get("text", "").casefold()
+    active_dates = cells[date_index].get("text", "").casefold()
     if "indefinite" in active_dates:
         return False
-    return bool(re.search(r"\d{4}-\d{2}-\d{2}", active_dates))
+    return bool(parse_iso_dates(active_dates))
 
 
-def extract_expiry_date(cells: list[dict], *, inactive: bool = False) -> str | None:
-    """Return a confirmed end date only when the source provides a date range.
-
-    The Wiki column is named "Dates Active"; a single date can be a start date,
-    even in its inactive table, and must not be mistaken for the expiration date.
-    """
-    if len(cells) <= 3:
+def extract_expiry_date(
+    cells: list[dict], *, inactive: bool = False, date_index: int = 3
+) -> str | None:
+    """Return a confirmed end date only when the source provides a valid date range."""
+    if len(cells) <= date_index:
         return None
-    dates = re.findall(r"\d{4}-\d{2}-\d{2}", cells[3].get("text", ""))
-    return dates[-1] if len(dates) >= 2 else None
-
-
-def parse_wiki_page(html_text: str) -> tuple[list[dict], list[str]]:
-    parser = WikiPageParser()
-    parser.feed(html_text)
-    return parser.rows, parser.creator_links
+    dates = parse_iso_dates(cells[date_index].get("text", ""))
+    return dates[-1].isoformat() if len(dates) >= 2 else None
 
 
 def source_record(name: str, url: str) -> dict:
     return {"name": name, "url": url}
+
+
+def validate_creator_coverage(
+    verified_creator: set[str], records: list[dict], by_code: dict[str, dict]
+) -> None:
+    """Reject empty/truncated lists and unusually large sudden additions."""
+    existing_creator_codes = {
+        item["code"].casefold()
+        for item in records
+        if item.get("category") == "creator"
+        and any(source.get("url") == GLYPH_URL for source in item.get("sources", []))
+    }
+    existing_count = len(existing_creator_codes)
+    if not verified_creator:
+        raise RuntimeError("Creator Glyphs source returned no official redemption links; no files changed.")
+
+    if existing_count:
+        minimum_expected = math.ceil(existing_count * MIN_CREATOR_COVERAGE)
+        if len(verified_creator) < minimum_expected:
+            raise RuntimeError(
+                "Creator Glyphs extraction looks truncated "
+                f"(found={len(verified_creator)}, expected_at_least={minimum_expected} "
+                f"from_previous={existing_count}); no files changed."
+            )
+
+        new_codes = {code.casefold() for code in verified_creator} - set(by_code)
+        maximum_new = max(
+            MIN_NEW_CREATOR_ALLOWANCE,
+            math.ceil(existing_count * MAX_NEW_CREATOR_RATIO),
+        )
+        if len(new_codes) > maximum_new:
+            raise RuntimeError(
+                "Creator Glyphs extraction contains an unusually large number of new codes "
+                f"(new={len(new_codes)}, allowed={maximum_new}, previous={existing_count}); "
+                "review the source before publishing."
+            )
 
 
 def main() -> None:
@@ -174,43 +346,73 @@ def main() -> None:
     if len(by_code) != len(records) or len(records) < 200:
         raise RuntimeError("Existing catalog failed safety checks; refusing to update.")
 
-    promo_rows, _ = parse_wiki_page(fetch_page("Promo_Codes"))
-    glyph_rows, creator_page_links = parse_wiki_page(fetch_page("Glyph"))
-    if not promo_rows or not creator_page_links:
-        raise RuntimeError(
-            "One or more source pages returned no usable content "
-            f"(promo_rows={len(promo_rows)}, creator_links={len(creator_page_links)})."
-        )
+    promo_page = parse_wiki_document(fetch_page("Promo_Codes"))
+    glyph_page = parse_wiki_document(fetch_page("Glyph"))
+    validate_promo_structure(promo_page)
+    if not any("creator glyph" in heading for heading in glyph_page.headings):
+        raise RuntimeError("Glyph page is missing its Creator Glyphs section; no files changed.")
 
     additions: list[str] = []
     expirations: list[str] = []
-    verified_temp: set[str] = set()
-    verified_creator: set[str] = set()
+    warnings: list[str] = []
+    verified_creator = {
+        candidate
+        for link in glyph_page.creator_links
+        if (candidate := code_from_link(link)) is not None
+    }
+    validate_creator_coverage(verified_creator, records, by_code)
 
-    for row in promo_rows:
-        section = row["section"]
-        cells = row["cells"]
-        if len(cells) < 2:
+    for row in promo_page.rows:
+        section = normalize_section(row["section"])
+        is_active = is_active_codes_section(section)
+        is_inactive = section == "inactive codes"
+        if not is_active and not is_inactive:
             continue
-        first = code_from_cell(cells[0])
+
+        headers = row.get("headers", [])
+        if not has_required_promo_columns(headers):
+            continue
+        code_index = header_index(headers, "code")
+        type_index = header_index(headers, "type")
+        date_index = header_index(headers, "dates active")
+        if code_index is None or type_index is None or date_index is None:
+            continue
+        cells = row["cells"]
+        if len(cells) <= max(code_index, type_index, date_index):
+            continue
+
+        first = code_from_cell(cells[code_index], allow_plain_text=True)
         if not first:
             continue
-        type_text = cells[1]["text"].casefold()
+        type_text = cells[type_index]["text"].casefold()
         if "glyph" not in type_text:
             continue
-        folded = first.casefold()
-        if is_active_codes_section(section):
-            item = by_code.get(folded)
-            source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
-            time_limited = is_time_limited_active_code(cells)
-            is_temporary = time_limited or (item is not None and item.get("category") == "temporary")
 
+        try:
+            if is_active:
+                time_limited = is_time_limited_active_code(cells, date_index)
+                expiry = extract_expiry_date(cells, date_index=date_index)
+            else:
+                time_limited = False
+                expiry = extract_expiry_date(cells, inactive=True, date_index=date_index)
+        except ValueError as exc:
+            warnings.append(f"Skipped {first}: {exc}")
+            continue
+
+        folded = first.casefold()
+        item = by_code.get(folded)
+        source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
+
+        if is_active:
+            is_temporary = time_limited or (item is not None and item.get("category") == "temporary")
             if is_temporary:
-                verified_temp.add(first)
                 previous_status = item.get("status") if item else None
-                expiry = extract_expiry_date(cells)
                 effective_expiry = expiry or (item.get("expiresAt") if item else None)
-                status = "expired" if effective_expiry and dt.date.fromisoformat(effective_expiry) < today else "active"
+                status = (
+                    "expired"
+                    if effective_expiry and dt.date.fromisoformat(effective_expiry) < today
+                    else "active"
+                )
                 if item is None:
                     item = {
                         "code": first, "category": "temporary", "status": status,
@@ -228,8 +430,8 @@ def main() -> None:
                 if status == "expired" and previous_status != "expired":
                     expirations.append(first)
             else:
-                # Undated or explicitly indefinite global codes are not put in the
-                # limited-time section. Preserve an existing creator/community class.
+                # Undated or explicitly indefinite global codes stay outside the
+                # limited-time section; their classification is reviewed separately.
                 if item is None:
                     item = {
                         "code": first, "category": "unclassified", "status": "active",
@@ -248,45 +450,18 @@ def main() -> None:
 
             if source not in item["sources"]:
                 item["sources"].append(source)
-        elif "inactive codes" in section:
-            item = by_code.get(folded)
-            if item is not None:
-                was_expired = item.get("status") == "expired"
-                item["category"] = "temporary"
-                item["status"] = "expired"
-                inactive_expiry = extract_expiry_date(cells, inactive=True)
-                if inactive_expiry:
-                    item["expiresAt"] = inactive_expiry
-                item["lastVerifiedAt"] = today_text
-                source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
-                if source not in item["sources"]:
-                    item["sources"].append(source)
-                if not was_expired:
-                    expirations.append(first)
 
-    # Creator links are read only from the Creator Glyphs section.
-    for row in glyph_rows:
-        if "creator glyph" not in row["section"]:
-            continue
-        for cell in row["cells"]:
-            candidates = [code_from_link(link) for link in cell["links"]]
-            text_candidate = cell["text"].strip()
-            if CODE_RE.fullmatch(text_candidate):
-                candidates.append(text_candidate)
-            for candidate in filter(None, candidates):
-                verified_creator.add(candidate)
-
-    for link in creator_page_links:
-        candidate = code_from_link(link)
-        if candidate:
-            verified_creator.add(candidate)
-
-    # A source-format change must not silently publish an empty/partial refresh.
-    if not verified_temp or not verified_creator:
-        raise RuntimeError(
-            "Source extraction was incomplete "
-            f"(temporary={len(verified_temp)}, creators={len(verified_creator)}); no files changed."
-        )
+        elif is_inactive and item is not None:
+            was_expired = item.get("status") == "expired"
+            item["category"] = "temporary"
+            item["status"] = "expired"
+            if expiry:
+                item["expiresAt"] = expiry
+            item["lastVerifiedAt"] = today_text
+            if source not in item["sources"]:
+                item["sources"].append(source)
+            if not was_expired:
+                expirations.append(first)
 
     for code in sorted(verified_creator, key=str.casefold):
         folded = code.casefold()
@@ -333,6 +508,8 @@ def main() -> None:
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(event, ensure_ascii=False, indent=2))
+    for warning in warnings:
+        print(f"WARNING: {warning}", file=sys.stderr)
 
 
 if __name__ == "__main__":
