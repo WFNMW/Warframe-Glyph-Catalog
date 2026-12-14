@@ -286,82 +286,82 @@ def main() -> None:
 
             assert page.locator("#list article.card").count() == EXPECTED_COUNT
             
-                        # Each size preset keeps the original artwork intact and the floating control
-                        # stays directly above, aligned with, and clear of the back-to-top button.
-                        page.locator("#langSelect").select_option("en")
-                        expected_icon_sizes = {
-                            1440: {"small": 76, "medium": 112, "large": 144},
-                            375: {"small": 64, "medium": 88, "large": 108},
-                            320: {"small": 58, "medium": 80, "large": 96},
-                        }
-                        for width in (1440, 375, 320):
-                            page.set_viewport_size({"width": width, "height": 900})
-                            for size in ("small", "medium", "large"):
-                                page.locator(f'#glyphSizeControl [data-size="{size}"]').click()
-                                page.wait_for_timeout(25)
-                                metrics = page.evaluate("""() => {
-                                  const selector = document.querySelector('#glyphSizeControl').getBoundingClientRect();
-                                  const topButton = document.querySelector('#backToTop').getBoundingClientRect();
-                                  const glyphBox = document.querySelector('.card .glyph-box').getBoundingClientRect();
-                                  const glyphImage = document.querySelector('.card .glyph-img');
-                                  const bodyStyle = getComputedStyle(document.body);
-                                  return {
-                                    documentWidth: document.documentElement.scrollWidth,
-                                    glyphSize: document.body.dataset.glyphSize,
-                                    imageWidth: glyphBox.width,
-                                    objectFit: getComputedStyle(glyphImage).objectFit,
-                                    cardMin: bodyStyle.getPropertyValue('--glyph-card-min').trim(),
-                                    selectorLeft: selector.left,
-                                    selectorRight: selector.right,
-                                    selectorTop: selector.top,
-                                    selectorBottom: selector.bottom,
-                                    selectorWidth: selector.width,
-                                    selectorHeight: selector.height,
-                                    topButtonLeft: topButton.left,
-                                    topButtonRight: topButton.right,
-                                    topButtonTop: topButton.top
-                                  };
-                                }""")
-                                assert metrics["glyphSize"] == size, f"{width}px: {size} selection did not apply: {metrics}"
-                                assert abs(metrics["imageWidth"] - expected_icon_sizes[width][size]) <= 1, (
-                                    f"{width}px: {size} glyph artwork size is incorrect: {metrics}"
-                                )
-                                assert metrics["objectFit"] == "contain", (
-                                    f"{width}px: glyph artwork must not be cropped: {metrics}"
-                                )
-                                assert metrics["documentWidth"] <= width + 1, (
-                                    f"{width}px: {size} preset caused horizontal overflow: {metrics}"
-                                )
-                                assert metrics["selectorLeft"] >= 0 and metrics["selectorRight"] <= width + 1, (
-                                    f"{width}px: floating size selector escaped the viewport: {metrics}"
-                                )
-                                assert abs(metrics["selectorRight"] - metrics["topButtonRight"]) <= 1, (
-                                    f"{width}px: size selector is not aligned with the back-to-top button: {metrics}"
-                                )
-                                assert metrics["selectorBottom"] <= metrics["topButtonTop"] - 7, (
-                                    f"{width}px: size selector overlaps the back-to-top button: {metrics}"
-                                )
-                                assert metrics["selectorWidth"] <= 112 and metrics["selectorHeight"] <= 40, (
-                                    f"{width}px: floating size selector is too intrusive: {metrics}"
-                                )
-                                expected_min = {"small": "155px", "medium": "210px", "large": "260px"}[size]
-                                assert metrics["cardMin"] == expected_min, (
-                                    f"{width}px: card density did not follow {size} mode: {metrics}"
-                                )
-            
-                        # The chosen size survives reloads and does not reset the visitor's preference.
-                        page.locator('#glyphSizeControl [data-size="large"]').click()
-                        page.reload(wait_until="domcontentloaded")
-                        page.wait_for_function(
-                            "(expected) => document.querySelectorAll('#list article.card').length === expected",
-                            arg=EXPECTED_COUNT,
-                            timeout=20000,
-                        )
-                        assert page.locator("body").get_attribute("data-glyph-size") == "large", (
-                            "The selected glyph size was not restored after reload"
-                        )
-                        page.locator('#glyphSizeControl [data-size="medium"]').click()
-                        assert page.locator("body").get_attribute("data-glyph-size") == "medium"
+            # Each size preset keeps the original artwork intact and the floating control
+            # stays directly above, aligned with, and clear of the back-to-top button.
+            page.locator("#langSelect").select_option("en")
+            expected_icon_sizes = {
+                1440: {"small": 76, "medium": 112, "large": 144},
+                375: {"small": 64, "medium": 88, "large": 108},
+                320: {"small": 58, "medium": 80, "large": 96},
+            }
+            for width in (1440, 375, 320):
+                page.set_viewport_size({"width": width, "height": 900})
+                for size in ("small", "medium", "large"):
+                    page.locator(f'#glyphSizeControl [data-size="{size}"]').click()
+                    page.wait_for_timeout(25)
+                    metrics = page.evaluate("""() => {
+                      const selector = document.querySelector('#glyphSizeControl').getBoundingClientRect();
+                      const topButton = document.querySelector('#backToTop').getBoundingClientRect();
+                      const glyphBox = document.querySelector('.card .glyph-box').getBoundingClientRect();
+                      const glyphImage = document.querySelector('.card .glyph-img');
+                      const bodyStyle = getComputedStyle(document.body);
+                      return {
+                        documentWidth: document.documentElement.scrollWidth,
+                        glyphSize: document.body.dataset.glyphSize,
+                        imageWidth: glyphBox.width,
+                        objectFit: getComputedStyle(glyphImage).objectFit,
+                        cardMin: bodyStyle.getPropertyValue('--glyph-card-min').trim(),
+                        selectorLeft: selector.left,
+                        selectorRight: selector.right,
+                        selectorTop: selector.top,
+                        selectorBottom: selector.bottom,
+                        selectorWidth: selector.width,
+                        selectorHeight: selector.height,
+                        topButtonLeft: topButton.left,
+                        topButtonRight: topButton.right,
+                        topButtonTop: topButton.top
+                      };
+                    }""")
+                    assert metrics["glyphSize"] == size, f"{width}px: {size} selection did not apply: {metrics}"
+                    assert abs(metrics["imageWidth"] - expected_icon_sizes[width][size]) <= 1, (
+                        f"{width}px: {size} glyph artwork size is incorrect: {metrics}"
+                    )
+                    assert metrics["objectFit"] == "contain", (
+                        f"{width}px: glyph artwork must not be cropped: {metrics}"
+                    )
+                    assert metrics["documentWidth"] <= width + 1, (
+                        f"{width}px: {size} preset caused horizontal overflow: {metrics}"
+                    )
+                    assert metrics["selectorLeft"] >= 0 and metrics["selectorRight"] <= width + 1, (
+                        f"{width}px: floating size selector escaped the viewport: {metrics}"
+                    )
+                    assert abs(metrics["selectorRight"] - metrics["topButtonRight"]) <= 1, (
+                        f"{width}px: size selector is not aligned with the back-to-top button: {metrics}"
+                    )
+                    assert metrics["selectorBottom"] <= metrics["topButtonTop"] - 7, (
+                        f"{width}px: size selector overlaps the back-to-top button: {metrics}"
+                    )
+                    assert metrics["selectorWidth"] <= 112 and metrics["selectorHeight"] <= 40, (
+                        f"{width}px: floating size selector is too intrusive: {metrics}"
+                    )
+                    expected_min = {"small": "155px", "medium": "210px", "large": "260px"}[size]
+                    assert metrics["cardMin"] == expected_min, (
+                        f"{width}px: card density did not follow {size} mode: {metrics}"
+                    )
+
+            # The chosen size survives reloads and does not reset the visitor's preference.
+            page.locator('#glyphSizeControl [data-size="large"]').click()
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function(
+                "(expected) => document.querySelectorAll('#list article.card').length === expected",
+                arg=EXPECTED_COUNT,
+                timeout=20000,
+            )
+            assert page.locator("body").get_attribute("data-glyph-size") == "large", (
+                "The selected glyph size was not restored after reload"
+            )
+            page.locator('#glyphSizeControl [data-size="medium"]').click()
+            assert page.locator("body").get_attribute("data-glyph-size") == "medium"
             assert not errors, f"JavaScript runtime errors: {errors}"
             assert not console_errors, f"Browser console errors: {console_errors}"
             assert not failed_requests, f"Failed network requests: {failed_requests}"
