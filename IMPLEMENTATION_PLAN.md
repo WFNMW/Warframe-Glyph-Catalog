@@ -4,7 +4,8 @@
 
 - [x] Catálogo estruturado em JSON, com histórico de códigos e prevenção contra duplicatas.
 - [x] Atualização automática a partir das fontes públicas da Warframe Wiki.
-- [x] Separação entre códigos promocionais temporários, Content Creator Glyphs e Community Glyphs.
+- [x] Separação entre códigos promocionais temporários, permanentes, Content Creator Glyphs e Community Glyphs.
+- [x] Códigos promocionais sem prazo de expiração confirmado classificados como permanentes e exibidos logo após os temporários.
 - [x] Códigos temporários ativos no topo, ordenados pela data de expiração conhecida mais próxima.
 - [x] Preservação dos códigos expirados no histórico.
 - [x] Data da última verificação e links oficiais de resgate.
@@ -159,7 +160,7 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Manter a lista conhecida de sete códigos comunitários como reserva quando a fonte dinâmica não os fornecer.
 - [x] Exigir a presença das seções Creator Glyphs e Community Glyphs antes de aceitar a página da Wiki.
 - [x] Evitar classificar códigos globais da tabela Promo Codes como criadores, mesmo quando também aparecem na lista Creator Glyphs.
-- [x] Classificar códigos globais Glyph sem associação comunitária como `unclassified`, mantendo códigos comunitários na sua categoria.
+- [x] Classificar códigos globais Glyph sem associação comunitária como `permanent`, mantendo códigos comunitários na sua categoria.
 - [x] Remover do catálogo somente entradas que a tabela global identifica explicitamente como recompensa não-Glyph e registrar os nomes removidos no evento de histórico.
 - [x] Preservar as fontes oficiais dos códigos dinâmicos e a fonte de reserva dos sete códigos comunitários conhecidos.
 - [x] Adicionar testes para links comunitários em subtítulos aninhados, fallback estático, SPECIALEFFECT, Golden, CARRYTHEFIRE e remoção de Parvos como recompensa Decoration.
@@ -172,7 +173,7 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 ## Ajuste de validação — sequência dinâmica das categorias
 
 - [x] Atualizar o smoke test para derivar a ordem das categorias a partir dos registros presentes no catálogo.
-- [x] Incluir `Needs Classification` quando houver códigos globais sem categoria de criador/comunidade.
+- [x] Incluir `Permanent Promo Codes` para códigos globais sem prazo de expiração, mantendo a seção após os temporários.
 - [x] Não exigir a categoria de expirados quando ela estiver vazia, preservando o comportamento da interface que oculta categorias sem registros.
 - [x] Verificar as setas até a última categoria visível e o retorno para a categoria anterior.
 
@@ -183,7 +184,7 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Manter a validação estrita dos links oficiais: somente URLs HTTPS de resgate válidas podem verificar dinamicamente um código; texto livre não é promovido a registro.
 - [x] Atualizar `lastVerifiedAt` e registrar a Wiki como fonte quando um código comunitário é encontrado por link oficial de resgate validado.
 - [x] Continuar usando os sete códigos conhecidos como fallback quando a Wiki não os listar.
-- [x] Garantir que códigos também encontrados na tabela global Promo Codes permaneçam em `unclassified`, e não sejam reclassificados como comunidade ou criador.
+- [x] Garantir que códigos também encontrados na tabela global Promo Codes permaneçam em `permanent`, e não sejam reclassificados como comunidade ou criador.
 - [x] Adicionar regressões para links oficiais comunitários, preservação dos sete códigos conhecidos como fallback, rejeição de texto não estruturado e precedência da tabela global.
 - [x] Identificar a estrutura inequívoca `Creator Glyphs > Community Glyphs` no HTML da Wiki e extrair somente os códigos contidos em links oficiais `warframe.com/promocode?code=...` dessa subseção.
 - [x] Confirmar os dados e o deploy após o merge.

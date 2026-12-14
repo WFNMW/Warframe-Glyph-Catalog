@@ -432,7 +432,7 @@ def main() -> None:
             page.locator("#langSelect").select_option("en")
 
             # Derive the visible category sequence from the current catalog. Global
-            # codes can add the "Needs Classification" section, and an empty
+            # codes can add the "Permanent Promo Codes" section, and an empty
             # expired section is intentionally omitted by the page.
             today_utc = dt.datetime.now(dt.timezone.utc).date().isoformat()
             temporary_active = any(
@@ -460,12 +460,12 @@ def main() -> None:
             expected_categories = []
             if temporary_active:
                 expected_categories.append("Temporary Promo Codes")
+            if any(item.get("category") == "permanent" for item in CATALOG["records"]):
+                expected_categories.append("Permanent Promo Codes")
             if any(item.get("category") == "creator" for item in CATALOG["records"]):
                 expected_categories.append("Content Creator Glyphs")
             if any(item.get("category") == "community" for item in CATALOG["records"]):
                 expected_categories.append("Community Glyphs")
-            if any(item.get("category") == "unclassified" for item in CATALOG["records"]):
-                expected_categories.append("Needs Classification")
             if temporary_expired:
                 expected_categories.append("Expired Promo Codes")
 
@@ -520,9 +520,15 @@ def main() -> None:
             assert page.locator("#categoryStepper").is_visible()
             assert page.locator("#previousCategory").is_disabled()
             page.locator("#nextCategory").click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
+            page.wait_for_function(
+                "(label) => document.querySelector('#currentCategory')?.textContent === label",
+                arg=expected_categories[1],
+            )
             page.locator("#previousCategory").click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Temporary Promo Codes'")
+            page.wait_for_function(
+                "(label) => document.querySelector('#currentCategory')?.textContent === label",
+                arg=expected_categories[0],
+            )
 
             # Verify that a stale active status is overridden by a confirmed
             # expiration date using the browser's UTC calendar date.
