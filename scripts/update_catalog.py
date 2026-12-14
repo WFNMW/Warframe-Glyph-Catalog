@@ -176,6 +176,8 @@ class WikiPageParser(HTMLParser):
             self.heading_stack.append((level, self.heading))
             self.headings.add(self.heading)
             self.in_heading = False
+        elif tag == "a" and self.in_cell:
+            self.cell_buffer.append(" ")
         elif tag in {"td", "th"} and self.in_cell:
             cell = {
                 "text": " ".join("".join(self.cell_buffer).split()),
