@@ -214,6 +214,9 @@ def main() -> None:
             # Reset the viewport after the translation/responsive matrix.
             page.set_viewport_size({"width": 1440, "height": 1000})
 
+            # Return to English for deterministic category-heading assertions.
+            page.locator("#langSelect").select_option("en")
+
             # Category arrows move one section at a time and update the active label.
             stepper = page.locator("#categoryStepper")
             previous_button = page.locator("#previousCategory")
