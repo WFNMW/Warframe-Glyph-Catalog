@@ -287,12 +287,14 @@ class UpdaterFixtureTests(unittest.TestCase):
         <h3>Community Promo Codes</h3>
         <p>NewCommunityX</p>
         <ul><li>AnotherCommunityY</li></ul>
+        <div><span>NestedCommunityZ</span></div>
         <h2>Creator Glyphs</h2>
         <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
         """
         page = update_catalog.parse_wiki_document(html)
         self.assertIn("NewCommunityX", page.community_codes)
         self.assertIn("AnotherCommunityY", page.community_codes)
+        self.assertIn("NestedCommunityZ", page.community_codes)
         self.assertNotIn("NewCommunityX", {
             update_catalog.code_from_link(link) for link in page.community_links
         })
