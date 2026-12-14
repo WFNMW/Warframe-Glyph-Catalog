@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Offline regression fixtures for the Warframe Wiki catalog updater.
-
-Known defects are temporarily marked with unittest.expectedFailure. When a later
-fix makes one pass, remove its decorator in the same PR so the behavior becomes
-a required regression test.
-"""
+"""Offline regression fixtures for the Warframe Wiki catalog updater."""
 from __future__ import annotations
 
 import contextlib
@@ -33,18 +28,29 @@ def _promo_row(code: str, dates: str = "2026-12-01 to 2027-01-01") -> str:
     )
 
 
-def _promo_page(active: tuple[str, ...] = (), inactive: tuple[str, ...] = ()) -> str:
+def _promo_page(
+    active: tuple[str, ...] = (),
+    inactive: tuple[str, ...] = (),
+    *,
+    inactive_first: bool = False,
+) -> str:
     headers = (
         "<thead><tr><th>Code</th><th>Type</th><th>Context</th>"
         "<th>Dates Active</th><th>Reward(s)</th><th>References</th></tr></thead><tbody>"
     )
-    html = ["<h2>Active Codes</h2><table>", headers]
-    html.extend(_promo_row(code, dates) for code, dates in active)
-    html.append("</tbody></table><h2>Inactive Codes</h2><table>")
-    html.append(headers)
-    html.extend(_promo_row(code, dates) for code, dates in inactive)
-    html.append("</tbody></table>")
-    return "".join(html)
+    active_section = (
+        "<h2>Active Codes</h2><table>"
+        + headers
+        + "".join(_promo_row(code, dates) for code, dates in active)
+        + "</tbody></table>"
+    )
+    inactive_section = (
+        "<h2>Inactive Codes</h2><table>"
+        + headers
+        + "".join(_promo_row(code, dates) for code, dates in inactive)
+        + "</tbody></table>"
+    )
+    return inactive_section + active_section if inactive_first else active_section + inactive_section
 
 
 def _glyph_page(*, creators: tuple[str, ...] = (), community: tuple[str, ...] = ()) -> str:
@@ -154,6 +160,29 @@ class UpdaterFixtureTests(unittest.TestCase):
             "2027-01-01",
         )
 
+    def test_expiry_boundary_uses_utc_calendar_date(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        yesterday = (today - dt.timedelta(days=1)).isoformat()
+        today_text = today.isoformat()
+        tomorrow = (today + dt.timedelta(days=1)).isoformat()
+        self.assertTrue(update_catalog.is_expiry_date_past(yesterday, today))
+        self.assertFalse(update_catalog.is_expiry_date_past(today_text, today))
+        self.assertFalse(update_catalog.is_expiry_date_past(tomorrow, today))
+        self.assertFalse(update_catalog.is_expiry_date_past(None, today))
+
+    def test_absent_record_without_expiry_is_not_expired(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        records = _large_baseline(
+            _record("NoExpiryAnnouncement", category="temporary", status="active", expires_at=None)
+        )
+        promo = _promo_page(active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),))
+        glyphs = _glyph_page(creators=("FixtureCreator",))
+        catalog, _ = self.run_update(records, promo, glyphs)
+        item = next(row for row in catalog["records"] if row["code"] == "NoExpiryAnnouncement")
+        self.assertEqual(item["status"], "active")
+        self.assertIsNone(item["expiresAt"])
+
     def test_external_promo_link_is_rejected(self) -> None:
         self.assertIsNone(update_catalog.code_from_link("https://evil.example/x?code=FakeCode"))
 
@@ -171,7 +200,6 @@ class UpdaterFixtureTests(unittest.TestCase):
         catalog, _ = self.run_update(records, promo, glyphs)
         self.assertIn("GlobalGlyph", {item["code"] for item in catalog["records"]})
 
-    @unittest.expectedFailure
     def test_absent_record_with_past_confirmed_expiry_becomes_expired(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
         yesterday = (today - dt.timedelta(days=1)).isoformat()
@@ -185,7 +213,6 @@ class UpdaterFixtureTests(unittest.TestCase):
         old = next(item for item in catalog["records"] if item["code"] == "OldTemporary")
         self.assertEqual(old["status"], "expired")
 
-    @unittest.expectedFailure
     def test_active_indefinite_row_reactivates_old_temporary_record(self) -> None:
         yesterday = (
             dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
@@ -200,7 +227,6 @@ class UpdaterFixtureTests(unittest.TestCase):
         self.assertEqual(item["status"], "active")
         self.assertIsNone(item["expiresAt"])
 
-    @unittest.expectedFailure
     def test_active_table_wins_when_code_also_appears_in_inactive_table(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
         future = (today + dt.timedelta(days=7)).isoformat()
@@ -211,6 +237,7 @@ class UpdaterFixtureTests(unittest.TestCase):
         promo = _promo_page(
             active=(("OverlappingGlyph", f"{today.isoformat()} to {future}"),),
             inactive=(("OverlappingGlyph", f"2026-01-01 to {past}"),),
+            inactive_first=True,
         )
         glyphs = _glyph_page(creators=("FixtureCreator",))
         catalog, _ = self.run_update(records, promo, glyphs)
