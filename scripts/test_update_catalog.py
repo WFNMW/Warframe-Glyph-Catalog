@@ -289,21 +289,22 @@ class UpdaterFixtureTests(unittest.TestCase):
         <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
         <h3>Community Glyphs</h3>
         <p>The following glyphs are for the various warframe communities.</p>
-        <ul>
-          <li><a href="/w/BrazilCommunityDiscord">BrazilCommunityDiscord</a></li>
-          <li><a href="/w/WarframeWiki">WarframeWiki</a></li>
-          <li><a href="/w/ConclaveDiscord">ConclaveDiscord</a></li>
-          <li><a href="/w/FR_Community_Discord_Glyph">FR Community Discord Glyph</a></li>
-          <li><a href="/w/GermanCommunityDiscord">GermanCommunityDiscord</a></li>
-          <li><a href="/w/Korean_Community_Discord_Glyph">Korean Community Discord Glyph</a></li>
-          <li><a href="/w/r/warframe">r/warframe</a></li>
-          <li><a href="/w/WarframeRunway">WarframeRunway</a></li>
-          <li><a href="/w/WarframeCommunityDiscord">WarframeCommunityDiscord</a></li>
-          <li><a href="/w/edit">edit</a></li>
-          <li><a href="/w/Market">Market</a></li>
-          <li><a href="https://evil.example/w/FakeCommunityCode">FakeCommunityCode</a></li>
-        </ul>
-        <a href="/w/LooseCommunityLink">LooseCommunityLink</a>
+        <a href="https://wiki.warframe.com/w/File:WarframeWikiGlyph.png"></a>
+        <a href="https://warframe.com/promocode?code=BrazilCommunityDiscord">BrazilCommunityDiscord</a>
+        <a href="https://wiki.warframe.com/w/File:BRDiscordGlyph.png"></a>
+        <a href="https://warframe.com/promocode?code=WarframeWiki">WarframeWiki</a>
+        <a href="https://warframe.com/promocode?code=ConclaveDiscord">ConclaveDiscord</a>
+        <a href="https://wiki.warframe.com/w/File:FRCommunityDiscordGlyph.png"></a>
+        <a href="https://wiki.warframe.com/w/File:GermanDiscordGlyphW26.png"></a>
+        <a href="https://warframe.com/promocode?code=GermanCommunityDiscord">GermanCommunityDiscord</a>
+        <a href="https://wiki.warframe.com/w/File:KoreanCommunityDiscordGlyph.png"></a>
+        <a href="https://wiki.warframe.com/w/File:RedditGlyphW11.png"></a>
+        <a href="https://warframe.com/promocode?code=r/warframe">r/warframe</a>
+        <a href="https://wiki.warframe.com/w/File:WarframeRunwayGlyph.png"></a>
+        <a href="https://warframe.com/promocode?code=WarframeRunway">WarframeRunway</a>
+        <a href="https://wiki.warframe.com/w/File:WarframeCommunityDiscordGlyphW9.png"></a>
+        <a href="https://warframe.com/promocode?code=WarframeCommunityDiscord">WarframeCommunityDiscord</a>
+        <a href="https://evil.example/promocode?code=FakeCommunityCode">FakeCommunityCode</a>
         """
         page = update_catalog.parse_wiki_document(html)
         self.assertEqual(
@@ -323,7 +324,11 @@ class UpdaterFixtureTests(unittest.TestCase):
             page.community_links,
         )
         self.assertNotIn(
-            "https://evil.example/w/FakeCommunityCode",
+            "https://evil.example/promocode?code=FakeCommunityCode",
+            page.community_links,
+        )
+        self.assertNotIn(
+            "https://wiki.warframe.com/w/File:WarframeWikiGlyph.png",
             page.community_links,
         )
 
