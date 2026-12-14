@@ -38,6 +38,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run updater regression fixtures
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
       - name: Validate current catalog
         run: python scripts/validate_catalog.py
 

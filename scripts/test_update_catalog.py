@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Offline regression fixtures for the Warframe Wiki catalog updater.
+
+Known defects are temporarily marked with unittest.expectedFailure. When a later
+fix makes one pass, remove its decorator in the same PR so the behavior becomes
+a required regression test.
+"""
+from __future__ import annotations
+
+import contextlib
+import datetime as dt
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import update_catalog
+
+
+def _promo_row(code: str, dates: str = "2026-12-01 to 2027-01-01") -> str:
+    return (
+        "<tr>"
+        f'<td><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></td>'
+        "<td>Glyph</td><td>Test source</td>"
+        f"<td>{dates}</td>"
+        "</tr>"
+    )
+
+
+def _promo_page(active: tuple[str, ...] = (), inactive: tuple[str, ...] = ()) -> str:
+    html = ["<h2>Active Codes</h2><table>"]
+    html.extend(_promo_row(code, dates) for code, dates in active)
+    html.append("</table><h2>Inactive Codes</h2><table>")
+    html.extend(_promo_row(code, dates) for code, dates in inactive)
+    html.append("</table>")
+    return "".join(html)
+
+
+def _glyph_page(*, creators: tuple[str, ...] = (), community: tuple[str, ...] = ()) -> str:
+    parts = []
+    if community:
+        parts.append("<h2>Community Glyphs</h2><ul>")
+        parts.extend(
+            f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
+            for code in community
+        )
+        parts.append("</ul>")
+    if creators:
+        parts.append("<h2>Creator Glyphs</h2><ul>")
+        parts.extend(
+            f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
+            for code in creators
+        )
+        parts.append("</ul>")
+    return "".join(parts)
+
+
+def _record(code: str, *, category: str = "creator", status: str = "unknown",
+            expires_at: str | None = None) -> dict:
+    return {
+        "code": code,
+        "category": category,
+        "status": status,
+        "expiresAt": expires_at,
+        "sources": [],
+        "firstSeenAt": "2026-01-01",
+        "lastVerifiedAt": "2026-01-01",
+    }
+
+
+def _large_baseline(*extra: dict) -> list[dict]:
+    records = [_record(f"FixtureExisting{i:03d}") for i in range(200 - len(extra))]
+    records.extend(extra)
+    return records
+
+
+class UpdaterFixtureTests(unittest.TestCase):
+    def run_update(
+        self,
+        records: list[dict],
+        promo_html: str,
+        glyph_html: str,
+    ) -> tuple[dict, dict]:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog_path = root / "glyphs.json"
+            history_path = root / "history.json"
+            catalog_path.write_text(json.dumps({
+                "schemaVersion": 1,
+                "generatedAt": "2026-01-01T00:00:00+00:00",
+                "lastCheckedAt": "2026-01-01",
+                "records": records,
+            }), encoding="utf-8")
+            history_path.write_text(json.dumps({
+                "schemaVersion": 1,
+                "events": [],
+            }), encoding="utf-8")
+
+            with (
+                mock.patch.object(update_catalog, "CATALOG_PATH", catalog_path),
+                mock.patch.object(update_catalog, "HISTORY_PATH", history_path),
+                mock.patch.object(update_catalog, "fetch_page", side_effect=[promo_html, glyph_html]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                update_catalog.main()
+
+            return (
+                json.loads(catalog_path.read_text(encoding="utf-8")),
+                json.loads(history_path.read_text(encoding="utf-8")),
+            )
+
+    def test_parser_extracts_official_creator_promo_links(self) -> None:
+        rows, links = update_catalog.parse_wiki_page(_glyph_page(creators=("FixtureCreator",)))
+        self.assertEqual(rows, [])
+        self.assertEqual(len(links), 1)
+        self.assertEqual(update_catalog.code_from_link(links[0]), "FixtureCreator")
+
+    def test_expiry_requires_a_confirmed_date_range(self) -> None:
+        self.assertIsNone(update_catalog.extract_expiry_date([{}, {}, {}, {"text": "2026-12-01"}]))
+        self.assertEqual(
+            update_catalog.extract_expiry_date([{}, {}, {}, {"text": "2026-12-01 to 2027-01-01"}]),
+            "2027-01-01",
+        )
+
+    @unittest.expectedFailure
+    def test_external_promo_link_is_rejected(self) -> None:
+        self.assertIsNone(update_catalog.code_from_link("https://evil.example/x?code=FakeCode"))
+
+    @unittest.expectedFailure
+    def test_non_promo_path_on_official_host_is_rejected(self) -> None:
+        self.assertIsNone(update_catalog.code_from_link("https://www.warframe.com/other?code=FakeCode"))
+
+    @unittest.expectedFailure
+    def test_arbitrary_cell_words_are_not_promo_codes(self) -> None:
+        self.assertIsNone(update_catalog.code_from_cell({"text": "TBD", "links": []}))
+        self.assertIsNone(update_catalog.code_from_cell({"text": "Creator", "links": []}))
+
+    @unittest.expectedFailure
+    def test_zero_temporary_codes_is_a_valid_source_state(self) -> None:
+        records = _large_baseline()
+        promo = _promo_page(active=(("GlobalGlyph", "2026-12-01 to Indefinite"),))
+        glyphs = _glyph_page(creators=("FixtureCreator",))
+        catalog, _ = self.run_update(records, promo, glyphs)
+        self.assertIn("GlobalGlyph", {item["code"] for item in catalog["records"]})
+
+    @unittest.expectedFailure
+    def test_absent_record_with_past_confirmed_expiry_becomes_expired(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        yesterday = (today - dt.timedelta(days=1)).isoformat()
+        tomorrow = (today + dt.timedelta(days=7)).isoformat()
+        records = _large_baseline(
+            _record("OldTemporary", category="temporary", status="active", expires_at=yesterday)
+        )
+        promo = _promo_page(active=(("CurrentTemporary", f"{today.isoformat()} to {tomorrow}"),))
+        glyphs = _glyph_page(creators=("FixtureCreator",))
+        catalog, _ = self.run_update(records, promo, glyphs)
+        old = next(item for item in catalog["records"] if item["code"] == "OldTemporary")
+        self.assertEqual(old["status"], "expired")
+
+    @unittest.expectedFailure
+    def test_active_indefinite_row_reactivates_old_temporary_record(self) -> None:
+        yesterday = (
+            dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+        ).isoformat()
+        records = _large_baseline(
+            _record("ReactivatedGlyph", category="temporary", status="expired", expires_at=yesterday)
+        )
+        promo = _promo_page(active=(("ReactivatedGlyph", "2026-12-01 to Indefinite"),))
+        glyphs = _glyph_page(creators=("FixtureCreator",))
+        catalog, _ = self.run_update(records, promo, glyphs)
+        item = next(row for row in catalog["records"] if row["code"] == "ReactivatedGlyph")
+        self.assertEqual(item["status"], "active")
+        self.assertIsNone(item["expiresAt"])
+
+    @unittest.expectedFailure
+    def test_active_table_wins_when_code_also_appears_in_inactive_table(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        past = (today - dt.timedelta(days=7)).isoformat()
+        records = _large_baseline(
+            _record("OverlappingGlyph", category="temporary", status="expired", expires_at=past)
+        )
+        promo = _promo_page(
+            active=(("OverlappingGlyph", f"{today.isoformat()} to {future}"),),
+            inactive=(("OverlappingGlyph", f"2026-01-01 to {past}"),),
+        )
+        glyphs = _glyph_page(creators=("FixtureCreator",))
+        catalog, _ = self.run_update(records, promo, glyphs)
+        item = next(row for row in catalog["records"] if row["code"] == "OverlappingGlyph")
+        self.assertEqual(item["status"], "active")
+
+    @unittest.expectedFailure
+    def test_new_community_subsection_is_collected(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        records = _large_baseline()
+        promo = _promo_page(active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),))
+        glyphs = _glyph_page(creators=("FixtureCreator",), community=("FreshCommunityCode",))
+        catalog, _ = self.run_update(records, promo, glyphs)
+        community = next(
+            row for row in catalog["records"] if row["code"] == "FreshCommunityCode"
+        )
+        self.assertEqual(community["category"], "community")
+
+    @unittest.expectedFailure
+    def test_truncated_creator_source_is_rejected_against_previous_catalog(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        records = _large_baseline()
+        promo = _promo_page(active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),))
+        glyphs = _glyph_page(creators=("OnlyOneCreatorSurvived",))
+        with self.assertRaises(RuntimeError):
+            self.run_update(records, promo, glyphs)
+
+    @unittest.expectedFailure
+    def test_impossible_date_does_not_abort_other_valid_rows(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        promo = _promo_page(active=(
+            ("BrokenDateGlyph", "2026-13-01 to 2026-14-01"),
+            ("CurrentTemporary", f"{today.isoformat()} to {future}"),
+        ))
+        glyphs = _glyph_page(creators=("FixtureCreator",))
+        catalog, _ = self.run_update(_large_baseline(), promo, glyphs)
+        self.assertIn("CurrentTemporary", {item["code"] for item in catalog["records"]})
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
