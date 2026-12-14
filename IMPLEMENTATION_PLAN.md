@@ -53,6 +53,12 @@
 - [x] Testar posição do seletor, persistência, imagens e responsividade em Chromium.
 - [x] Manter as duas páginas HTML idênticas.
 
+- [x] Reorganizar o seletor de tamanho dos glifos em uma coluna vertical, acima do botão de voltar ao topo.
+- [x] Substituir as letras S / M / L por ícones vetoriais no estilo de visualização do Windows Explorer: grade de ícones pequenos, grade média e ícone grande.
+- [x] Preservar os rótulos acessíveis, dicas (title), estado selecionado e persistência da preferência.
+- [x] Manter os controles compactos e sem sobreposição em telas móveis.
+- [x] Manter as duas páginas HTML idênticas.
+
 ## Regras para próximas alterações
 
 1. Preservar o funcionamento do catálogo, cache de imagens e resgate oficial.
