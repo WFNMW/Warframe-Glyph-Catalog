@@ -20,9 +20,19 @@ HISTORY_PATH = ROOT / "data" / "history.json"
 PROMO_URL = "https://wiki.warframe.com/w/Promo_Codes"
 GLYPH_URL = "https://wiki.warframe.com/w/Glyph"
 API_URL = "https://wiki.warframe.com/api.php"
-COMMUNITY_CODES = {
-    "brazilcommunitydiscord", "germancommunitydiscord", "conclavediscord",
-    "warframecommunitydiscord", "warframewiki", "warframerunway", "r/warframe",
+COMMUNITY_CODE_FALLBACKS = (
+    "BrazilCommunityDiscord",
+    "GermanCommunityDiscord",
+    "ConclaveDiscord",
+    "WarframeCommunityDiscord",
+    "WarframeWiki",
+    "WarframeRunway",
+    "r/warframe",
+)
+COMMUNITY_CODES = {code.casefold() for code in COMMUNITY_CODE_FALLBACKS}
+COMMUNITY_FALLBACK_SOURCE = {
+    "name": "Warframe Forum — Glyph Codes",
+    "url": "https://forums.warframe.com/topic/992008-free-promocodes-and-content-creator-glyphs/",
 }
 CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{1,63}$")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -69,6 +79,7 @@ def normalize_header(value: str) -> str:
 class ParsedWikiPage:
     rows: list[dict]
     creator_links: list[str]
+    community_links: list[str]
     headings: set[str]
     table_headers: dict[str, list[list[str]]]
 
@@ -80,6 +91,8 @@ class WikiPageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.heading = ""
         self.heading_buffer: list[str] = []
+        self.heading_tag = "h2"
+        self.heading_stack: list[tuple[int, str]] = []
         self.in_heading = False
         self.in_cell = False
         self.cell_buffer: list[str] = []
@@ -90,6 +103,7 @@ class WikiPageParser(HTMLParser):
         self.table_headers: list[str] = []
         self.rows: list[dict] = []
         self.creator_links: list[str] = []
+        self.community_links: list[str] = []
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
@@ -97,6 +111,7 @@ class WikiPageParser(HTMLParser):
         attrs_dict = dict(attrs)
         if tag in {"h2", "h3", "h4"}:
             self.in_heading = True
+            self.heading_tag = tag
             self.heading_buffer = []
         elif tag == "table":
             self.table_headers = []
@@ -114,14 +129,21 @@ class WikiPageParser(HTMLParser):
             href = attrs_dict.get("href")
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
-                if "creator glyph" in self.heading:
+                section_titles = [title for _, title in self.heading_stack]
+                if any("creator glyph" in title for title in section_titles):
                     self.creator_links.append(full_url)
+                elif any("community glyph" in title for title in section_titles):
+                    self.community_links.append(full_url)
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"h2", "h3", "h4"} and self.in_heading:
             self.heading = normalize_section(" ".join("".join(self.heading_buffer).split()))
+            level = int(self.heading_tag[1])
+            while self.heading_stack and self.heading_stack[-1][0] >= level:
+                self.heading_stack.pop()
+            self.heading_stack.append((level, self.heading))
             self.headings.add(self.heading)
             self.in_heading = False
         elif tag in {"td", "th"} and self.in_cell:
@@ -166,6 +188,7 @@ def parse_wiki_document(html_text: str) -> ParsedWikiPage:
     return ParsedWikiPage(
         rows=parser.rows,
         creator_links=parser.creator_links,
+        community_links=parser.community_links,
         headings=parser.headings,
         table_headers=parser.table_headers_by_section,
     )
@@ -358,19 +381,37 @@ def main() -> None:
     validate_promo_structure(promo_page)
     if not any("creator glyph" in heading for heading in glyph_page.headings):
         raise RuntimeError("Glyph page is missing its Creator Glyphs section; no files changed.")
+    if not any("community glyph" in heading for heading in glyph_page.headings):
+        raise RuntimeError("Glyph page is missing its Community Glyphs section; no files changed.")
 
     additions: list[str] = []
     expirations: list[str] = []
     warnings: list[str] = []
-    verified_creator = {
+    linked_creator = {
         candidate
         for link in glyph_page.creator_links
         if (candidate := code_from_link(link)) is not None
     }
-    validate_creator_coverage(verified_creator, records, by_code)
+    linked_community = {
+        candidate
+        for link in glyph_page.community_links
+        if (candidate := code_from_link(link)) is not None
+    }
+    linked_community_folds = {code.casefold() for code in linked_community}
+    community_candidate_codes = (
+        linked_community_folds
+        | COMMUNITY_CODES
+        | {
+            item["code"].casefold()
+            for item in records
+            if item.get("category") == "community"
+        }
+    )
 
     inactive_rows: list[tuple[str, str | None]] = []
     active_codes_seen: set[str] = set()
+    promo_glyph_codes: set[str] = set()
+    promo_non_glyph_codes: set[str] = set()
 
     # Process active entries immediately, but defer inactive entries until the
     # entire source has been scanned. This guarantees that an active row wins
@@ -398,7 +439,11 @@ def main() -> None:
         if not first:
             continue
         type_text = cells[type_index]["text"].casefold()
-        if "glyph" not in type_text:
+        folded = first.casefold()
+        if "glyph" in type_text:
+            promo_glyph_codes.add(folded)
+        else:
+            promo_non_glyph_codes.add(folded)
             continue
 
         try:
@@ -412,7 +457,6 @@ def main() -> None:
             warnings.append(f"Skipped {first}: {exc}")
             continue
 
-        folded = first.casefold()
         if is_inactive:
             inactive_rows.append((first, expiry))
             continue
@@ -449,11 +493,13 @@ def main() -> None:
             if status == "expired" and previous_status != "expired":
                 expirations.append(first)
         else:
-            # Undated or explicitly indefinite global codes stay outside the
-            # limited-time section; their classification is reviewed separately.
+            # Undated or explicitly indefinite global Glyph codes are not
+            # creator codes. Preserve a community classification when supported
+            # by the Community Glyphs section or the known fallback list.
+            global_category = "community" if folded in community_candidate_codes else "unclassified"
             if item is None:
                 item = {
-                    "code": first, "category": "unclassified", "status": "active",
+                    "code": first, "category": global_category, "status": "active",
                     "expiresAt": None, "sources": [], "firstSeenAt": today_text,
                     "lastVerifiedAt": today_text,
                 }
@@ -461,8 +507,8 @@ def main() -> None:
                 by_code[folded] = item
                 additions.append(first)
             else:
-                if item.get("category") not in {"creator", "community"}:
-                    item["category"] = "unclassified"
+                if item.get("category") != "community" or global_category == "community":
+                    item["category"] = global_category
                 item["status"] = "active"
                 item["expiresAt"] = None
                 item["lastVerifiedAt"] = today_text
@@ -490,6 +536,37 @@ def main() -> None:
         if not was_expired:
             expirations.append(first)
 
+    # The Promo Codes table is authoritative for global codes. Remove records
+    # that the current source explicitly identifies as non-Glyph rewards.
+    confirmed_non_glyph_codes = promo_non_glyph_codes - promo_glyph_codes
+    removed_non_glyphs: list[str] = []
+    for folded in sorted(confirmed_non_glyph_codes):
+        item = by_code.pop(folded, None)
+        if item is not None:
+            records.remove(item)
+            removed_non_glyphs.append(item["code"])
+
+    # A code appearing in the global Promo Codes table must not be re-added
+    # as a creator merely because it also appears in the Creator Glyphs list.
+    linked_creator_by_fold = {
+        code.casefold(): code for code in linked_creator
+    }
+    verified_creator_folds = (
+        set(linked_creator_by_fold)
+        - promo_glyph_codes
+        - confirmed_non_glyph_codes
+        - community_candidate_codes
+    )
+    verified_creator = {
+        linked_creator_by_fold[folded] for folded in verified_creator_folds
+    }
+    validate_creator_coverage(verified_creator, records, by_code)
+
+    verified_community_codes = (
+        linked_community
+        | set(COMMUNITY_CODE_FALLBACKS)
+    ) - confirmed_non_glyph_codes
+
     for code in sorted(verified_creator, key=str.casefold):
         folded = code.casefold()
         item = by_code.get(folded)
@@ -502,10 +579,37 @@ def main() -> None:
             records.append(item)
             by_code[folded] = item
             additions.append(code)
-        elif item["category"] != "temporary" and folded not in COMMUNITY_CODES:
+        elif item["category"] not in {"temporary", "community"} and folded not in COMMUNITY_CODES:
             item["category"] = "creator"
         item["lastVerifiedAt"] = today_text
         source = source_record("Warframe Wiki — Glyph / Creator Glyphs", GLYPH_URL)
+        if source not in item["sources"]:
+            item["sources"].append(source)
+
+    for code in sorted(verified_community_codes, key=str.casefold):
+        folded = code.casefold()
+        item = by_code.get(folded)
+        dynamically_verified = folded in linked_community_folds
+        if item is None:
+            item = {
+                "code": code, "category": "community", "status": "unknown",
+                "expiresAt": None, "sources": [], "firstSeenAt": today_text,
+                "lastVerifiedAt": today_text if dynamically_verified else None,
+            }
+            records.append(item)
+            by_code[folded] = item
+            additions.append(code)
+        else:
+            if item.get("category") != "temporary":
+                item["category"] = "community"
+            if dynamically_verified:
+                item["lastVerifiedAt"] = today_text
+
+        source = (
+            source_record("Warframe Wiki — Glyph / Community Glyphs", GLYPH_URL)
+            if dynamically_verified
+            else COMMUNITY_FALLBACK_SOURCE
+        )
         if source not in item["sources"]:
             item["sources"].append(source)
 
@@ -536,6 +640,7 @@ def main() -> None:
         "sources": [PROMO_URL, GLYPH_URL],
         "added": sorted(set(additions), key=str.casefold),
         "markedExpired": sorted(set(expirations), key=str.casefold),
+        "removedNonGlyph": sorted(set(removed_non_glyphs), key=str.casefold),
         "totalRecords": len(records),
     }
     history.setdefault("events", []).insert(0, event)

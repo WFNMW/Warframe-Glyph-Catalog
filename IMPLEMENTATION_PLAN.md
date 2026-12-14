@@ -151,3 +151,19 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Manter `index.html` e `Warframe Glyph Catalog.html` idênticos.
 - [x] Executar todos os testes, o smoke test Chromium e a coleta real da Wiki no workflow de PR antes do merge.
 - [ ] Confirmar validação, coleta e publicação completas no workflow pós-merge.
+
+
+## Etapa 5 — Community Glyphs dinâmicos e classificação global
+
+- [x] Ler links oficiais de resgate dentro da subseção `Community Glyphs`, inclusive links em subtítulos aninhados.
+- [x] Manter a lista conhecida de sete códigos comunitários como reserva quando a fonte dinâmica não os fornecer.
+- [x] Exigir a presença das seções Creator Glyphs e Community Glyphs antes de aceitar a página da Wiki.
+- [x] Evitar classificar códigos globais da tabela Promo Codes como criadores, mesmo quando também aparecem na lista Creator Glyphs.
+- [x] Classificar códigos globais Glyph sem associação comunitária como `unclassified`, mantendo códigos comunitários na sua categoria.
+- [x] Remover do catálogo somente entradas que a tabela global identifica explicitamente como recompensa não-Glyph e registrar os nomes removidos no evento de histórico.
+- [x] Preservar as fontes oficiais dos códigos dinâmicos e a fonte de reserva dos sete códigos comunitários conhecidos.
+- [x] Adicionar testes para links comunitários em subtítulos aninhados, fallback estático, SPECIALEFFECT, Golden, CARRYTHEFIRE e remoção de Parvos como recompensa Decoration.
+- [x] Expandir o validador para garantir que links de Community Glyphs não sejam confundidos com links de Creator Glyphs.
+- [ ] Executar os testes offline, smoke test Chromium, validação do catálogo e coleta real da Wiki no workflow de PR.
+- [ ] Confirmar que o número de registros, as categorias e o histórico após a coleta real refletem apenas códigos Glyph.
+- [ ] Confirmar o deploy completo após o merge.

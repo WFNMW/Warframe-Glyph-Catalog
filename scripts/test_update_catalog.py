@@ -18,20 +18,26 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import update_catalog
 
 
-def _promo_row(code: str, dates: str = "2026-12-01 to 2027-01-01") -> str:
+def _promo_row(
+    code: str,
+    dates: str = "2026-12-01 to 2027-01-01",
+    *,
+    reward_type: str = "Glyph",
+) -> str:
     return (
         "<tr>"
         f'<td><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></td>'
-        "<td>Glyph</td><td>Test source</td>"
+        f"<td>{reward_type}</td><td>Test source</td>"
         f"<td>{dates}</td>"
         "</tr>"
     )
 
 
 def _promo_page(
-    active: tuple[str, ...] = (),
-    inactive: tuple[str, ...] = (),
+    active: tuple[tuple[str, str], ...] = (),
+    inactive: tuple[tuple[str, str], ...] = (),
     *,
+    non_glyph_active: tuple[tuple[str, str], ...] = (),
     inactive_first: bool = False,
 ) -> str:
     headers = (
@@ -42,6 +48,10 @@ def _promo_page(
         "<h2>Active Codes</h2><table>"
         + headers
         + "".join(_promo_row(code, dates) for code, dates in active)
+        + "".join(
+            _promo_row(code, dates, reward_type="Decoration")
+            for code, dates in non_glyph_active
+        )
         + "</tbody></table>"
     )
     inactive_section = (
@@ -54,16 +64,17 @@ def _promo_page(
 
 
 def _glyph_page(*, creators: tuple[str, ...] = (), community: tuple[str, ...] = ()) -> str:
-    parts = []
+    parts = ["<h2>Community Glyphs</h2>", "<h3>Community Promo Codes</h3>"]
     if community:
-        parts.append("<h2>Community Glyphs</h2><ul>")
+        parts.append("<ul>")
         parts.extend(
             f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
             for code in community
         )
         parts.append("</ul>")
+    parts.append("<h2>Creator Glyphs</h2>")
     if creators:
-        parts.append("<h2>Creator Glyphs</h2><ul>")
+        parts.append("<ul>")
         parts.extend(
             f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
             for code in creators
@@ -244,7 +255,6 @@ class UpdaterFixtureTests(unittest.TestCase):
         item = next(row for row in catalog["records"] if row["code"] == "OverlappingGlyph")
         self.assertEqual(item["status"], "active")
 
-    @unittest.expectedFailure
     def test_new_community_subsection_is_collected(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
         future = (today + dt.timedelta(days=7)).isoformat()
@@ -256,6 +266,79 @@ class UpdaterFixtureTests(unittest.TestCase):
             row for row in catalog["records"] if row["code"] == "FreshCommunityCode"
         )
         self.assertEqual(community["category"], "community")
+
+    def test_parser_extracts_nested_community_promo_links(self) -> None:
+        page = update_catalog.parse_wiki_document(
+            _glyph_page(community=("FreshCommunityCode",))
+        )
+        self.assertIn("community glyphs", page.headings)
+        self.assertIn(
+            "https://www.warframe.com/promocode?code=FreshCommunityCode",
+            page.community_links,
+        )
+        self.assertNotIn(
+            "https://www.warframe.com/promocode?code=FreshCommunityCode",
+            page.creator_links,
+        )
+
+    def test_known_community_fallbacks_are_preserved(self) -> None:
+        records = _large_baseline(
+            _record("BrazilCommunityDiscord", category="creator"),
+        )
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        promo = _promo_page(
+            active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),)
+        )
+        catalog, _ = self.run_update(records, promo, _glyph_page(creators=("FixtureCreator",)))
+        community = next(
+            item for item in catalog["records"] if item["code"] == "BrazilCommunityDiscord"
+        )
+        self.assertEqual(community["category"], "community")
+        self.assertIn(
+            update_catalog.COMMUNITY_FALLBACK_SOURCE,
+            community["sources"],
+        )
+        self.assertIn(
+            "WarframeWiki",
+            {item["code"] for item in catalog["records"]},
+        )
+
+    def test_global_glyphs_are_not_creators_and_non_glyph_rewards_are_removed(self) -> None:
+        records = _large_baseline(
+            _record("SPECIALEFFECT", category="creator"),
+            _record("Golden", category="creator"),
+            _record("CARRYTHEFIRE", category="creator"),
+            _record("Parvos", category="creator"),
+        )
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        promo = _promo_page(
+            active=(
+                ("SPECIALEFFECT", "2026-12-01 to Indefinite"),
+                ("Golden", "2026-12-01 to Indefinite"),
+                ("CARRYTHEFIRE", "2026-10-01 to Indefinite"),
+                ("CurrentTemporary", f"{today.isoformat()} to {future}"),
+            ),
+            non_glyph_active=(("Parvos", "2026-12-01 to Indefinite"),),
+        )
+        glyphs = _glyph_page(
+            creators=("SPECIALEFFECT", "Golden", "CARRYTHEFIRE", "Parvos", "FixtureCreator"),
+            community=("FreshCommunityCode",),
+        )
+        catalog, history = self.run_update(records, promo, glyphs)
+        updated = {item["code"].casefold(): item for item in catalog["records"]}
+
+        for code in ("SPECIALEFFECT", "Golden", "CARRYTHEFIRE"):
+            self.assertEqual(updated[code.casefold()]["category"], "unclassified")
+            self.assertEqual(updated[code.casefold()]["status"], "active")
+        self.assertIsNone(updated["carrythefire"]["expiresAt"])
+        self.assertNotIn("parvos", updated)
+        self.assertEqual(updated["freshcommunitycode"]["category"], "community")
+        self.assertEqual(
+            history["events"][0]["removedNonGlyph"],
+            ["Parvos"],
+        )
 
     def test_truncated_creator_source_is_rejected_against_previous_catalog(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
