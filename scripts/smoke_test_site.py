@@ -473,6 +473,16 @@ def main() -> None:
                     {"code": "WikiMarkedExpired", "category": "temporary", "status": "expired", "expiresAt": tomorrow_utc},
                 ],
             }
+            # Keep the site's existing minimum-record safety check intact.
+            expiry_fixture["records"].extend(
+                {
+                    "code": f"FixtureCreator{i:03d}",
+                    "category": "creator",
+                    "status": "unknown",
+                    "expiresAt": None,
+                }
+                for i in range(259)
+            )
             expiry_page = browser.new_page(viewport={"width": 1440, "height": 1000})
             expiry_page.emulate_media(reduced_motion="reduce")
             expiry_page.route(
@@ -502,8 +512,8 @@ def main() -> None:
             expiry_response = expiry_page.goto(base_url, wait_until="domcontentloaded")
             assert expiry_response and expiry_response.status == 200
             expiry_page.wait_for_function(
-                "document.querySelectorAll('#list article.card').length === 5",
-                timeout=10000,
+                "document.querySelectorAll('#list article.card').length === 264",
+                timeout=20000,
             )
 
             def rendered_category(code: str) -> str | None:
