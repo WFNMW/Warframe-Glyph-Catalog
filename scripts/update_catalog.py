@@ -534,13 +534,13 @@ def main() -> None:
             if status == "expired" and previous_status != "expired":
                 expirations.append(first)
         else:
-            # Undated or explicitly indefinite global Glyph codes are not
-            # creator codes. Preserve a community classification when supported
-            # by the Community Glyphs section or the known fallback list.
+            # Undated or explicitly indefinite entries in the global Promo Codes
+            # table are permanent promo codes. Community-only entries retain their
+            # separate classification and are not mixed into this section.
             global_category = (
                 "community"
                 if folded in community_candidate_codes and folded not in promo_glyph_codes
-                else "unclassified"
+                else "permanent"
             )
             if item is None:
                 item = {
@@ -631,7 +631,7 @@ def main() -> None:
             records.append(item)
             by_code[folded] = item
             additions.append(code)
-        elif item["category"] not in {"temporary", "community"} and folded not in COMMUNITY_CODES:
+        elif item["category"] not in {"temporary", "permanent", "community"} and folded not in COMMUNITY_CODES:
             item["category"] = "creator"
         item["lastVerifiedAt"] = today_text
         source = source_record("Warframe Wiki — Glyph / Creator Glyphs", GLYPH_URL)
