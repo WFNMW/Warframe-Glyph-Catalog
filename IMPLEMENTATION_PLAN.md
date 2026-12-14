@@ -220,3 +220,20 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Preservar Copy, Resgatar e Wiki nos itens ativos ou com validade não confirmada.
 - [x] Cobrir destinos Wiki, ordem dos botões e ausência de Copy/Resgatar em itens expirados no smoke test Chromium.
 - [x] Manter as páginas HTML idênticas e executar validação, testes e publicação completos.
+
+
+## Reorganização — categorias Glifos e Itens (2026-12-14)
+
+- [x] Manter as abas compactas Glifos / Itens logo abaixo do cabeçalho.
+- [x] Manter a alternância flutuante por seta: `>` em Glifos e `<` em Itens.
+- [x] Afinar o conjunto flutuante para 42px no desktop e 40px no celular.
+- [x] Alinhar seta, seletor Pequeno / Médio / Grande e botão quadrado de voltar ao topo pela mesma largura e borda direita.
+- [x] Aumentar a altura da seta para 68px no desktop e 64px no celular.
+- [x] Manter Glifos e Itens no mesmo catálogo JSON, diferenciando registros por `catalogType: "items"`.
+- [x] Extrair tipo, contexto, validade e lista de recompensas das tabelas Active Codes e Inactive Codes da Wiki.
+- [x] Classificar pacotes mistos (por exemplo, Glifo + Exibidores) em Itens sem perder o nome do Glifo entre as recompensas.
+- [x] Preservar os códigos expirados de itens e remover Copy / Redeem quando expirados.
+- [x] Mostrar recompensas completas em uma janela de detalhes, usando o mesmo componente de cartão em Glifos e Itens.
+- [x] Permitir pesquisar também por nome de recompensa e contexto.
+- [ ] Executar os testes offline, validação do catálogo e smoke test Chromium em desktop e celular.
+- [ ] Mesclar a PR e confirmar o deploy do GitHub Pages.
