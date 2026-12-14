@@ -31,6 +31,14 @@
 - [x] Ampliar o teste Chromium para validar posições, alinhamento, formato dos botões e os dez idiomas.
 - [x] Manter as duas páginas HTML idênticas.
 
+## Etapa atual — Navegação visual mais compacta
+
+- [x] Remover o rótulo visual da categoria entre as setas, deixando apenas os dois botões lado a lado.
+- [x] Preservar o nome da categoria como anúncio acessível para leitores de tela, sem ocupar espaço visual.
+- [x] Atualizar o teste Chromium para confirmar que o rótulo não ocupa espaço e que somente as duas setas ficam visíveis.
+- [x] Preservar navegação, limites desabilitados, pesquisa, dez idiomas e layout móvel.
+- [x] Manter as duas páginas HTML idênticas.
+
 ## Regras para próximas alterações
 
 1. Preservar o funcionamento do catálogo, cache de imagens e resgate oficial.
