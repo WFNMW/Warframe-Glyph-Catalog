@@ -80,7 +80,8 @@ class ParsedWikiPage:
     rows: list[dict]
     creator_links: list[str]
     community_links: list[str]
-    headings: set[str]
+    community_codes: list[str]
+    headings: set[str>
     table_headers: dict[str, list[list[str]]]
 
 
@@ -104,6 +105,11 @@ class WikiPageParser(HTMLParser):
         self.rows: list[dict] = []
         self.creator_links: list[str] = []
         self.community_links: list[str] = []
+        self.community_codes: list[str] = []
+        self.in_community_list_item = False
+        self.community_item_buffer: list[str] = []
+        self.in_community_anchor = False
+        self.community_anchor_buffer: list[str] = []
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
@@ -113,6 +119,11 @@ class WikiPageParser(HTMLParser):
             self.in_heading = True
             self.heading_tag = tag
             self.heading_buffer = []
+        elif tag == "li" and any(
+            "community glyph" in title for _, title in self.heading_stack
+        ):
+            self.in_community_list_item = True
+            self.community_item_buffer = []
         elif tag == "table":
             self.table_headers = []
         elif tag == "tr":
@@ -134,6 +145,8 @@ class WikiPageParser(HTMLParser):
                     self.creator_links.append(full_url)
                 elif any("community glyph" in title for title in section_titles):
                     self.community_links.append(full_url)
+                    self.in_community_anchor = True
+                    self.community_anchor_buffer = []
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
@@ -156,6 +169,18 @@ class WikiPageParser(HTMLParser):
                 self.current_row.append(cell)
             self.in_cell = False
             self.current_cell_tag = ""
+        elif tag == "a" and self.in_community_anchor:
+            candidate = " ".join("".join(self.community_anchor_buffer).split())
+            if is_valid_code_text(candidate):
+                self.community_codes.append(candidate)
+            self.in_community_anchor = False
+            self.community_anchor_buffer = []
+        elif tag == "li" and self.in_community_list_item:
+            candidate = " ".join("".join(self.community_item_buffer).split())
+            if is_valid_code_text(candidate):
+                self.community_codes.append(candidate)
+            self.in_community_list_item = False
+            self.community_item_buffer = []
         elif tag == "tr" and self.current_row is not None:
             if self.current_row:
                 if self.current_row_is_header and all(cell["tag"] == "th" for cell in self.current_row):
@@ -179,6 +204,10 @@ class WikiPageParser(HTMLParser):
             self.heading_buffer.append(data)
         if self.in_cell:
             self.cell_buffer.append(data)
+        if self.in_community_list_item:
+            self.community_item_buffer.append(data)
+        if self.in_community_anchor:
+            self.community_anchor_buffer.append(data)
 
 
 def parse_wiki_document(html_text: str) -> ParsedWikiPage:
@@ -189,6 +218,7 @@ def parse_wiki_document(html_text: str) -> ParsedWikiPage:
         rows=parser.rows,
         creator_links=parser.creator_links,
         community_links=parser.community_links,
+        community_codes=parser.community_codes,
         headings=parser.headings,
         table_headers=parser.table_headers_by_section,
     )
@@ -397,9 +427,13 @@ def main() -> None:
         for link in glyph_page.community_links
         if (candidate := code_from_link(link)) is not None
     }
-    linked_community_folds = {code.casefold() for code in linked_community}
+    community_text_codes = set(glyph_page.community_codes)
+    dynamically_verified_community_folds = (
+        {code.casefold() for code in linked_community}
+        | {code.casefold() for code in community_text_codes}
+    )
     community_candidate_codes = (
-        linked_community_folds
+        dynamically_verified_community_folds
         | COMMUNITY_CODES
         | {
             item["code"].casefold()
@@ -496,7 +530,11 @@ def main() -> None:
             # Undated or explicitly indefinite global Glyph codes are not
             # creator codes. Preserve a community classification when supported
             # by the Community Glyphs section or the known fallback list.
-            global_category = "community" if folded in community_candidate_codes else "unclassified"
+            global_category = (
+                "community"
+                if folded in community_candidate_codes and folded not in promo_glyph_codes
+                else "unclassified"
+            )
             if item is None:
                 item = {
                     "code": first, "category": global_category, "status": "active",
@@ -564,8 +602,9 @@ def main() -> None:
 
     verified_community_codes = (
         linked_community
+        | community_text_codes
         | set(COMMUNITY_CODE_FALLBACKS)
-    ) - confirmed_non_glyph_codes
+    ) - confirmed_non_glyph_codes - promo_glyph_codes
 
     for code in sorted(verified_creator, key=str.casefold):
         folded = code.casefold()
@@ -589,7 +628,7 @@ def main() -> None:
     for code in sorted(verified_community_codes, key=str.casefold):
         folded = code.casefold()
         item = by_code.get(folded)
-        dynamically_verified = folded in linked_community_folds
+        dynamically_verified = folded in dynamically_verified_community_folds
         if item is None:
             item = {
                 "code": code, "category": "community", "status": "unknown",
