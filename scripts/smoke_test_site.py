@@ -64,6 +64,19 @@ BACK_TO_TOP_LABELS = {
     "ja": "トップへ戻る",
 }
 
+GLYPH_SIZE_LABELS = {
+    "en": {"group": "Glyph display size", "small": "Small glyphs", "medium": "Medium glyphs", "large": "Large glyphs"},
+    "zh": {"group": "浮印大小", "small": "小型浮印", "medium": "中型浮印", "large": "大型浮印"},
+    "hi": {"group": "ग्लिफ़ आकार", "small": "छोटे ग्लिफ़", "medium": "मध्यम ग्लिफ़", "large": "बड़े ग्लिफ़"},
+    "es": {"group": "Tamaño de glifos", "small": "Glifos pequeños", "medium": "Glifos medianos", "large": "Glifos grandes"},
+    "fr": {"group": "Taille des glyphes", "small": "Petits glyphes", "medium": "Glyphes moyens", "large": "Grands glyphes"},
+    "ar": {"group": "حجم الرموز", "small": "رموز صغيرة", "medium": "رموز متوسطة", "large": "رموز كبيرة"},
+    "bn": {"group": "গ্লিফের আকার", "small": "ছোট গ্লিফ", "medium": "মাঝারি গ্লিফ", "large": "বড় গ্লিফ"},
+    "pt": {"group": "Tamanho dos glifos", "small": "Glifos pequenos", "medium": "Glifos médios", "large": "Glifos grandes"},
+    "ru": {"group": "Размер глифов", "small": "Маленькие глифы", "medium": "Средние глифы", "large": "Большие глифы"},
+    "ja": {"group": "グリフサイズ", "small": "小さいグリフ", "medium": "中サイズのグリフ", "large": "大きいグリフ"},
+}
+
 REDEEM_LABELS = {
     "en": "Redeem",
     "zh": "兑换",
@@ -164,6 +177,10 @@ def main() -> None:
             assert page.locator("#categoryStepper").locator("xpath=..").get_attribute("class") == "controls-bar"
             assert page.locator("#currentCategory").get_attribute("aria-live") == "polite"
             assert page.locator("#currentCategory").get_attribute("class") == "category-stepper-current"
+            assert page.locator("#glyphSizeControl").is_visible(), "Floating glyph size control is missing"
+            assert page.locator("#glyphSizeControl [data-size]").count() == 3, "Expected small, medium, and large controls"
+            assert page.locator("body").get_attribute("data-glyph-size") == "medium", "Medium must be the default glyph size"
+            assert page.locator("#glyphSizeControl").get_attribute("aria-label") == GLYPH_SIZE_LABELS["en"]["group"]
 
             language_count = page.locator("#langSelect option").count()
             assert language_count == 10, f"Expected 10 languages, found {language_count}"
@@ -183,6 +200,11 @@ def main() -> None:
                 assert page.locator("#previousCategory").get_attribute("aria-label") == PREVIOUS_CATEGORY_LABELS[language]
                 assert page.locator("#nextCategory").get_attribute("aria-label") == NEXT_CATEGORY_LABELS[language]
                 assert page.locator("#backToTop").get_attribute("aria-label") == BACK_TO_TOP_LABELS[language]
+                assert page.locator("#glyphSizeControl").get_attribute("aria-label") == GLYPH_SIZE_LABELS[language]["group"]
+                for size in ("small", "medium", "large"):
+                    size_button = page.locator(f'#glyphSizeControl [data-size="{size}"]')
+                    assert size_button.get_attribute("aria-label") == GLYPH_SIZE_LABELS[language][size]
+                    assert size_button.get_attribute("title") == GLYPH_SIZE_LABELS[language][size]
 
                 for width in (1440, 375, 320):
                     page.set_viewport_size({"width": width, "height": 900})
@@ -190,7 +212,7 @@ def main() -> None:
                     metrics = page.evaluate("""() => {
                       const viewport = window.innerWidth;
                       const overflow = [...document.querySelectorAll(
-                        '.official-link, .info-pill, .controls-bar, .category-stepper, .category-stepper-button, .category-stepper-current, .card, .btn, .back-to-top'
+                        '.official-link, .info-pill, .controls-bar, .category-stepper, .category-stepper-button, .category-stepper-current, .card, .btn, .back-to-top, .glyph-size-control, .glyph-size-button'
                       )].filter(element => {
                         const rect = element.getBoundingClientRect();
                         return rect.left < -1 || rect.right > viewport + 1;
@@ -263,6 +285,83 @@ def main() -> None:
                     )
 
             assert page.locator("#list article.card").count() == EXPECTED_COUNT
+            
+                        # Each size preset keeps the original artwork intact and the floating control
+                        # stays directly above, aligned with, and clear of the back-to-top button.
+                        page.locator("#langSelect").select_option("en")
+                        expected_icon_sizes = {
+                            1440: {"small": 76, "medium": 112, "large": 144},
+                            375: {"small": 64, "medium": 88, "large": 108},
+                            320: {"small": 58, "medium": 80, "large": 96},
+                        }
+                        for width in (1440, 375, 320):
+                            page.set_viewport_size({"width": width, "height": 900})
+                            for size in ("small", "medium", "large"):
+                                page.locator(f'#glyphSizeControl [data-size="{size}"]').click()
+                                page.wait_for_timeout(25)
+                                metrics = page.evaluate("""() => {
+                                  const selector = document.querySelector('#glyphSizeControl').getBoundingClientRect();
+                                  const topButton = document.querySelector('#backToTop').getBoundingClientRect();
+                                  const glyphBox = document.querySelector('.card .glyph-box').getBoundingClientRect();
+                                  const glyphImage = document.querySelector('.card .glyph-img');
+                                  const bodyStyle = getComputedStyle(document.body);
+                                  return {
+                                    documentWidth: document.documentElement.scrollWidth,
+                                    glyphSize: document.body.dataset.glyphSize,
+                                    imageWidth: glyphBox.width,
+                                    objectFit: getComputedStyle(glyphImage).objectFit,
+                                    cardMin: bodyStyle.getPropertyValue('--glyph-card-min').trim(),
+                                    selectorLeft: selector.left,
+                                    selectorRight: selector.right,
+                                    selectorTop: selector.top,
+                                    selectorBottom: selector.bottom,
+                                    selectorWidth: selector.width,
+                                    selectorHeight: selector.height,
+                                    topButtonLeft: topButton.left,
+                                    topButtonRight: topButton.right,
+                                    topButtonTop: topButton.top
+                                  };
+                                }""")
+                                assert metrics["glyphSize"] == size, f"{width}px: {size} selection did not apply: {metrics}"
+                                assert abs(metrics["imageWidth"] - expected_icon_sizes[width][size]) <= 1, (
+                                    f"{width}px: {size} glyph artwork size is incorrect: {metrics}"
+                                )
+                                assert metrics["objectFit"] == "contain", (
+                                    f"{width}px: glyph artwork must not be cropped: {metrics}"
+                                )
+                                assert metrics["documentWidth"] <= width + 1, (
+                                    f"{width}px: {size} preset caused horizontal overflow: {metrics}"
+                                )
+                                assert metrics["selectorLeft"] >= 0 and metrics["selectorRight"] <= width + 1, (
+                                    f"{width}px: floating size selector escaped the viewport: {metrics}"
+                                )
+                                assert abs(metrics["selectorRight"] - metrics["topButtonRight"]) <= 1, (
+                                    f"{width}px: size selector is not aligned with the back-to-top button: {metrics}"
+                                )
+                                assert metrics["selectorBottom"] <= metrics["topButtonTop"] - 7, (
+                                    f"{width}px: size selector overlaps the back-to-top button: {metrics}"
+                                )
+                                assert metrics["selectorWidth"] <= 112 and metrics["selectorHeight"] <= 40, (
+                                    f"{width}px: floating size selector is too intrusive: {metrics}"
+                                )
+                                expected_min = {"small": "155px", "medium": "210px", "large": "260px"}[size]
+                                assert metrics["cardMin"] == expected_min, (
+                                    f"{width}px: card density did not follow {size} mode: {metrics}"
+                                )
+            
+                        # The chosen size survives reloads and does not reset the visitor's preference.
+                        page.locator('#glyphSizeControl [data-size="large"]').click()
+                        page.reload(wait_until="domcontentloaded")
+                        page.wait_for_function(
+                            "(expected) => document.querySelectorAll('#list article.card').length === expected",
+                            arg=EXPECTED_COUNT,
+                            timeout=20000,
+                        )
+                        assert page.locator("body").get_attribute("data-glyph-size") == "large", (
+                            "The selected glyph size was not restored after reload"
+                        )
+                        page.locator('#glyphSizeControl [data-size="medium"]').click()
+                        assert page.locator("body").get_attribute("data-glyph-size") == "medium"
             assert not errors, f"JavaScript runtime errors: {errors}"
             assert not console_errors, f"Browser console errors: {console_errors}"
             assert not failed_requests, f"Failed network requests: {failed_requests}"
