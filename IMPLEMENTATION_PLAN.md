@@ -21,6 +21,16 @@
 - [x] Testar a navegação por setas, o botão de retorno, pesquisa e responsividade em Chromium.
 - [x] Manter as duas páginas HTML idênticas.
 
+## Etapa atual — Reorganização do cabeçalho e controles
+
+- [x] Mover o contador de glyphs e a data da última verificação para abaixo dos botões do cabeçalho.
+- [x] Posicionar as setas de categoria ao lado do seletor de idioma, dentro da barra fixa de controles.
+- [x] Trocar as setas circulares por botões quadrados com cantos arredondados, seguindo o estilo visual do catálogo.
+- [x] Manter a pesquisa em uma linha própria no celular e o idioma + navegação de categorias lado a lado na segunda linha.
+- [x] Garantir que os controles caibam em larguras de 320px, sem rolagem horizontal.
+- [x] Ampliar o teste Chromium para validar posições, alinhamento, formato dos botões e os dez idiomas.
+- [x] Manter as duas páginas HTML idênticas.
+
 ## Regras para próximas alterações
 
 1. Preservar o funcionamento do catálogo, cache de imagens e resgate oficial.
@@ -31,4 +41,4 @@
 
 ## Próximas melhorias
 
-Nenhuma outra mudança de interface foi priorizada ainda. Novas ideias serão adicionadas aqui antes de entrar em implementação.
+Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registradas aqui antes da implementação.
