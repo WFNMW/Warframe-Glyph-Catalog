@@ -419,7 +419,7 @@ def main() -> None:
                 and item.get("status") != "expired"
                 and not (
                     isinstance(item.get("expiresAt"), str)
-                    and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", item["expiresAt"])
+                    and re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["expiresAt"])
                     and item["expiresAt"] < today_utc
                 )
                 for item in CATALOG["records"]
@@ -430,7 +430,7 @@ def main() -> None:
                     item.get("status") == "expired"
                     or (
                         isinstance(item.get("expiresAt"), str)
-                        and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", item["expiresAt"])
+                        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["expiresAt"])
                         and item["expiresAt"] < today_utc
                     )
                 )
