@@ -101,6 +101,11 @@ for page in ("index.html", "Warframe Glyph Catalog.html"):
     assert re.search(r"\.actions\s*\{[^}]*display:\s*grid", page_text, re.S), f"{page} does not use adaptive action layout"
     assert re.search(r"\.btn\s*\{[^}]*min-width:\s*0", page_text, re.S), f"{page} buttons can still overflow narrow cards"
     assert "categoryRecords.sort" in page_text, f"{page} does not sort temporary codes by expiry"
+    assert "new Date().toISOString().slice(0, 10)" in page_text, f"{page} must use the UTC calendar date for expiry"
+    assert "isRecordExpired" in page_text and "record.expiresAt < todayUTC" in page_text, (
+        f"{page} must move stale active records with a confirmed past expiry into the expired category"
+    )
+    assert "effectiveStatus" in page_text, f"{page} must display the date-derived temporary status"
     assert 'id="loadingState"' in page_text, f"{page} needs a visible initial loading state"
     assert "typeof window.IntersectionObserver" in page_text, f"{page} needs a fallback when IntersectionObserver is unavailable"
     assert 'id="categoryStepper"' in page_text, f"{page} is missing category step arrows"

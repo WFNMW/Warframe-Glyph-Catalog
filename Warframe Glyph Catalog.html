@@ -1604,12 +1604,19 @@
 
       const fragment = document.createDocumentFragment();
       const visibleCategories = [];
+      const todayUTC = new Date().toISOString().slice(0, 10);
+      const isRecordExpired = record => record.category === "temporary" && (
+        record.status === "expired" ||
+        (typeof record.expiresAt === "string"
+          && /^\d{4}-\d{2}-\d{2}$/.test(record.expiresAt)
+          && record.expiresAt < todayUTC)
+      );
       const categoryOrder = ["temporary", "creator", "community", "unclassified", "expired"];
 
       categoryOrder.forEach(category => {
         const categoryRecords = filtered.filter(record => category === "expired"
-          ? record.category === "temporary" && record.status === "expired"
-          : record.category === category && !(record.category === "temporary" && record.status === "expired"));
+          ? isRecordExpired(record)
+          : record.category === category && !(record.category === "temporary" && isRecordExpired(record)));
         if (category === "temporary") {
           categoryRecords.sort((a, b) => {
             const dateA = a.expiresAt ? Date.parse(`${a.expiresAt}T00:00:00Z`) : Number.POSITIVE_INFINITY;
@@ -1653,9 +1660,10 @@
           meta.className = "code-meta";
           const labels = CATALOG_UI_LABELS[currentLang] || CATALOG_UI_LABELS.en;
           if (record.category === "temporary") {
+            const effectiveStatus = isRecordExpired(record) ? "expired" : (record.status || "unknown");
             const status = document.createElement("span");
-            status.className = `status-pill status-${record.status || "unknown"}`;
-            status.textContent = labels[record.status] || labels.unknown;
+            status.className = `status-pill status-${effectiveStatus}`;
+            status.textContent = labels[effectiveStatus] || labels.unknown;
             meta.appendChild(status);
 
             const expiry = document.createElement("span");

@@ -294,6 +294,13 @@ def extract_expiry_date(
     return dates[-1].isoformat() if len(dates) >= 2 else None
 
 
+def is_expiry_date_past(expires_at: str | None, today_utc: dt.date) -> bool:
+    """Return true only when a confirmed ISO expiry is before the current UTC date."""
+    if not expires_at:
+        return False
+    return dt.date.fromisoformat(expires_at) < today_utc
+
+
 def source_record(name: str, url: str) -> dict:
     return {"name": name, "url": url}
 
@@ -362,6 +369,12 @@ def main() -> None:
     }
     validate_creator_coverage(verified_creator, records, by_code)
 
+    inactive_rows: list[tuple[str, str | None]] = []
+    active_codes_seen: set[str] = set()
+
+    # Process active entries immediately, but defer inactive entries until the
+    # entire source has been scanned. This guarantees that an active row wins
+    # even if the Wiki changes the order of its tables.
     for row in promo_page.rows:
         section = normalize_section(row["section"])
         is_active = is_active_codes_section(section)
@@ -400,68 +413,82 @@ def main() -> None:
             continue
 
         folded = first.casefold()
+        if is_inactive:
+            inactive_rows.append((first, expiry))
+            continue
+
+        active_codes_seen.add(folded)
         item = by_code.get(folded)
         source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
+        is_temporary = time_limited or (item is not None and item.get("category") == "temporary")
 
-        if is_active:
-            is_temporary = time_limited or (item is not None and item.get("category") == "temporary")
-            if is_temporary:
-                previous_status = item.get("status") if item else None
-                effective_expiry = expiry or (item.get("expiresAt") if item else None)
-                status = (
-                    "expired"
-                    if effective_expiry and dt.date.fromisoformat(effective_expiry) < today
-                    else "active"
-                )
-                if item is None:
-                    item = {
-                        "code": first, "category": "temporary", "status": status,
-                        "expiresAt": effective_expiry, "sources": [], "firstSeenAt": today_text,
-                        "lastVerifiedAt": today_text,
-                    }
-                    records.append(item)
-                    by_code[folded] = item
-                    additions.append(first)
-                else:
-                    item["category"] = "temporary"
-                    item["status"] = status
-                    item["expiresAt"] = effective_expiry
-                    item["lastVerifiedAt"] = today_text
-                if status == "expired" and previous_status != "expired":
-                    expirations.append(first)
+        if is_temporary:
+            previous_status = item.get("status") if item else None
+            active_dates = cells[date_index].get("text", "").casefold()
+            explicitly_indefinite = "indefinite" in active_dates
+            if explicitly_indefinite:
+                effective_expiry = None
             else:
-                # Undated or explicitly indefinite global codes stay outside the
-                # limited-time section; their classification is reviewed separately.
-                if item is None:
-                    item = {
-                        "code": first, "category": "unclassified", "status": "active",
-                        "expiresAt": None, "sources": [], "firstSeenAt": today_text,
-                        "lastVerifiedAt": today_text,
-                    }
-                    records.append(item)
-                    by_code[folded] = item
-                    additions.append(first)
-                else:
-                    if item.get("category") not in {"creator", "community"}:
-                        item["category"] = "unclassified"
-                    item["status"] = "active"
-                    item["expiresAt"] = None
-                    item["lastVerifiedAt"] = today_text
+                effective_expiry = expiry or (item.get("expiresAt") if item else None)
 
-            if source not in item["sources"]:
-                item["sources"].append(source)
-
-        elif is_inactive and item is not None:
-            was_expired = item.get("status") == "expired"
-            item["category"] = "temporary"
-            item["status"] = "expired"
-            if expiry:
-                item["expiresAt"] = expiry
-            item["lastVerifiedAt"] = today_text
-            if source not in item["sources"]:
-                item["sources"].append(source)
-            if not was_expired:
+            status = "expired" if is_expiry_date_past(effective_expiry, today) else "active"
+            if item is None:
+                item = {
+                    "code": first, "category": "temporary", "status": status,
+                    "expiresAt": effective_expiry, "sources": [], "firstSeenAt": today_text,
+                    "lastVerifiedAt": today_text,
+                }
+                records.append(item)
+                by_code[folded] = item
+                additions.append(first)
+            else:
+                item["category"] = "temporary"
+                item["status"] = status
+                item["expiresAt"] = effective_expiry
+                item["lastVerifiedAt"] = today_text
+            if status == "expired" and previous_status != "expired":
                 expirations.append(first)
+        else:
+            # Undated or explicitly indefinite global codes stay outside the
+            # limited-time section; their classification is reviewed separately.
+            if item is None:
+                item = {
+                    "code": first, "category": "unclassified", "status": "active",
+                    "expiresAt": None, "sources": [], "firstSeenAt": today_text,
+                    "lastVerifiedAt": today_text,
+                }
+                records.append(item)
+                by_code[folded] = item
+                additions.append(first)
+            else:
+                if item.get("category") not in {"creator", "community"}:
+                    item["category"] = "unclassified"
+                item["status"] = "active"
+                item["expiresAt"] = None
+                item["lastVerifiedAt"] = today_text
+
+        if source not in item["sources"]:
+            item["sources"].append(source)
+
+    # The active table always has precedence over stale inactive-table rows.
+    for first, expiry in inactive_rows:
+        folded = first.casefold()
+        if folded in active_codes_seen:
+            continue
+        item = by_code.get(folded)
+        if item is None:
+            continue
+        was_expired = item.get("status") == "expired"
+        item["category"] = "temporary"
+        item["status"] = "expired"
+        if expiry:
+            item["expiresAt"] = expiry
+        item["lastVerifiedAt"] = today_text
+        source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
+        if source not in item["sources"]:
+            item["sources"].append(source)
+        if not was_expired:
+            expirations.append(first)
 
     for code in sorted(verified_creator, key=str.casefold):
         folded = code.casefold()
@@ -481,6 +508,15 @@ def main() -> None:
         source = source_record("Warframe Wiki — Glyph / Creator Glyphs", GLYPH_URL)
         if source not in item["sources"]:
             item["sources"].append(source)
+
+    # Expire every temporary record whose confirmed expiry has passed,
+    # including records no longer listed in either Wiki table. Missing dates
+    # are intentionally not interpreted as expired.
+    for item in records:
+        if item.get("category") == "temporary" and is_expiry_date_past(item.get("expiresAt"), today):
+            if item.get("status") != "expired":
+                item["status"] = "expired"
+                expirations.append(item["code"])
 
     # Existing community classifications are deliberately preserved.
     for item in records:

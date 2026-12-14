@@ -2,6 +2,7 @@
 """Browser-level smoke tests for the deployed static catalog."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import threading
 from functools import partial
@@ -453,6 +454,95 @@ def main() -> None:
             page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
             page.locator("#previousCategory").click()
             page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Temporary Promo Codes'")
+
+            # Verify that a stale active status is overridden by a confirmed
+            # expiration date using the browser's UTC calendar date.
+            today_utc = dt.datetime.now(dt.timezone.utc).date()
+            yesterday_utc = (today_utc - dt.timedelta(days=1)).isoformat()
+            today_text = today_utc.isoformat()
+            tomorrow_utc = (today_utc + dt.timedelta(days=1)).isoformat()
+            expiry_fixture = {
+                "schemaVersion": 1,
+                "generatedAt": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+                "lastCheckedAt": today_text,
+                "records": [
+                    {"code": "StaleActiveExpiry", "category": "temporary", "status": "active", "expiresAt": yesterday_utc},
+                    {"code": "ExpiresToday", "category": "temporary", "status": "active", "expiresAt": today_text},
+                    {"code": "ExpiresTomorrow", "category": "temporary", "status": "active", "expiresAt": tomorrow_utc},
+                    {"code": "NoAnnouncedExpiry", "category": "temporary", "status": "active", "expiresAt": None},
+                    {"code": "WikiMarkedExpired", "category": "temporary", "status": "expired", "expiresAt": tomorrow_utc},
+                ],
+            }
+            # Keep the site's existing minimum-record safety check intact.
+            expiry_fixture["records"].extend(
+                {
+                    "code": f"FixtureCreator{i:03d}",
+                    "category": "creator",
+                    "status": "unknown",
+                    "expiresAt": None,
+                }
+                for i in range(259)
+            )
+            expiry_page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            expiry_page.emulate_media(reduced_motion="reduce")
+            expiry_page.route(
+                "**/data/glyphs.json",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps(expiry_fixture),
+                ),
+            )
+            expiry_page.route(
+                "https://wiki.warframe.com/api.php**",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body='{"query":{"pages":{}}}',
+                ),
+            )
+            expiry_page.route(
+                "https://wiki.warframe.com/images/**",
+                lambda route: route.fulfill(
+                    status=200,
+                    content_type="image/svg+xml",
+                    body='<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>',
+                ),
+            )
+            expiry_response = expiry_page.goto(base_url, wait_until="domcontentloaded")
+            assert expiry_response and expiry_response.status == 200
+            expiry_page.wait_for_function(
+                "document.querySelectorAll('#list article.card').length === 264",
+                timeout=20000,
+            )
+
+            def rendered_category(code: str) -> str | None:
+                card = expiry_page.locator(f"#list article[data-code='{code}']")
+                return card.evaluate("""card => {
+                  let heading = card.previousElementSibling;
+                  while (heading && heading.tagName !== 'H2') heading = heading.previousElementSibling;
+                  return heading?.id || null;
+                }""")
+
+            assert rendered_category("StaleActiveExpiry") == "category-expired", (
+                "A record with a confirmed past expiry remained in the active category"
+            )
+            assert expiry_page.locator(
+                "#list article[data-code='StaleActiveExpiry'] .status-pill"
+            ).get_attribute("class").endswith("status-expired"), (
+                "The stale active status pill was not corrected in the browser"
+            )
+            assert rendered_category("WikiMarkedExpired") == "category-expired", (
+                "A Wiki-confirmed expired record was moved back to the active category"
+            )
+            for code in ("ExpiresToday", "ExpiresTomorrow", "NoAnnouncedExpiry"):
+                assert rendered_category(code) == "category-temporary", (
+                    f"{code} should remain active in the UTC expiry boundary test"
+                )
+            assert expiry_page.locator(
+                "#list article[data-code='ExpiresToday'] .status-pill"
+            ).get_attribute("class").endswith("status-active")
+            expiry_page.close()
 
             browser.close()
             print(

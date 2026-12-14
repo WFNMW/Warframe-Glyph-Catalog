@@ -135,3 +135,19 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Expandir os testes offline e o validador com HTML estruturado, links oficiais, URLs externas, texto solto, seções/tabelas ausentes, lista truncada e datas inválidas.
 - [ ] Executar os testes e validar a extração ao vivo da Wiki no GitHub Actions antes do merge.
 - [ ] Confirmar que a extração real da Wiki mantém a cobertura mínima e não detecta adições suspeitas.
+
+
+## Etapa 4 — expiração e reativação em UTC
+
+- [x] Expirar automaticamente todo código temporário com data final confirmada anterior à data UTC atual, mesmo quando ele não aparece mais nas tabelas ativa ou inativa.
+- [x] Não expirar registros pela ausência na Wiki quando não existe uma data final confirmada.
+- [x] Tratar a data de hoje como válida durante todo o dia UTC; somente datas anteriores a hoje são consideradas vencidas.
+- [x] Fazer a tabela Active Codes prevalecer sobre Inactive Codes, independentemente da ordem das seções no HTML da Wiki.
+- [x] Ao encontrar um código temporário novamente ativo com indicação explícita de `Indefinite`, limpar a data final antiga e reativar o registro.
+- [x] Calcular o estado efetivo dos temporários no navegador usando a data UTC, para que um status antigo não mantenha um código vencido na categoria ativa.
+- [x] Atualizar o selo de status exibido nos cartões para refletir a expiração derivada da data.
+- [x] Adicionar testes offline para datas de ontem/hoje/amanhã, ausência sem data, reativação e conflito entre as tabelas em ordem invertida.
+- [x] Expandir o smoke test Chromium para verificar códigos vencidos, data de hoje, data futura e códigos sem data anunciada.
+- [x] Manter `index.html` e `Warframe Glyph Catalog.html` idênticos.
+- [x] Executar todos os testes, o smoke test Chromium e a coleta real da Wiki no workflow de PR antes do merge.
+- [ ] Confirmar validação, coleta e publicação completas no workflow pós-merge.
