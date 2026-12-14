@@ -17,6 +17,11 @@
       --accent-hover: #00b4d8;
       --purple: #7b61ff;
       --success: #00c853;
+      --glyph-card-min: 210px;
+      --glyph-image-size: 112px;
+      --glyph-card-padding: 16px 14px;
+      --glyph-card-gap: 12px;
+      --glyph-grid-gap: 14px;
     }
 
     * {
@@ -32,6 +37,22 @@
       line-height: 1.5;
       padding: 20px 16px 48px;
       min-height: 100vh;
+    }
+
+    body[data-glyph-size="small"] {
+      --glyph-card-min: 155px;
+      --glyph-image-size: 76px;
+      --glyph-card-padding: 12px 10px;
+      --glyph-card-gap: 10px;
+      --glyph-grid-gap: 10px;
+    }
+
+    body[data-glyph-size="large"] {
+      --glyph-card-min: 260px;
+      --glyph-image-size: 144px;
+      --glyph-card-padding: 18px 16px;
+      --glyph-card-gap: 14px;
+      --glyph-grid-gap: 16px;
     }
 
     .container {
@@ -233,20 +254,20 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(var(--glyph-card-min), 1fr));
+      gap: var(--glyph-grid-gap);
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 14px;
+      padding: var(--glyph-card-padding);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: var(--glyph-card-gap);
       transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -257,8 +278,9 @@
     }
 
     .glyph-box {
-      width: 112px;
-      height: 112px;
+      width: min(var(--glyph-image-size), 100%);
+      max-width: 100%;
+      height: var(--glyph-image-size);
       border-radius: 12px;
       background: radial-gradient(circle at center, #182030 0%, #090c12 100%);
       border: 1px solid var(--border);
@@ -398,16 +420,33 @@
         padding: 12px 10px 36px;
       }
       .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--glyph-grid-gap);
       }
       .card {
-        padding: 12px 10px;
-        gap: 10px;
+        padding: var(--glyph-card-padding);
+        gap: var(--glyph-card-gap);
+        min-width: 0;
       }
       .glyph-box {
-        width: 92px;
-        height: 92px;
+        width: min(var(--glyph-image-size), 100%);
+        height: var(--glyph-image-size);
+      }
+
+      body[data-glyph-size="small"] {
+        --glyph-image-size: 64px;
+        --glyph-card-padding: 10px 8px;
+        --glyph-card-gap: 8px;
+        --glyph-grid-gap: 8px;
+      }
+
+      body[data-glyph-size="medium"] {
+        --glyph-image-size: 88px;
+      }
+
+      body[data-glyph-size="large"] {
+        --glyph-image-size: 108px;
+        --glyph-card-padding: 12px 10px;
       }
       .code-name {
         font-size: 0.88rem;
@@ -543,6 +582,60 @@
       outline-offset: 2px;
     }
 
+    .glyph-size-control {
+      position: fixed;
+      right: 24px;
+      bottom: calc(24px + 48px + 10px);
+      z-index: 51;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(19, 24, 34, 0.97);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+      direction: ltr;
+    }
+
+    .glyph-size-button {
+      display: inline-flex;
+      flex: 0 0 30px;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .glyph-size-button:hover {
+      color: var(--text);
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .glyph-size-button.is-active {
+      color: #041017;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .glyph-size-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .back-to-top {
       position: fixed;
       right: 24px;
@@ -615,6 +708,11 @@
         width: 44px;
         height: 44px;
       }
+
+      .glyph-size-control {
+        right: 14px;
+        bottom: calc(16px + 44px + 8px);
+      }
     }
 
     @media (max-width: 360px) {
@@ -645,14 +743,15 @@
 
     @media (prefers-reduced-motion: reduce) {
       .back-to-top,
-      .category-stepper-button {
+      .category-stepper-button,
+      .glyph-size-button {
         transition: none;
       }
     }
 
   </style>
 </head>
-<body>
+<body data-glyph-size="medium">
   <div class="container">
     <header>
       <h1 id="t-title">Warframe Glyph Catalog</h1>
@@ -706,6 +805,12 @@
         Images are loaded directly from the official Warframe Wiki (requires an internet connection). Newly added glyphs will appear in-game under <strong>Profile → Glyphs</strong> after redeeming.
       </p>
     </footer>
+  </div>
+
+  <div class="glyph-size-control" id="glyphSizeControl" role="group" aria-label="Glyph display size">
+    <button type="button" class="glyph-size-button" data-size="small" aria-label="Small glyphs" title="Small glyphs" aria-pressed="false">S</button>
+    <button type="button" class="glyph-size-button is-active" data-size="medium" aria-label="Medium glyphs" title="Medium glyphs" aria-pressed="true">M</button>
+    <button type="button" class="glyph-size-button" data-size="large" aria-label="Large glyphs" title="Large glyphs" aria-pressed="false">L</button>
   </div>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
@@ -963,6 +1068,28 @@
       ja: { categoryNavigation: "カテゴリー移動", previousCategory: "前のカテゴリー", nextCategory: "次のカテゴリー", backToTop: "トップへ戻る" }
     };
 
+    const GLYPH_SIZE_UI_LABELS = {
+      en: { group: "Glyph display size", small: "Small glyphs", medium: "Medium glyphs", large: "Large glyphs" },
+      zh: { group: "浮印大小", small: "小型浮印", medium: "中型浮印", large: "大型浮印" },
+      hi: { group: "ग्लिफ़ आकार", small: "छोटे ग्लिफ़", medium: "मध्यम ग्लिफ़", large: "बड़े ग्लिफ़" },
+      es: { group: "Tamaño de glifos", small: "Glifos pequeños", medium: "Glifos medianos", large: "Glifos grandes" },
+      fr: { group: "Taille des glyphes", small: "Petits glyphes", medium: "Glyphes moyens", large: "Grands glyphes" },
+      ar: { group: "حجم الرموز", small: "رموز صغيرة", medium: "رموز متوسطة", large: "رموز كبيرة" },
+      bn: { group: "গ্লিফের আকার", small: "ছোট গ্লিফ", medium: "মাঝারি গ্লিফ", large: "বড় গ্লিফ" },
+      pt: { group: "Tamanho dos glifos", small: "Glifos pequenos", medium: "Glifos médios", large: "Glifos grandes" },
+      ru: { group: "Размер глифов", small: "Маленькие глифы", medium: "Средние глифы", large: "Большие глифы" },
+      ja: { group: "グリフサイズ", small: "小さいグリフ", medium: "中サイズのグリフ", large: "大きいグリフ" }
+    };
+
+    const GLYPH_SIZE_KEY = "wf_glyph_size_v1";
+    let currentGlyphSize = "medium";
+    try {
+      const savedGlyphSize = localStorage.getItem(GLYPH_SIZE_KEY);
+      if (["small", "medium", "large"].includes(savedGlyphSize)) {
+        currentGlyphSize = savedGlyphSize;
+      }
+    } catch (_) {}
+
     const LANG_KEY = "wf_glyph_lang_v2";
     let currentLang = "en";
     try {
@@ -1197,6 +1324,8 @@
     const previousCategoryEl = document.getElementById("previousCategory");
     const nextCategoryEl = document.getElementById("nextCategory");
     const currentCategoryEl = document.getElementById("currentCategory");
+    const glyphSizeControlEl = document.getElementById("glyphSizeControl");
+    const glyphSizeButtons = Array.from(glyphSizeControlEl.querySelectorAll("[data-size]"));
     const backToTopEl = document.getElementById("backToTop");
 
     function loadCardImage(card) {
@@ -1224,6 +1353,39 @@
       return clean.slice(0, 2).toUpperCase() || "WF";
     }
 
+    function setGlyphSize(size, persist = false) {
+      const validSizes = ["small", "medium", "large"];
+      currentGlyphSize = validSizes.includes(size) ? size : "medium";
+      document.body.dataset.glyphSize = currentGlyphSize;
+
+      glyphSizeButtons.forEach(button => {
+        const selected = button.dataset.size === currentGlyphSize;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+
+      if (persist) {
+        try {
+          localStorage.setItem(GLYPH_SIZE_KEY, currentGlyphSize);
+        } catch (_) {}
+      }
+    }
+
+    function updateGlyphSizeLabels() {
+      const labels = GLYPH_SIZE_UI_LABELS[currentLang] || GLYPH_SIZE_UI_LABELS.en;
+      glyphSizeControlEl.setAttribute("aria-label", labels.group);
+      glyphSizeButtons.forEach(button => {
+        const label = labels[button.dataset.size] || labels.medium;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      });
+    }
+
+    glyphSizeButtons.forEach(button => {
+      button.addEventListener("click", () => setGlyphSize(button.dataset.size, true));
+    });
+    setGlyphSize(currentGlyphSize);
+
     function applyStaticTranslations() {
       const dict = t();
       document.documentElement.lang = dict.htmlLang;
@@ -1238,6 +1400,7 @@
       document.getElementById("t-footer1").textContent = dict.footer1.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
+      updateGlyphSizeLabels();
       const navLabels = NAV_UI_LABELS[currentLang] || NAV_UI_LABELS.en;
       categoryStepperEl.setAttribute("aria-label", navLabels.categoryNavigation);
       previousCategoryEl.setAttribute("aria-label", navLabels.previousCategory);
