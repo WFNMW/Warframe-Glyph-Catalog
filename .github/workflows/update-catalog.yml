@@ -73,10 +73,18 @@ jobs:
         with:
           enablement: true
 
+      - name: Assemble minimal public site
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          cp "Warframe Glyph Catalog.html" "_site/Warframe Glyph Catalog.html"
+          cp data/glyphs.json _site/data/glyphs.json
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
