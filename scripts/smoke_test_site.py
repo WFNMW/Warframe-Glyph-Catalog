@@ -197,6 +197,9 @@ def main() -> None:
                       });
                       const search = document.querySelector('#search').getBoundingClientRect();
                       const language = document.querySelector('#langSelect').getBoundingClientRect();
+                      const controls = document.querySelector('.controls-bar');
+                      const controlsRect = controls.getBoundingClientRect();
+                      const controlsStyle = getComputedStyle(controls);
                       const stepper = document.querySelector('#categoryStepper').getBoundingClientRect();
                       const button = document.querySelector('#previousCategory');
                       return {
@@ -212,6 +215,10 @@ def main() -> None:
                         languageBottom: language.bottom,
                         stepperTop: stepper.top,
                         stepperBottom: stepper.bottom,
+                        stepperRight: stepper.right,
+                        controlsInnerRight: controlsRect.right
+                          - parseFloat(controlsStyle.borderRightWidth)
+                          - parseFloat(controlsStyle.paddingRight),
                         buttonBorderRadius: getComputedStyle(button).borderRadius,
                         stepperDisplay: getComputedStyle(document.querySelector('#categoryStepper')).display,
                         categoryLabelPosition: getComputedStyle(document.querySelector('#currentCategory')).position,
@@ -228,6 +235,9 @@ def main() -> None:
                     )
                     assert not metrics["overflow"], (
                         f"{language} at {width}px: component overflow {metrics}"
+                    )
+                    assert abs(metrics["stepperRight"] - metrics["controlsInnerRight"]) <= 2, (
+                        f"{language} at {width}px: category arrows are not at the far right edge of the floating bar: {metrics}"
                     )
                     if width <= 640:
                         assert metrics["searchBottom"] <= metrics["languageTop"] + 2, (
