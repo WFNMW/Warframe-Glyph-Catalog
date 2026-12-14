@@ -600,11 +600,17 @@ def main() -> None:
     }
     validate_creator_coverage(verified_creator, records, by_code)
 
-    verified_community_codes = (
-        linked_community
-        | community_text_codes
-        | set(COMMUNITY_CODE_FALLBACKS)
-    ) - confirmed_non_glyph_codes - promo_glyph_codes
+    community_code_by_fold: dict[str, str] = {}
+    for code in (*linked_community, *community_text_codes, *COMMUNITY_CODE_FALLBACKS):
+        community_code_by_fold.setdefault(code.casefold(), code)
+    verified_community_folds = (
+        set(community_code_by_fold)
+        - confirmed_non_glyph_codes
+        - promo_glyph_codes
+    )
+    verified_community_codes = {
+        community_code_by_fold[folded] for folded in verified_community_folds
+    }
 
     for code in sorted(verified_creator, key=str.casefold):
         folded = code.casefold()
