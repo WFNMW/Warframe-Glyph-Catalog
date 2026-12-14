@@ -495,7 +495,11 @@ def main() -> None:
     validate_promo_structure(promo_page)
     print("COMMUNITY_WIKI_STRUCTURE " + json.dumps({
         "headingPaths": glyph_page.community_heading_paths,
-        "anchors": glyph_page.community_anchor_debug[:120],
+        "creatorCommunityAnchors": [
+            anchor for anchor in glyph_page.community_anchor_debug
+            if any(title == "creator glyphs" for _, title in anchor["path"])
+            and anchor["path"][-1][1] == "community glyphs"
+        ],
     }, ensure_ascii=False))
     if not any("creator glyph" in heading for heading in glyph_page.headings):
         raise RuntimeError("Glyph page is missing its Creator Glyphs section; no files changed.")
