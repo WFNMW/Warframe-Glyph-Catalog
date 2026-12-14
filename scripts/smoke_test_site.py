@@ -14,6 +14,8 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_pla
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "data" / "glyphs.json").read_text(encoding="utf-8"))
+GLYPH_EXPECTED_COUNT = sum(item.get("catalogType") != "items" for item in CATALOG["records"])
+ITEM_EXPECTED_COUNT = sum(item.get("catalogType") == "items" for item in CATALOG["records"])
 EXPECTED_COUNT = len(CATALOG["records"])
 
 COPY_LABELS = {
@@ -162,7 +164,7 @@ def main() -> None:
             try:
                 page.wait_for_function(
                     "(expected) => document.querySelectorAll('#list article.card').length === expected",
-                    arg=EXPECTED_COUNT,
+                    arg=GLYPH_EXPECTED_COUNT,
                     timeout=20000,
                 )
             except PlaywrightTimeoutError as error:
@@ -220,15 +222,53 @@ def main() -> None:
             # Both the compact tabs and the floating directional arrow switch the main category.
             page.locator("#itemsTab").click()
             assert page.locator("#itemsTab").get_attribute("aria-pressed") == "true"
+            assert page.locator("#glyphsTab").get_attribute("aria-pressed") == "false"
             assert page.locator("#catalogSwitch").inner_text().strip() == "‹"
             assert page.locator("#catalogSwitch").get_attribute("aria-label") == "Go to glyph codes"
-            assert page.locator("#list article.card").count() == 0
-            assert page.locator("#categoryStepper").is_hidden()
-            assert page.locator("#list .empty-state").is_visible()
+            assert page.locator("#list article.card").count() == ITEM_EXPECTED_COUNT
+            assert page.locator("#categoryStepper").is_visible()
+
+            # Item codes share the same card controls and expose the complete reward list.
+            pride_card = page.locator("#list article[data-code='Pride2026']")
+            assert pride_card.locator(".item-placeholder").count() == 1
+            assert pride_card.locator(".reward-details-btn").count() == 1
+            assert pride_card.locator(".copy-btn").count() == 1
+            assert pride_card.locator(".redeem-btn").count() == 1
+            assert pride_card.locator(".wiki-btn").get_attribute("href") == "https://wiki.warframe.com/w/Promo_Codes#Active_Codes"
+            assert pride_card.locator(".actions > *").count() == 3
+            pride_card.locator(".reward-details-btn").click()
+            assert page.locator("#rewardModal").is_visible()
+            assert page.locator("#rewardModalList").inner_text().count("Pride") >= 2
+            page.locator("#rewardModalClose").click()
+            assert page.locator("#rewardModal").is_hidden()
+
+            kullervo_card = page.locator("#list article[data-code='KULLERVO-PRIME']")
+            assert kullervo_card.locator(".reward-details-btn").count() == 1
+            kullervo_card.locator(".reward-details-btn").click()
+            assert "Brothers In Arms Prime Display" in page.locator("#rewardModalList").inner_text()
+            assert "Kullervo's Hold Captura Scene" in page.locator("#rewardModalList").inner_text()
+            page.keyboard.press("Escape")
+            assert page.locator("#rewardModal").is_hidden()
+
+            parvos_card = page.locator("#list article[data-code='Parvos']")
+            assert parvos_card.locator(".copy-btn").count() == 1
+            assert parvos_card.locator(".wiki-btn").count() == 1
+            assert parvos_card.locator(".reward-details-btn").count() == 1
+
+            for expired_item_code in ("QTCC5kReward", "QTCC10kBundle"):
+                expired_item = page.locator(f"#list article[data-code='{expired_item_code}']")
+                assert expired_item.locator(".copy-btn").count() == 0
+                assert expired_item.locator(".redeem-btn").count() == 0
+                assert expired_item.locator(".wiki-btn").count() == 1
+
+            # Searching by a reward name should find its associated promo code.
+            page.locator("#search").fill("Pride Frame Display")
+            assert page.locator("#list article.card").count() == 1
+            assert page.locator("#list article.card").get_attribute("data-code") == "Pride2026"
+            page.locator("#search").fill("")
+
             page.locator("#catalogSwitch").click()
-            page.wait_for_function("(expected) => document.querySelectorAll('#list article.card').length === expected", arg=EXPECTED_COUNT)
-            assert page.locator("#glyphsTab").get_attribute("aria-pressed") == "true"
-            assert page.locator("#catalogSwitch").inner_text().strip() == "›"
+            page.wait_for_function("(expected) => document.querySelectorAll('#list article.card').length === expected", arg=GLYPH_EXPECTED_COUNT)
 
             # A rejected clipboard API plus a failed legacy fallback must never show success.
             first_card = page.locator(".card").first
@@ -330,6 +370,7 @@ def main() -> None:
                       const stepper = document.querySelector('#categoryStepper').getBoundingClientRect();
                       const switchButton = document.querySelector('#catalogSwitch').getBoundingClientRect();
                       const sizeControl = document.querySelector('#glyphSizeControl').getBoundingClientRect();
+                      const topButton = document.querySelector('#backToTop').getBoundingClientRect();
                       const button = document.querySelector('#previousCategory');
                       return {
                         viewport,
@@ -363,7 +404,11 @@ def main() -> None:
                           width: switchButton.width, height: switchButton.height
                         },
                         sizeControl: {
-                          left: sizeControl.left, right: sizeControl.right, top: sizeControl.top
+                          left: sizeControl.left, right: sizeControl.right, top: sizeControl.top, width: sizeControl.width
+                        },
+                        topButton: {
+                          left: topButton.left, right: topButton.right, width: topButton.width,
+                          height: topButton.height
                         }
                       };
                     }""")
@@ -375,6 +420,23 @@ def main() -> None:
                     )
                     assert abs(metrics["catalogSwitch"]["right"] - metrics["sizeControl"]["right"]) <= 1, (
                         f"{language} at {width}px: category switch right edge is misaligned: {metrics}"
+                    )
+                    expected_control_width = 42 if width > 640 else 40
+                    expected_switch_height = 68 if width > 640 else 64
+                    assert metrics["catalogSwitch"]["width"] == expected_control_width, (
+                        f"{language} at {width}px: floating controls should be thinner: {metrics}"
+                    )
+                    assert metrics["catalogSwitch"]["height"] == expected_switch_height, (
+                        f"{language} at {width}px: category arrow height is incorrect: {metrics}"
+                    )
+                    assert metrics["sizeControl"]["width"] == expected_control_width, (
+                        f"{language} at {width}px: size selector width is not aligned with the arrow: {metrics}"
+                    )
+                    assert metrics["topButton"]["width"] == expected_control_width, (
+                        f"{language} at {width}px: back-to-top width is not aligned: {metrics}"
+                    )
+                    assert metrics["topButton"]["height"] == expected_control_width, (
+                        f"{language} at {width}px: back-to-top button must remain square: {metrics}"
                     )
                     assert metrics["catalogSwitch"]["height"] > metrics["catalogSwitch"]["width"], (
                         f"{language} at {width}px: category switch should be slightly taller than wide: {metrics}"
@@ -411,11 +473,10 @@ def main() -> None:
                         f"{language} at {width}px: category arrows are not directly adjacent: {metrics}"
                     )
 
-            assert page.locator("#list article.card").count() == EXPECTED_COUNT
+            assert page.locator("#list article.card").count() == GLYPH_EXPECTED_COUNT
 
             # Active cards retain Copy, Redeem and Wiki, with category-specific Wiki destinations.
             active_action_cases = {
-                "Pride2026": "https://wiki.warframe.com/w/Promo_Codes#Active_Codes",
                 "CARRYTHEFIRE": "https://wiki.warframe.com/w/Promo_Codes#Active_Codes",
                 "4MORI4N": "https://wiki.warframe.com/w/Glyph#Creator_Glyphs",
                 "BrazilCommunityDiscord": "https://wiki.warframe.com/w/Glyph#Community_Glyphs",
@@ -517,7 +578,7 @@ def main() -> None:
             page.reload(wait_until="domcontentloaded")
             page.wait_for_function(
                 "(expected) => document.querySelectorAll('#list article.card').length === expected",
-                arg=EXPECTED_COUNT,
+                arg=GLYPH_EXPECTED_COUNT,
                 timeout=20000,
             )
             assert page.locator("body").get_attribute("data-glyph-size") == "large", (
@@ -752,7 +813,7 @@ def main() -> None:
 
             browser.close()
             print(
-                f"Browser smoke test passed: {EXPECTED_COUNT} cards, 10 languages, "
+                f"Browser smoke test passed: {GLYPH_EXPECTED_COUNT} glyph cards + {ITEM_EXPECTED_COUNT} item cards, 10 languages, "
                 "two visible category arrows with screen-reader-only active category, "
                 "back-to-top, desktop 1440px and mobile 375px/320px, search, no JS errors."
             )
