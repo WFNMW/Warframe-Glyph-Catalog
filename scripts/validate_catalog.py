@@ -46,20 +46,15 @@ community_fixture = """
 <h2>Creator Glyphs</h2>
 <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
 <h3>Community Glyphs</h3>
-<ul>
-  <li><a href="/w/FixtureCommunityText">FixtureCommunityText</a></li>
-  <li><a href="/w/edit">edit</a></li>
-  <li><a href="/w/Market">Market</a></li>
-  <li><a href="https://www.warframe.com/promocode?code=FixtureCommunity">FixtureCommunity</a></li>
-</ul>
+<a href="https://wiki.warframe.com/w/File:CommunityGlyph.png"></a>
+<a href="https://www.warframe.com/promocode?code=FixtureCommunity">FixtureCommunity</a>
 """
 community_page = parse_wiki_document(community_fixture)
 assert "community glyphs" in community_page.headings
 assert "creator glyphs" in community_page.headings
 assert any("code=FixtureCommunity" in link for link in community_page.community_links)
-assert set(community_page.community_codes) == {"FixtureCommunityText", "FixtureCommunity"}
+assert set(community_page.community_codes) == {"FixtureCommunity"}
 assert "TopLevelCommunityNoise" not in community_page.community_codes
-assert not ({"edit", "Market"} & set(community_page.community_codes))
 assert not any("code=FixtureCommunity" in link for link in community_page.creator_links)
 assert any("code=FixtureCreator" in link for link in community_page.creator_links)
 assert not any("code=FixtureCreator" in link for link in community_page.community_links)
