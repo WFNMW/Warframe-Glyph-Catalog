@@ -40,6 +40,21 @@ assert code_from_link("http://www.warframe.com/promocode?code=FakeCode") is None
 assert code_from_cell({"text": "TBD", "links": []}) is None
 assert code_from_cell({"text": "FakeCode", "links": ["https://evil.example/x?code=FakeCode"]}, allow_plain_text=True) is None
 
+community_fixture = """
+<h2>Community Glyphs</h2>
+<h3>Community Promo Codes</h3>
+<ul><li><a href="https://www.warframe.com/promocode?code=FixtureCommunity">FixtureCommunity</a></li></ul>
+<h2>Creator Glyphs</h2>
+<ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
+"""
+community_page = parse_wiki_document(community_fixture)
+assert "community glyphs" in community_page.headings
+assert "creator glyphs" in community_page.headings
+assert any("code=FixtureCommunity" in link for link in community_page.community_links)
+assert not any("code=FixtureCommunity" in link for link in community_page.creator_links)
+assert any("code=FixtureCreator" in link for link in community_page.creator_links)
+assert not any("code=FixtureCreator" in link for link in community_page.community_links)
+
 promo_fixture = """
 <h2>Active Codes</h2>
 <table><thead><tr><th>Code</th><th>Type</th><th>Context</th><th>Dates Active</th></tr></thead><tbody></tbody></table>
