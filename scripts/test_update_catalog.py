@@ -336,7 +336,9 @@ class UpdaterFixtureTests(unittest.TestCase):
         )
         catalog, history = self.run_update(
             records, promo,
-            "<h2>Community Glyphs</h2><p>BrazilCommunityDiscord</p><h2>Creator Glyphs</h2>"
+            "<h2>Community Glyphs</h2><p>BrazilCommunityDiscord</p>"
+            "<h2>Creator Glyphs</h2>"
+            '<ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>'
         )
         codes = {item["code"].casefold() for item in catalog["records"]}
         self.assertNotIn("edit", codes)
