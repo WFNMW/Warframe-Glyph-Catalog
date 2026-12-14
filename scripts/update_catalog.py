@@ -16,7 +16,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "glyphs.json"
-ITEM_CATALOG_PATH = ROOT / "data" / "items.json"
 HISTORY_PATH = ROOT / "data" / "history.json"
 PROMO_URL = "https://wiki.warframe.com/w/Promo_Codes"
 GLYPH_URL = "https://wiki.warframe.com/w/Glyph"
@@ -276,7 +275,7 @@ def codes_from_cell(cell: dict, *, allow_plain_text: bool = False) -> list[str]:
     if links or not allow_plain_text:
         return []
     raw = html.unescape(cell.get("text", "")).strip()
-    candidates = re.split(r"[\\r\\n;,]+", raw)
+    candidates = re.split(r"[\r\n;,]+", raw)
     return list(dict.fromkeys(
         candidate for part in candidates
         if is_valid_code_text(candidate := part.strip())
@@ -284,9 +283,9 @@ def codes_from_cell(cell: dict, *, allow_plain_text: bool = False) -> list[str]:
 
 
 ITEM_REWARD_KEYWORDS = re.compile(
-    r"\\b(display|decoration|booster|weapon|emote|mod|palette|floof|syandana|skin|"
+    r"\b(display|displays|decoration|decorations|booster|boosters|weapon|weapons|emote|mod|mods|palette|floof|floofs|syandana|skin|"
     r"portrait|captura|credits|kuva|sigil|noggle|bust|scene|wings|hikou|braton|"
-    r"nikana|karak|skana|zylok|color)\\b",
+    r"nikana|karak|skana|zylok|color)\b",
     re.IGNORECASE,
 )
 
@@ -308,9 +307,9 @@ def split_reward_items(value: str) -> list[str]:
     if not text:
         return []
     return list(dict.fromkeys(
-        part.strip(" \\t\\r\\n•")
-        for part in re.split(r"\\s*[,;]\\s*", text)
-        if part.strip(" \\t\\r\\n•")
+        part.strip(" \t\r\n•")
+        for part in re.split(r"\s*[,;]\s*", text)
+        if part.strip(" \t\r\n•")
     ))
 
 
@@ -409,19 +408,21 @@ def source_record(name: str, url: str) -> dict:
     return {"name": name, "url": url}
 
 
-def update_item_catalog(promo_page: ParsedWikiPage, existing_catalog: dict, today: dt.date) -> dict:
-    """Refresh item and mixed-reward codes from the Wiki's Active and Inactive tables."""
-    if existing_catalog.get("schemaVersion") != 1 or not isinstance(existing_catalog.get("records"), list):
-        raise RuntimeError("Unsupported item catalog schema; refusing to update.")
-
-    records = existing_catalog["records"]
-    by_code = {item.get("code", "").casefold(): item for item in records}
-    if len(by_code) != len(records):
-        raise RuntimeError("Existing item catalog contains duplicate codes; refusing to update.")
-
+def update_item_records(
+    promo_page: ParsedWikiPage,
+    records: list[dict],
+    by_code: dict[str, dict],
+    today: dt.date,
+) -> set[str]:
+    """Merge non-Glyph and mixed-reward promo codes into the shared catalog."""
     today_text = today.isoformat()
     source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
     verified_codes: set[str] = set()
+    previous_item_codes = {
+        item["code"].casefold()
+        for item in records
+        if item.get("catalogType") == "items"
+    }
 
     for row in promo_page.rows:
         section = normalize_section(row.get("section", ""))
@@ -445,14 +446,21 @@ def update_item_catalog(promo_page: ParsedWikiPage, existing_catalog: dict, toda
             continue
 
         type_text = cells[type_index].get("text", "").strip()
-        context = cells[context_index].get("text", "").strip() if context_index is not None and len(cells) > context_index else ""
-        rewards_text = cells[rewards_index].get("text", "").strip() if rewards_index is not None and len(cells) > rewards_index else ""
+        context = (
+            cells[context_index].get("text", "").strip()
+            if context_index is not None and len(cells) > context_index else ""
+        )
+        rewards_text = (
+            cells[rewards_index].get("text", "").strip()
+            if rewards_index is not None and len(cells) > rewards_index else ""
+        )
         if not is_item_reward_row(type_text, rewards_text):
             continue
 
         codes = codes_from_cell(cells[code_index], allow_plain_text=True)
         if not codes:
             continue
+
         active_dates = cells[date_index].get("text", "")
         try:
             expiry = extract_expiry_date(cells, inactive=inactive, date_index=date_index)
@@ -464,28 +472,42 @@ def update_item_catalog(promo_page: ParsedWikiPage, existing_catalog: dict, toda
         for code in codes:
             folded = code.casefold()
             verified_codes.add(folded)
-            old = by_code.get(folded)
+            record = by_code.get(folded)
 
             if inactive:
                 category = "temporary"
                 status = "expired"
-                effective_expiry = expiry or (old.get("expiresAt") if old else None)
+                effective_expiry = expiry or (record.get("expiresAt") if record else None)
             else:
                 indefinite = "indefinite" in active_dates.casefold()
                 temporary = time_limited or (
-                    old is not None and old.get("category") == "temporary" and not indefinite
+                    record is not None
+                    and record.get("catalogType") == "items"
+                    and record.get("category") == "temporary"
+                    and not indefinite
                 )
                 category = "temporary" if temporary else "permanent"
                 effective_expiry = None if indefinite else (
-                    expiry or (old.get("expiresAt") if old and temporary else None)
+                    expiry or (
+                        record.get("expiresAt")
+                        if record and record.get("catalogType") == "items" and temporary
+                        else None
+                    )
                 )
                 status = "expired" if is_expiry_date_past(effective_expiry, today) else "active"
 
-            record = old or {
-                "code": code, "sources": [], "firstSeenAt": today_text
-            }
+            if record is None:
+                record = {
+                    "code": code,
+                    "sources": [],
+                    "firstSeenAt": today_text,
+                }
+                records.append(record)
+                by_code[folded] = record
+
             record.update({
                 "code": code,
+                "catalogType": "items",
                 "category": category,
                 "status": status,
                 "expiresAt": effective_expiry,
@@ -496,34 +518,27 @@ def update_item_catalog(promo_page: ParsedWikiPage, existing_catalog: dict, toda
             })
             if source not in record.setdefault("sources", []):
                 record["sources"].append(source)
-            by_code[folded] = record
 
-    if not verified_codes and not records:
-        raise RuntimeError("Promo Codes source returned no item-reward codes; refusing to publish an empty Items category.")
-    if records and len(verified_codes) < max(1, int(len(records) * 0.65)):
-        raise RuntimeError(
-            "Item-code extraction appears truncated "
-            f"(found={len(verified_codes)}, previous={len(records)}); refusing to update."
-        )
+    if previous_item_codes:
+        minimum_expected = math.ceil(len(previous_item_codes) * 0.65)
+        if len(verified_codes & previous_item_codes) < minimum_expected:
+            raise RuntimeError(
+                "Item-code extraction appears truncated "
+                f"(found={len(verified_codes & previous_item_codes)}, "
+                f"expected_at_least={minimum_expected}, previous={len(previous_item_codes)}); "
+                "refusing to update."
+            )
 
-    updated_records = list(by_code.values())
-    for record in updated_records:
-        if record.get("category") == "temporary" and is_expiry_date_past(record.get("expiresAt"), today):
-            record["status"] = "expired"
-        if record.get("status") not in {"active", "expired", "unknown"}:
-            raise RuntimeError(f"Invalid item-code status for {record.get('code')}")
-        if record.get("category") not in {"temporary", "permanent"}:
-            raise RuntimeError(f"Invalid item-code category for {record.get('code')}")
+    for record in records:
+        if record.get("catalogType") == "items":
+            if record.get("category") == "temporary" and is_expiry_date_past(record.get("expiresAt"), today):
+                record["status"] = "expired"
+            if record.get("category") not in {"temporary", "permanent"}:
+                raise RuntimeError(f"Invalid item-code category for {record.get('code')}")
+            if record.get("status") not in {"active", "expired", "unknown"}:
+                raise RuntimeError(f"Invalid item-code status for {record.get('code')}")
 
-    if len({item["code"].casefold() for item in updated_records}) != len(updated_records):
-        raise RuntimeError("Duplicate item promo code detected; refusing to write.")
-
-    return {
-        "schemaVersion": 1,
-        "generatedAt": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
-        "lastCheckedAt": today_text,
-        "records": sorted(updated_records, key=lambda item: item["code"].casefold()),
-    }
+    return verified_codes
 
 
 def validate_creator_coverage(
@@ -567,9 +582,6 @@ def main() -> None:
     today_text = today.isoformat()
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
-    items_catalog = json.loads(ITEM_CATALOG_PATH.read_text(encoding="utf-8")) if ITEM_CATALOG_PATH.exists() else {
-        "schemaVersion": 1, "generatedAt": None, "lastCheckedAt": None, "records": []
-    }
     if catalog.get("schemaVersion") != 1 or not isinstance(catalog.get("records"), list):
         raise RuntimeError("Unsupported catalog schema; refusing to update.")
     records = catalog["records"]
@@ -760,9 +772,9 @@ def main() -> None:
     confirmed_non_glyph_codes = promo_non_glyph_codes - promo_glyph_codes
     removed_non_glyphs: list[str] = []
     for folded in sorted(confirmed_non_glyph_codes):
-        item = by_code.pop(folded, None)
+        item = by_code.get(folded)
         if item is not None:
-            records.remove(item)
+            item["catalogType"] = "items"
             removed_non_glyphs.append(item["code"])
 
     # A code appearing in the global Promo Codes table must not be re-added
@@ -859,7 +871,7 @@ def main() -> None:
     catalog["records"] = sorted(records, key=lambda item: item["code"].casefold())
     catalog["lastCheckedAt"] = today_text
     catalog["generatedAt"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-    items_catalog = update_item_catalog(promo_page, items_catalog, today)
+    update_item_records(promo_page, records, by_code, today)
 
     event = {
         "type": "automatic-check",
@@ -878,13 +890,12 @@ def main() -> None:
             key=str.casefold,
         ),
         "totalRecords": len(records),
-        "totalItemRecords": len(items_catalog["records"]),
+        "totalItemRecords": sum(item.get("catalogType") == "items" for item in records),
     }
     history.setdefault("events", []).insert(0, event)
     history["events"] = history["events"][:500]
 
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    ITEM_CATALOG_PATH.write_text(json.dumps(items_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(event, ensure_ascii=False, indent=2))
     for warning in warnings:
