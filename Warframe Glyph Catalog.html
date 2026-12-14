@@ -794,8 +794,8 @@
 
     <div class="controls-bar">
       <div class="search-wrapper">
-        <input type="text" id="search" placeholder="Search glyph code (e.g. Brozime, Pride, Movember)..." autocomplete="off">
-        <button type="button" class="clear-search" id="clearSearch" title="Clear search">✕</button>
+        <input type="text" id="search" aria-label="Search glyph code" placeholder="Search glyph code (e.g. Brozime, Pride, Movember)..." autocomplete="off">
+        <button type="button" class="clear-search" id="clearSearch" aria-label="Clear search" title="Clear search">✕</button>
       </div>
       <div class="lang-wrapper">
         <span class="lang-icon" aria-hidden="true">🌐</span>
@@ -1428,7 +1428,9 @@
       document.getElementById("t-official").textContent = dict.official;
       document.getElementById("t-pill").textContent = dict.pill;
       searchEl.placeholder = dict.searchPlaceholder;
+      searchEl.setAttribute("aria-label", dict.searchPlaceholder);
       clearBtn.title = dict.clearTitle;
+      clearBtn.setAttribute("aria-label", dict.clearTitle);
       document.getElementById("t-footer1").textContent = dict.footer1.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
@@ -1651,8 +1653,8 @@
             </div>
             <div class="code-name">${escapeHtml(code)}</div>
             <div class="actions">
-              <button type="button" class="btn copy-btn">${escapeHtml(dict.copy)}</button>
-              <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener">${escapeHtml(dict.redeem)}</a>
+              <button type="button" class="btn copy-btn" aria-label="${escapeHtml(dict.copy)}: ${escapeHtml(code)}">${escapeHtml(dict.copy)}</button>
+              <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener" aria-label="${escapeHtml(dict.redeem)}: ${escapeHtml(code)}">${escapeHtml(dict.redeem)}</a>
             </div>
           `;
 
@@ -1698,11 +1700,13 @@
     function copyCode(code, btn) {
       const onSuccess = () => {
         btn.textContent = t().copied;
+        btn.setAttribute("aria-label", `${t().copied}: ${code}`);
         btn.classList.remove("copy-failed");
         btn.classList.add("copied");
         btn.removeAttribute("title");
         setTimeout(() => {
           btn.textContent = t().copy;
+          btn.setAttribute("aria-label", `${t().copy}: ${code}`);
           btn.classList.remove("copied");
         }, 1500);
       };
