@@ -735,6 +735,14 @@ def main() -> None:
         "markedExpired": sorted(set(expirations), key=str.casefold),
         "removedNonGlyph": sorted(set(removed_non_glyphs), key=str.casefold),
         "removedInvalidCommunityLabels": sorted(set(removed_community_labels), key=str.casefold),
+        "verifiedCommunityCodes": sorted(
+            (
+                community_code_by_fold[folded]
+                for folded in dynamically_verified_community_folds
+                if folded in verified_community_folds
+            ),
+            key=str.casefold,
+        ),
         "totalRecords": len(records),
     }
     history.setdefault("events", []).insert(0, event)
