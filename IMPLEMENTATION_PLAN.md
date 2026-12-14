@@ -185,7 +185,7 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Continuar usando os sete códigos conhecidos como fallback quando a Wiki não os listar.
 - [x] Garantir que códigos também encontrados na tabela global Promo Codes permaneçam em `unclassified`, e não sejam reclassificados como comunidade ou criador.
 - [x] Adicionar regressões para links oficiais comunitários, preservação dos sete códigos conhecidos como fallback, rejeição de texto não estruturado e precedência da tabela global.
-- [ ] Identificar uma estrutura inequívoca no HTML bruto da Wiki para extrair os sete nomes comunitários sem incluir conteúdo incidental; atualmente eles permanecem cobertos pelo fallback e sem verificação dinâmica da Wiki.
+- [x] Identificar a estrutura inequívoca `Creator Glyphs > Community Glyphs` no HTML da Wiki e extrair somente os códigos contidos em links oficiais `warframe.com/promocode?code=...` dessa subseção.
 - [x] Confirmar os dados e o deploy após o merge.
 
 
@@ -198,12 +198,14 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Cobrir os nomes acessíveis dos controles em todos os dez idiomas no smoke test Chromium.
 - [x] Preservar o layout e manter as duas páginas HTML idênticas.
 
-## Auditoria de Community Glyphs — resultado e limitação atual
+## Auditoria de Community Glyphs — conclusão (2026-12-14)
 
 - [x] Remover os falsos registros criados pelas tentativas de extração ampla de texto da Wiki.
 - [x] Preservar os sete códigos comunitários conhecidos pela lista de reserva.
-- [x] Fazer o parser aceitar dinamicamente somente links oficiais de resgate validados; não inferir códigos de texto livre, rótulos de navegação ou fragmentos do template.
+- [x] Fazer o parser aceitar dinamicamente somente links oficiais de resgate validados dentro da subseção `Creator Glyphs > Community Glyphs`; ignorar links de imagens, edição, preços, outras seções e texto livre.
 - [x] Confirmar o catálogo pós-correção com 305 registros: 27 temporários, 268 Creator Glyphs, 7 Community Glyphs e 3 sem classificação.
 - [x] Confirmar que os falsos positivos foram removidos e registrados no histórico automático.
+- [x] Verificar ao vivo os sete códigos conhecidos pela Wiki, atualizar `lastVerifiedAt` e adicionar a origem `Warframe Wiki — Glyph / Community Glyphs`.
+- [x] Registrar `verifiedCommunityCodes` no histórico automático para auditar quais códigos foram efetivamente encontrados pela fonte.
 - [x] Confirmar validação, Chromium e publicação após o hotfix.
-- [ ] Retomar a extração dinâmica dos Community Glyphs somente após identificar no HTML bruto uma estrutura de dados inequívoca para os nomes dos códigos; até lá, manter o fallback conhecido sem marcar esses códigos como verificados pela Wiki.
+- [x] Manter os sete códigos comunitários conhecidos como fallback de segurança e validar a coleta dinâmica por meio de URLs oficiais de resgate dentro da subseção identificada.
