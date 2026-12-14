@@ -76,3 +76,13 @@
 ## Próximas melhorias
 
 Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registradas aqui antes da implementação.
+
+
+## Etapa atual — Cartões mais compactos e ações verticais
+
+- [x] Remover os links individuais de origem exibidos em cada cartão de glifo, mantendo os dados de origem no catálogo para rastreabilidade.
+- [x] Organizar os botões Copy e Redeem em uma única coluna, com Copy acima de Redeem.
+- [x] Preservar o status e a informação de expiração dos códigos temporários.
+- [x] Manter os botões com largura total, textos traduzidos, área de toque confortável e sem quebra excessiva de palavras.
+- [x] Atualizar o teste Chromium para validar a ordem vertical dos botões e a ausência de links individuais nos cartões.
+- [x] Manter as duas páginas HTML idênticas.
