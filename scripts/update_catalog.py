@@ -169,7 +169,14 @@ class WikiPageParser(HTMLParser):
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
                 if in_community_code_section and self.in_community_code_list_item:
-                    self.community_links.append(full_url)
+                    parsed_link = urllib.parse.urlparse(full_url)
+                    is_internal_wiki_page = (
+                        parsed_link.scheme == "https"
+                        and (parsed_link.hostname or "").casefold() == "wiki.warframe.com"
+                        and parsed_link.path.startswith("/w/")
+                    )
+                    if is_internal_wiki_page or code_from_link(full_url):
+                        self.community_links.append(full_url)
                 elif any("creator glyph" in title for title in section_titles):
                     self.creator_links.append(full_url)
                 if self.in_cell:
