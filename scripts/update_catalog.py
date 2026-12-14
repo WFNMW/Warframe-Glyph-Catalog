@@ -865,13 +865,14 @@ def main() -> None:
         if item["code"].casefold() in COMMUNITY_CODES:
             item["category"] = "community"
 
+    update_item_records(promo_page, records, by_code, today)
+
     if len({item["code"].casefold() for item in records}) != len(records):
         raise RuntimeError("Duplicate code detected after update; refusing to write.")
 
     catalog["records"] = sorted(records, key=lambda item: item["code"].casefold())
     catalog["lastCheckedAt"] = today_text
     catalog["generatedAt"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-    update_item_records(promo_page, records, by_code, today)
 
     event = {
         "type": "automatic-check",
