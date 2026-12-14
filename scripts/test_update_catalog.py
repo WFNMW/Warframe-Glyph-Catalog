@@ -286,7 +286,7 @@ class UpdaterFixtureTests(unittest.TestCase):
         <h2>Community Glyphs</h2>
         <ul><li><a href="/w/TopLevelCommunityGlyph">TopLevelCommunityGlyph</a></li></ul>
         <h2>Creator Glyphs</h2>
-        <ul><li><a href="/w/FixtureCreator">FixtureCreator</a></li></ul>
+        <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
         <h3>Community Glyphs</h3>
         <p>The following glyphs are for the various warframe communities.</p>
         <ul>
@@ -315,7 +315,7 @@ class UpdaterFixtureTests(unittest.TestCase):
             page.community_links,
         )
         self.assertIn(
-            "https://wiki.warframe.com/w/FixtureCreator",
+            "https://www.warframe.com/promocode?code=FixtureCreator",
             page.creator_links,
         )
         self.assertNotIn(
