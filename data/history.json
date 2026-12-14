@@ -8,6 +8,36 @@
         "https://wiki.warframe.com/w/Promo_Codes",
         "https://wiki.warframe.com/w/Glyph"
       ],
+      "added": [],
+      "markedExpired": [],
+      "removedNonGlyph": [],
+      "removedInvalidCommunityLabels": [
+        "100",
+        "150",
+        "20",
+        "25",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "75",
+        "90",
+        "communities",
+        "each.",
+        "for",
+        "Ph_glyph",
+        "The"
+      ],
+      "totalRecords": 305
+    },
+    {
+      "type": "automatic-check",
+      "date": "2026-12-14",
+      "sources": [
+        "https://wiki.warframe.com/w/Promo_Codes",
+        "https://wiki.warframe.com/w/Glyph"
+      ],
       "added": [
         "100",
         "150",
