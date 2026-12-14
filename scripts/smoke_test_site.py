@@ -432,7 +432,7 @@ def main() -> None:
             page.locator("#langSelect").select_option("en")
 
             # Derive the visible category sequence from the current catalog. Global
-            # codes can add the "Needs Classification" section, and an empty
+            # codes can add the "Permanent Promo Codes" section, and an empty
             # expired section is intentionally omitted by the page.
             today_utc = dt.datetime.now(dt.timezone.utc).date().isoformat()
             temporary_active = any(
@@ -464,8 +464,8 @@ def main() -> None:
                 expected_categories.append("Content Creator Glyphs")
             if any(item.get("category") == "community" for item in CATALOG["records"]):
                 expected_categories.append("Community Glyphs")
-            if any(item.get("category") == "unclassified" for item in CATALOG["records"]):
-                expected_categories.append("Needs Classification")
+            if any(item.get("category") == "permanent" for item in CATALOG["records"]):
+                expected_categories.append("Permanent Promo Codes")
             if temporary_expired:
                 expected_categories.append("Expired Promo Codes")
 
