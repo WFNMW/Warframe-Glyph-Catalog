@@ -548,12 +548,18 @@ def main() -> None:
 
     # A code appearing in the global Promo Codes table must not be re-added
     # as a creator merely because it also appears in the Creator Glyphs list.
-    verified_creator = (
-        linked_creator
+    linked_creator_by_fold = {
+        code.casefold(): code for code in linked_creator
+    }
+    verified_creator_folds = (
+        set(linked_creator_by_fold)
         - promo_glyph_codes
         - confirmed_non_glyph_codes
         - community_candidate_codes
     )
+    verified_creator = {
+        linked_creator_by_fold[folded] for folded in verified_creator_folds
+    }
     validate_creator_coverage(verified_creator, records, by_code)
 
     verified_community_codes = (
