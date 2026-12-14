@@ -2474,6 +2474,31 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "KULLERVO-PRIME",
+      "category": "temporary",
+      "status": "active",
+      "expiresAt": "2026-12-31",
+      "sources": [
+        {
+          "name": "Warframe — Tau Events",
+          "url": "https://www.warframe.com/en/tau/events"
+        },
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-09",
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Display; Captura Scene",
+      "context": "Kullervo Prime promotional trailer",
+      "rewards": [
+        "Brothers In Arms Prime Display by Kirdy",
+        "Kullervo's Hold Captura Scene"
+      ]
+    },
+    {
       "code": "L1feWater",
       "category": "creator",
       "status": "unknown",
@@ -3336,6 +3361,26 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Parvos",
+      "category": "permanent",
+      "status": "active",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Decoration",
+      "context": "",
+      "rewards": [
+        "Golden Hand decoration"
+      ]
+    },
+    {
       "code": "PherpLancer",
       "category": "creator",
       "status": "unknown",
@@ -3479,7 +3524,15 @@
         }
       ],
       "firstSeenAt": "2026-07-01",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph; Displays",
+      "context": "Pride Year 2026",
+      "rewards": [
+        "Pride Lotus Symbol Glyph",
+        "Pride Frame Display",
+        "Pride Qorvex Fusion Display"
+      ]
     },
     {
       "code": "PrimedAverage",
@@ -3615,7 +3668,15 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph; Decoration",
+      "context": "Quest to Conquer Cancer",
+      "rewards": [
+        "Display Glyph",
+        "Bird 3 Floof",
+        "Conquera Glyph 7"
+      ]
     },
     {
       "code": "QTCC2",
@@ -3643,7 +3704,14 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph",
+      "context": "Quest to Conquer Cancer",
+      "rewards": [
+        "Display Glyph",
+        "Conquera Glyph IX"
+      ]
     },
     {
       "code": "QueenMisrule",
