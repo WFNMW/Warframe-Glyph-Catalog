@@ -1236,6 +1236,7 @@
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       clearPendingCategory();
       pendingCategoryIndex = index;
+      categoryNavigationDirection = Math.sign(index - previousIndex);
       setActiveCategory(index);
       heading.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
@@ -1251,7 +1252,6 @@
           if (categoryStepScrollHandler) categoryStepScrollHandler();
         }, 1800);
       }
-      categoryNavigationDirection = Math.sign(index - previousIndex);
     }
 
     function navigateCategory(direction) {
