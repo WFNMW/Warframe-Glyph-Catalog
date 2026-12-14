@@ -164,9 +164,9 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Preservar as fontes oficiais dos códigos dinâmicos e a fonte de reserva dos sete códigos comunitários conhecidos.
 - [x] Adicionar testes para links comunitários em subtítulos aninhados, fallback estático, SPECIALEFFECT, Golden, CARRYTHEFIRE e remoção de Parvos como recompensa Decoration.
 - [x] Expandir o validador para garantir que links de Community Glyphs não sejam confundidos com links de Creator Glyphs.
-- [ ] Executar os testes offline, smoke test Chromium, validação do catálogo e coleta real da Wiki no workflow de PR.
-- [ ] Confirmar que o número de registros, as categorias e o histórico após a coleta real refletem apenas códigos Glyph.
-- [ ] Confirmar o deploy completo após o merge.
+- [x] Executar os testes offline, smoke test Chromium, validação do catálogo e coleta real da Wiki no workflow de PR.
+- [x] Confirmar que o número de registros, as categorias e o histórico após a coleta real refletem apenas códigos Glyph.
+- [x] Confirmar o deploy completo após o merge.
 
 
 ## Ajuste de validação — sequência dinâmica das categorias
@@ -179,14 +179,14 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 
 ## Complemento da Etapa 5 — leitura dos códigos comunitários no conteúdo da Wiki
 
-- [x] Extrair códigos que aparecem como texto exato em itens de lista ou rótulos de links dentro de Community Glyphs, mesmo quando o link aponta para uma página de Glyph e não para o formulário de resgate.
-- [x] Manter a validação estrita do formato: nomes de Glyphs com espaços, descrições e texto comum não são aceitos como códigos.
-- [x] Atualizar `lastVerifiedAt` e registrar a Wiki como fonte quando um código comunitário é encontrado no conteúdo atual.
+- [ ] Extrair nomes comunitários a partir de texto da Wiki sem URL oficial de resgate. A tentativa foi desativada porque o HTML também contém fragmentos de template, prosa e valores que se parecem com códigos.
+- [x] Manter a validação estrita dos links oficiais: somente URLs HTTPS de resgate válidas podem verificar dinamicamente um código; texto livre não é promovido a registro.
+- [x] Atualizar `lastVerifiedAt` e registrar a Wiki como fonte quando um código comunitário é encontrado por link oficial de resgate validado.
 - [x] Continuar usando os sete códigos conhecidos como fallback quando a Wiki não os listar.
 - [x] Garantir que códigos também encontrados na tabela global Promo Codes permaneçam em `unclassified`, e não sejam reclassificados como comunidade ou criador.
-- [x] Adicionar regressões para um novo código comunitário sem URL de resgate explícita, reverificação dos sete códigos conhecidos e precedência da tabela global.
-- [ ] Validar a extração ao vivo da Wiki e confirmar quais códigos comunitários são efetivamente encontrados no conteúdo atual.
-- [ ] Confirmar os dados e o deploy após o merge.
+- [x] Adicionar regressões para links oficiais comunitários, preservação dos sete códigos conhecidos como fallback, rejeição de texto não estruturado e precedência da tabela global.
+- [ ] Identificar uma estrutura inequívoca no HTML bruto da Wiki para extrair os sete nomes comunitários sem incluir conteúdo incidental; atualmente eles permanecem cobertos pelo fallback e sem verificação dinâmica da Wiki.
+- [x] Confirmar os dados e o deploy após o merge.
 
 
 ## Acessibilidade — nomes contextuais dos controles (2026-12-14)
