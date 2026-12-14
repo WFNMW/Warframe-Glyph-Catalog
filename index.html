@@ -1608,7 +1608,7 @@
       const isRecordExpired = record => record.category === "temporary" && (
         record.status === "expired" ||
         (typeof record.expiresAt === "string"
-          && /^\\d{4}-\\d{2}-\\d{2}$/.test(record.expiresAt)
+          && /^\d{4}-\d{2}-\d{2}$/.test(record.expiresAt)
           && record.expiresAt < todayUTC)
       );
       const categoryOrder = ["temporary", "creator", "community", "unclassified", "expired"];
