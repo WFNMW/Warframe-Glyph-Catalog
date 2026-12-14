@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -409,25 +410,72 @@ def main() -> None:
             # Return to English for deterministic category-heading assertions.
             page.locator("#langSelect").select_option("en")
 
-            # Category arrows move one section at a time and update the active label.
+            # Derive the visible category sequence from the current catalog. Global
+            # codes can add the "Needs Classification" section, and an empty
+            # expired section is intentionally omitted by the page.
+            today_utc = dt.datetime.now(dt.timezone.utc).date().isoformat()
+            temporary_active = any(
+                item.get("category") == "temporary"
+                and item.get("status") != "expired"
+                and not (
+                    isinstance(item.get("expiresAt"), str)
+                    and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", item["expiresAt"])
+                    and item["expiresAt"] < today_utc
+                )
+                for item in CATALOG["records"]
+            )
+            temporary_expired = any(
+                item.get("category") == "temporary"
+                and (
+                    item.get("status") == "expired"
+                    or (
+                        isinstance(item.get("expiresAt"), str)
+                        and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", item["expiresAt"])
+                        and item["expiresAt"] < today_utc
+                    )
+                )
+                for item in CATALOG["records"]
+            )
+            expected_categories = []
+            if temporary_active:
+                expected_categories.append("Temporary Promo Codes")
+            if any(item.get("category") == "creator" for item in CATALOG["records"]):
+                expected_categories.append("Content Creator Glyphs")
+            if any(item.get("category") == "community" for item in CATALOG["records"]):
+                expected_categories.append("Community Glyphs")
+            if any(item.get("category") == "unclassified" for item in CATALOG["records"]):
+                expected_categories.append("Needs Classification")
+            if temporary_expired:
+                expected_categories.append("Expired Promo Codes")
+
             stepper = page.locator("#categoryStepper")
             previous_button = page.locator("#previousCategory")
             next_button = page.locator("#nextCategory")
             current_category = page.locator("#currentCategory")
+            assert len(expected_categories) >= 2, (
+                f"Smoke fixture must contain at least two visible categories: {expected_categories}"
+            )
             assert stepper.is_visible(), "Category stepper is not visible when multiple sections exist"
-            assert (current_category.text_content() or "").strip() == "Temporary Promo Codes"
+            assert (current_category.text_content() or "").strip() == expected_categories[0]
             assert previous_button.is_disabled(), "Previous arrow should be disabled at the first category"
             assert not next_button.is_disabled(), "Next arrow should be enabled at the first category"
-            next_button.click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
-            assert not previous_button.is_disabled()
-            next_button.click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Community Glyphs'")
-            next_button.click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Expired Promo Codes'")
-            assert next_button.is_disabled(), "Next arrow should be disabled at the last category"
+
+            for expected_label in expected_categories[1:]:
+                next_button.click()
+                page.wait_for_function(
+                    "(label) => document.querySelector('#currentCategory')?.textContent === label",
+                    arg=expected_label,
+                )
+                assert not previous_button.is_disabled()
+
+            assert next_button.is_disabled(), (
+                "Next arrow should be disabled at the last visible category"
+            )
             previous_button.click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Community Glyphs'")
+            page.wait_for_function(
+                "(label) => document.querySelector('#currentCategory')?.textContent === label",
+                arg=expected_categories[-2],
+            )
 
             # The floating top button appears only after scrolling and returns to the top.
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
