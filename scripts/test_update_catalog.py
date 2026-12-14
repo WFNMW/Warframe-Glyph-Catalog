@@ -328,6 +328,7 @@ class UpdaterFixtureTests(unittest.TestCase):
             _record("Market", category="community"),
             _record("Platinum", category="community"),
         )
+        records.extend(_record(f"ExtraBaseline{i:03d}") for i in range(3))
         today = dt.datetime.now(dt.timezone.utc).date()
         future = (today + dt.timedelta(days=7)).isoformat()
         promo = _promo_page(
