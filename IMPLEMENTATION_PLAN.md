@@ -187,3 +187,23 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Adicionar regressões para um novo código comunitário sem URL de resgate explícita, reverificação dos sete códigos conhecidos e precedência da tabela global.
 - [ ] Validar a extração ao vivo da Wiki e confirmar quais códigos comunitários são efetivamente encontrados no conteúdo atual.
 - [ ] Confirmar os dados e o deploy após o merge.
+
+
+## Acessibilidade — nomes contextuais dos controles (2026-12-14)
+
+- [x] Dar um nome acessível à busca e atualizar o nome conforme o idioma selecionado.
+- [x] Dar ao botão ✕ um nome acessível traduzido para os dez idiomas.
+- [x] Incluir o código do glifo no nome acessível dos botões Copy e Redeem, sem aumentar o texto visível dos cartões.
+- [x] Atualizar o nome acessível do botão Copy temporariamente para anunciar a confirmação de cópia e restaurá-lo ao texto normal.
+- [x] Cobrir os nomes acessíveis dos controles em todos os dez idiomas no smoke test Chromium.
+- [x] Preservar o layout e manter as duas páginas HTML idênticas.
+
+## Auditoria de Community Glyphs — resultado e limitação atual
+
+- [x] Remover os falsos registros criados pelas tentativas de extração ampla de texto da Wiki.
+- [x] Preservar os sete códigos comunitários conhecidos pela lista de reserva.
+- [x] Fazer o parser aceitar dinamicamente somente links oficiais de resgate validados; não inferir códigos de texto livre, rótulos de navegação ou fragmentos do template.
+- [x] Confirmar o catálogo pós-correção com 305 registros: 27 temporários, 268 Creator Glyphs, 7 Community Glyphs e 3 sem classificação.
+- [x] Confirmar que os falsos positivos foram removidos e registrados no histórico automático.
+- [x] Confirmar validação, Chromium e publicação após o hotfix.
+- [ ] Retomar a extração dinâmica dos Community Glyphs somente após identificar no HTML bruto uma estrutura de dados inequívoca para os nomes dos códigos; até lá, manter o fallback conhecido sem marcar esses códigos como verificados pela Wiki.
