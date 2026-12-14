@@ -108,3 +108,16 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Executar os fixtures no workflow de validação de PR e antes da coleta/publicação automática.
 - [x] Marcar temporariamente os comportamentos já conhecidos como `expectedFailure`: eles aparecem explicitamente como falhas esperadas sem deixar o pipeline vermelho; cada marcador deverá ser removido no PR que corrigir o respectivo problema.
 - [x] Usar somente a biblioteca padrão do Python; nenhuma dependência adicional foi introduzida.
+
+
+## Etapa 2 — publicação independente da coleta
+
+- [x] Separar o workflow em jobs `refresh-catalog` e `publish`.
+- [x] Dar ao job de coleta somente `contents: write`; retirar dele permissões de GitHub Pages e OIDC.
+- [x] Dar ao job de publicação apenas `contents: read`, `pages: write` e `id-token: write`.
+- [x] Fazer o job de publicação executar com `always()` quando a referência for `main`, mesmo se a coleta falhar, sem continuar quando a execução for cancelada.
+- [x] Fazer a publicação buscar a versão mais recente da `main`, validar o catálogo confirmado e executar o smoke test antes de montar e publicar o artefato.
+- [x] Manter a falha da coleta visível como falha do job e da execução geral; a publicação bem-sucedida não mascara a falha.
+- [x] Adicionar testes estáticos do contrato do workflow: dependência, condição de fallback, permissões e separação entre coleta e publicação.
+- [ ] Simular uma falha da coleta no GitHub Actions e confirmar que o job de publicação ainda publica o último catálogo válido.
+- [ ] Confirmar o resultado completo da publicação pós-merge.
