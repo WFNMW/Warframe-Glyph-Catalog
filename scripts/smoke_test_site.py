@@ -460,12 +460,12 @@ def main() -> None:
             expected_categories = []
             if temporary_active:
                 expected_categories.append("Temporary Promo Codes")
+            if any(item.get("category") == "permanent" for item in CATALOG["records"]):
+                expected_categories.append("Permanent Promo Codes")
             if any(item.get("category") == "creator" for item in CATALOG["records"]):
                 expected_categories.append("Content Creator Glyphs")
             if any(item.get("category") == "community" for item in CATALOG["records"]):
                 expected_categories.append("Community Glyphs")
-            if any(item.get("category") == "permanent" for item in CATALOG["records"]):
-                expected_categories.append("Permanent Promo Codes")
             if temporary_expired:
                 expected_categories.append("Expired Promo Codes")
 
