@@ -122,17 +122,19 @@
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 20px;
-      display: flex;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: "search language category";
+      gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .search-wrapper {
       position: relative;
-      flex: 1;
-      min-width: 220px;
+      grid-area: search;
+      min-width: 0;
+      width: 100%;
     }
 
     #search {
@@ -171,6 +173,7 @@
     }
 
     .lang-wrapper {
+      grid-area: language;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -205,12 +208,22 @@
       color: #eef2f7;
     }
 
-    .stats {
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 8px;
+    }
+
+    .header-meta .stats {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 0 6px;
+      padding: 0;
       min-width: 0;
+      text-align: center;
       white-space: normal;
       overflow-wrap: anywhere;
     }
@@ -457,22 +470,24 @@
 
 
     .category-stepper {
-      position: fixed;
-      right: 24px;
-      bottom: 96px;
-      z-index: 49;
+      grid-area: category;
+      position: static;
+      z-index: auto;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      gap: 5px;
-      max-width: calc(100vw - 28px);
+      justify-self: end;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .category-stepper[hidden] { display: none; }
 
     .category-stepper-current {
-      max-width: 160px;
-      padding: 5px 8px;
+      max-width: clamp(58px, 8vw, 130px);
+      min-width: 0;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: rgba(19, 24, 34, 0.96);
@@ -491,15 +506,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
       border: 1px solid rgba(0, 212, 255, 0.5);
-      border-radius: 50%;
+      border-radius: 9px;
       background: rgba(19, 24, 34, 0.96);
       color: var(--accent);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       font: inherit;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       line-height: 1;
       cursor: pointer;
@@ -560,20 +576,36 @@
     }
 
     @media (max-width: 640px) {
+      .controls-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "search search"
+          "language category";
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .lang-wrapper {
+        justify-self: start;
+        gap: 5px;
+        padding: 0 8px;
+      }
+
       .category-stepper {
-        right: 14px;
-        bottom: 72px;
-        gap: 4px;
+        justify-self: end;
+        gap: 5px;
       }
 
       .category-stepper-current {
-        max-width: 132px;
-        font-size: 0.65rem;
+        max-width: clamp(52px, 20vw, 92px);
+        padding: 5px 6px;
+        font-size: 0.64rem;
       }
 
       .category-stepper-button {
-        width: 36px;
-        height: 36px;
+        flex-basis: 35px;
+        width: 35px;
+        height: 35px;
       }
 
       .category-heading { scroll-margin-top: 215px; }
@@ -583,6 +615,38 @@
         bottom: 16px;
         width: 44px;
         height: 44px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .lang-wrapper {
+        gap: 4px;
+        padding: 0 7px;
+      }
+
+      #langSelect {
+        padding: 9px 2px;
+        font-size: 0.8rem;
+      }
+
+      .lang-icon {
+        font-size: 0.85rem;
+      }
+
+      .category-stepper {
+        gap: 4px;
+      }
+
+      .category-stepper-current {
+        max-width: clamp(44px, 16vw, 62px);
+        padding: 5px 4px;
+        font-size: 0.6rem;
+      }
+
+      .category-stepper-button {
+        flex-basis: 33px;
+        width: 33px;
+        height: 33px;
       }
     }
 
@@ -608,6 +672,10 @@
         </a>
         <span class="info-pill" id="t-pill">One use per account • Case-insensitive</span>
       </div>
+      <div class="header-meta">
+        <span class="stats" id="stats">264 glyphs</span>
+        <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
+      </div>
     </header>
 
     <div class="controls-bar">
@@ -630,9 +698,11 @@
           <option value="ja">日本語 (JA)</option>
         </select>
       </div>
-      <span class="stats" id="stats">264 glyphs</span>
-      <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
-
+      <div class="category-stepper" id="categoryStepper" role="group" aria-label="Category navigation" hidden>
+        <button type="button" class="category-stepper-button" id="previousCategory" aria-label="Previous category" title="Previous category" disabled>↑</button>
+        <span class="category-stepper-current" id="currentCategory" aria-live="polite"></span>
+        <button type="button" class="category-stepper-button" id="nextCategory" aria-label="Next category" title="Next category">↓</button>
+      </div>
     </div>
 
     <main class="grid" id="list"><div class="empty-state" id="loadingState" role="status" aria-live="polite">Loading Warframe Glyph Catalog…</div></main>
@@ -643,12 +713,6 @@
         Images are loaded directly from the official Warframe Wiki (requires an internet connection). Newly added glyphs will appear in-game under <strong>Profile → Glyphs</strong> after redeeming.
       </p>
     </footer>
-  </div>
-
-  <div class="category-stepper" id="categoryStepper" role="group" aria-label="Category navigation" hidden>
-    <button type="button" class="category-stepper-button" id="previousCategory" aria-label="Previous category" title="Previous category" disabled>↑</button>
-    <span class="category-stepper-current" id="currentCategory" aria-live="polite"></span>
-    <button type="button" class="category-stepper-button" id="nextCategory" aria-label="Next category" title="Next category">↓</button>
   </div>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>

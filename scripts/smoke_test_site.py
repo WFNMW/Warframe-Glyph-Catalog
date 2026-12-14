@@ -159,6 +159,9 @@ def main() -> None:
                 ) from error
             assert page.locator("#stats").inner_text().strip(), "Catalog count is blank"
             assert "unavailable" not in page.locator("#stats").inner_text().lower()
+            assert page.locator("#stats").locator("xpath=..").get_attribute("class") == "header-meta"
+            assert page.locator("#lastUpdated").locator("xpath=..").get_attribute("class") == "header-meta"
+            assert page.locator("#categoryStepper").locator("xpath=..").get_attribute("class") == "controls-bar"
 
             language_count = page.locator("#langSelect option").count()
             assert language_count == 10, f"Expected 10 languages, found {language_count}"
@@ -190,6 +193,10 @@ def main() -> None:
                         const rect = element.getBoundingClientRect();
                         return rect.left < -1 || rect.right > viewport + 1;
                       });
+                      const search = document.querySelector('#search').getBoundingClientRect();
+                      const language = document.querySelector('#langSelect').getBoundingClientRect();
+                      const stepper = document.querySelector('#categoryStepper').getBoundingClientRect();
+                      const button = document.querySelector('#previousCategory');
                       return {
                         viewport,
                         documentWidth: document.documentElement.scrollWidth,
@@ -197,7 +204,14 @@ def main() -> None:
                           selector: element.className,
                           left: element.getBoundingClientRect().left,
                           right: element.getBoundingClientRect().right
-                        }))
+                        })),
+                        searchBottom: search.bottom,
+                        languageTop: language.top,
+                        languageBottom: language.bottom,
+                        stepperTop: stepper.top,
+                        stepperBottom: stepper.bottom,
+                        buttonBorderRadius: getComputedStyle(button).borderRadius,
+                        stepperDisplay: getComputedStyle(document.querySelector('#categoryStepper')).display
                       };
                     }""")
                     assert metrics["documentWidth"] <= width + 1, (
@@ -205,6 +219,16 @@ def main() -> None:
                     )
                     assert not metrics["overflow"], (
                         f"{language} at {width}px: component overflow {metrics}"
+                    )
+                    if width <= 640:
+                        assert metrics["searchBottom"] <= metrics["languageTop"] + 2, (
+                            f"{language} at {width}px: search and secondary controls are not in two separate rows: {metrics}"
+                        )
+                        assert abs(metrics["languageTop"] - metrics["stepperTop"]) <= 2, (
+                            f"{language} at {width}px: language and category arrows are not aligned: {metrics}"
+                        )
+                    assert metrics["buttonBorderRadius"] == "9px", (
+                        f"{language} at {width}px: category arrows are not square-style buttons: {metrics}"
                     )
 
             assert page.locator("#list article.card").count() == EXPECTED_COUNT
