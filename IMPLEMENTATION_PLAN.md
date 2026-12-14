@@ -164,6 +164,7 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Preservar as fontes oficiais dos códigos dinâmicos e a fonte de reserva dos sete códigos comunitários conhecidos.
 - [x] Adicionar testes para links comunitários em subtítulos aninhados, fallback estático, SPECIALEFFECT, Golden, CARRYTHEFIRE e remoção de Parvos como recompensa Decoration.
 - [x] Expandir o validador para garantir que links de Community Glyphs não sejam confundidos com links de Creator Glyphs.
+- [x] Tornar o smoke test da navegação por categorias dinâmico para incluir a categoria `Needs Classification` quando houver códigos globais sem classificação de criador/comunidade.
 - [ ] Executar os testes offline, smoke test Chromium, validação do catálogo e coleta real da Wiki no workflow de PR.
 - [ ] Confirmar que o número de registros, as categorias e o histórico após a coleta real refletem apenas códigos Glyph.
 - [ ] Confirmar o deploy completo após o merge.
