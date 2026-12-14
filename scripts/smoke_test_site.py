@@ -244,6 +244,7 @@ def main() -> None:
             assert page.locator("#backToTop").is_visible()
             page.locator("#backToTop").click()
             page.wait_for_function("window.scrollY < 10")
+            page.wait_for_function("getComputedStyle(document.querySelector('#backToTop')).visibility === 'hidden'")
             assert not page.locator("#backToTop").is_visible()
 
             # A search result in one category hides the category arrows.
