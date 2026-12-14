@@ -128,6 +128,15 @@ for page in ("index.html", "Warframe Glyph Catalog.html"):
         f"{page} must move stale active records with a confirmed past expiry into the expired category"
     )
     assert "effectiveStatus" in page_text, f"{page} must display the date-derived temporary status"
+    assert page_text.count('wiki: "Wiki"') == 10, f"{page} must expose the Wiki label in all ten languages"
+    assert "function getWikiUrl(record, isExpired)" in page_text, f"{page} is missing category-aware Wiki destinations"
+    assert "Glyph#Creator_Glyphs" in page_text and "Glyph#Community_Glyphs" in page_text, (
+        f"{page} must link Creator and Community Glyphs to their Wiki sections"
+    )
+    assert "Promo_Codes#${section}" in page_text, f"{page} must link promo codes to the correct Wiki section"
+    assert 'class="btn wiki-btn"' in page_text, f"{page} is missing the Wiki button"
+    assert 'record.status === "expired"' in page_text, f"{page} must suppress actions for explicitly expired glyphs"
+    assert 'if (copyBtn) copyBtn.addEventListener' in page_text, f"{page} must handle cards without Copy"
     assert 'id="loadingState"' in page_text, f"{page} needs a visible initial loading state"
     assert "typeof window.IntersectionObserver" in page_text, f"{page} needs a fallback when IntersectionObserver is unavailable"
     assert 'id="categoryStepper"' in page_text, f"{page} is missing category step arrows"

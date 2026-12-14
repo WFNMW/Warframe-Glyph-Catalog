@@ -404,6 +404,16 @@
       background: var(--accent-hover);
     }
 
+    .wiki-btn {
+      background: #222b3c;
+      color: var(--text);
+      border: 1px solid #303c52;
+    }
+
+    .wiki-btn:hover {
+      background: #2d384e;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -860,6 +870,7 @@
         copy: "Copy",
         copied: "Copied!",
         redeem: "Redeem",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} glyphs`,
         filteredGlyphs: (shown, total) => `${shown} of ${total} glyphs`,
         empty: (query) => `No glyphs found for "<strong>${escapeHtml(query)}</strong>".`,
@@ -881,6 +892,7 @@
         copy: "复制",
         copied: "已复制！",
         redeem: "兑换",
+        wiki: "Wiki",
         totalGlyphs: (n) => `共 ${n} 个浮印`,
         filteredGlyphs: (shown, total) => `显示 ${shown} / ${total} 个浮印`,
         empty: (query) => `未找到与“<strong>${escapeHtml(query)}</strong>”匹配的浮印。`,
@@ -902,6 +914,7 @@
         copy: "कॉपी करें",
         copied: "कॉपी हो गया!",
         redeem: "रिडीम करें",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} ग्लिफ़`,
         filteredGlyphs: (shown, total) => `${total} में से ${shown} ग्लिफ़`,
         empty: (query) => `"<strong>${escapeHtml(query)}</strong>" के लिए कोई ग्लिफ़ नहीं मिला।`,
@@ -923,6 +936,7 @@
         copy: "Copiar",
         copied: "¡Copiado!",
         redeem: "Canjear",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} glifos`,
         filteredGlyphs: (shown, total) => `${shown} de ${total} glifos`,
         empty: (query) => `No se encontraron glifos para "<strong>${escapeHtml(query)}</strong>".`,
@@ -944,6 +958,7 @@
         copy: "Copier",
         copied: "Copié !",
         redeem: "Utiliser",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} glyphes`,
         filteredGlyphs: (shown, total) => `${shown} sur ${total} glyphes`,
         empty: (query) => `Aucun glyphe trouvé pour « <strong>${escapeHtml(query)}</strong> ».`,
@@ -965,6 +980,7 @@
         copy: "نسخ",
         copied: "تم النسخ!",
         redeem: "استرداد",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} رمزًا`,
         filteredGlyphs: (shown, total) => `${shown} من ${total} رمز`,
         empty: (query) => `لم يتم العثور على رموز مطابقة لـ "<strong>${escapeHtml(query)}</strong>".`,
@@ -986,6 +1002,7 @@
         copy: "কপি",
         copied: "কপি হয়েছে!",
         redeem: "রিডিম",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n}টি গ্লিফ`,
         filteredGlyphs: (shown, total) => `${total}টির মধ্যে ${shown}টি গ্লিফ`,
         empty: (query) => `"<strong>${escapeHtml(query)}</strong>"-এর জন্য কোনো গ্লিফ পাওয়া যায়নি।`,
@@ -1007,6 +1024,7 @@
         copy: "Copiar",
         copied: "Copiado!",
         redeem: "Resgatar",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} glifos`,
         filteredGlyphs: (shown, total) => `${shown} de ${total} glifos`,
         empty: (query) => `Nenhum glifo encontrado para "<strong>${escapeHtml(query)}</strong>".`,
@@ -1028,6 +1046,7 @@
         copy: "Копировать",
         copied: "Скопировано!",
         redeem: "Активировать",
+        wiki: "Wiki",
         totalGlyphs: (n) => `${n} глифов`,
         filteredGlyphs: (shown, total) => `${shown} из ${total} глифов`,
         empty: (query) => `Глифы по запросу «<strong>${escapeHtml(query)}</strong>» не найдены.`,
@@ -1049,6 +1068,7 @@
         copy: "コピー",
         copied: "コピー完了！",
         redeem: "引き換え",
+        wiki: "Wiki",
         totalGlyphs: (n) => `全 ${n} 件のグリフ`,
         filteredGlyphs: (shown, total) => `${total} 件中 ${shown} 件表示`,
         empty: (query) => `「<strong>${escapeHtml(query)}</strong>」に一致するグリフは見つかりませんでした。`,
@@ -1607,17 +1627,17 @@
       const fragment = document.createDocumentFragment();
       const visibleCategories = [];
       const todayUTC = new Date().toISOString().slice(0, 10);
-      const isRecordExpired = record => record.category === "temporary" && (
-        record.status === "expired" ||
-        (typeof record.expiresAt === "string"
-          && /^\d{4}-\d{2}-\d{2}$/.test(record.expiresAt)
-          && record.expiresAt < todayUTC)
+      const isRecordExpired = record => record.status === "expired" || (
+        record.category === "temporary"
+        && typeof record.expiresAt === "string"
+        && /^\d{4}-\d{2}-\d{2}$/.test(record.expiresAt)
+        && record.expiresAt < todayUTC
       );
       const categoryOrder = ["temporary", "permanent", "creator", "community", "expired"];
 
       categoryOrder.forEach(category => {
         const categoryRecords = filtered.filter(record => category === "expired"
-          ? isRecordExpired(record)
+          ? record.category === "temporary" && isRecordExpired(record)
           : record.category === category && !(record.category === "temporary" && isRecordExpired(record)));
         if (category === "temporary") {
           categoryRecords.sort((a, b) => {
@@ -1641,7 +1661,9 @@
           card.className = "card";
           card.dataset.code = code;
 
+          const recordExpired = isRecordExpired(record);
           const redeemUrl = `https://www.warframe.com/promocode?code=${encodeURIComponent(code)}`;
+          const wikiUrl = getWikiUrl(record, recordExpired);
 
           card.innerHTML = `
             <div class="glyph-box">
@@ -1653,8 +1675,11 @@
             </div>
             <div class="code-name">${escapeHtml(code)}</div>
             <div class="actions">
-              <button type="button" class="btn copy-btn" aria-label="${escapeHtml(dict.copy)}: ${escapeHtml(code)}">${escapeHtml(dict.copy)}</button>
-              <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener" aria-label="${escapeHtml(dict.redeem)}: ${escapeHtml(code)}">${escapeHtml(dict.redeem)}</a>
+              ${recordExpired ? "" : `
+                <button type="button" class="btn copy-btn" aria-label="${escapeHtml(dict.copy)}: ${escapeHtml(code)}">${escapeHtml(dict.copy)}</button>
+                <a class="btn redeem-btn" href="${redeemUrl}" target="_blank" rel="noopener" aria-label="${escapeHtml(dict.redeem)}: ${escapeHtml(code)}">${escapeHtml(dict.redeem)}</a>
+              `}
+              <a class="btn wiki-btn" href="${wikiUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(dict.wiki)}: ${escapeHtml(code)}">${escapeHtml(dict.wiki)}</a>
             </div>
           `;
 
@@ -1677,7 +1702,7 @@
           if (meta.childNodes.length) card.querySelector(".actions").before(meta);
 
           const copyBtn = card.querySelector(".copy-btn");
-          copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
+          if (copyBtn) copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
 
           fragment.appendChild(card);
           observer.observe(card);
@@ -1687,6 +1712,14 @@
       listEl.innerHTML = "";
       listEl.appendChild(fragment);
       renderCategoryStepper(visibleCategories);
+    }
+
+    function getWikiUrl(record, isExpired) {
+      const wikiBase = "https://wiki.warframe.com/w/";
+      if (record.category === "creator") return `${wikiBase}Glyph#Creator_Glyphs`;
+      if (record.category === "community") return `${wikiBase}Glyph#Community_Glyphs`;
+      const section = isExpired ? "Inactive_Codes" : "Active_Codes";
+      return `${wikiBase}Promo_Codes#${section}`;
     }
 
     function escapeHtml(str) {
