@@ -86,3 +86,15 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Manter os botões com largura total, textos traduzidos, área de toque confortável e sem quebra excessiva de palavras.
 - [x] Atualizar o teste Chromium para validar a ordem vertical dos botões e a ausência de links individuais nos cartões.
 - [x] Manter as duas páginas HTML idênticas.
+
+
+## Manutenção — confiabilidade e publicação (2026-12-14)
+
+- [x] Corrigir a recuperação de imagens em cache: registrar os handlers antes de atribuir `src`, remover cache quebrado e voltar ao placeholder enquanto novas fontes são tentadas.
+- [x] Tornar a cópia verificável: sucesso somente após a Clipboard API resolver ou `execCommand("copy")` retornar `true`; falhas mantêm o rótulo Copy e recebem indicação visual não-success.
+- [x] Reforçar a validação dos códigos: exigir formato permitido, proveniência não vazia e URLs HTTPS da Wiki oficial; nenhuma indisponibilidade temporária é usada como motivo para apagar códigos.
+- [x] Confirmar a meta description existente e complementar SEO com canonical, robots e Open Graph.
+- [x] Restringir o artefato do GitHub Pages ao site público: duas páginas HTML e `data/glyphs.json`; scripts, histórico, plano e workflows não são publicados.
+- [x] Expandir o smoke test Chromium para simular falha de cópia e garantir que o botão não indique sucesso.
+- [ ] Executar validação completa e smoke test Chromium no workflow antes do merge.
+- [x] Manter as duas páginas HTML idênticas.
