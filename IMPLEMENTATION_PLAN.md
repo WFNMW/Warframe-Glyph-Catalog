@@ -175,3 +175,15 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Incluir `Needs Classification` quando houver códigos globais sem categoria de criador/comunidade.
 - [x] Não exigir a categoria de expirados quando ela estiver vazia, preservando o comportamento da interface que oculta categorias sem registros.
 - [x] Verificar as setas até a última categoria visível e o retorno para a categoria anterior.
+
+
+## Complemento da Etapa 5 — leitura dos códigos comunitários no conteúdo da Wiki
+
+- [x] Extrair códigos que aparecem como texto exato em itens de lista ou rótulos de links dentro de Community Glyphs, mesmo quando o link aponta para uma página de Glyph e não para o formulário de resgate.
+- [x] Manter a validação estrita do formato: nomes de Glyphs com espaços, descrições e texto comum não são aceitos como códigos.
+- [x] Atualizar `lastVerifiedAt` e registrar a Wiki como fonte quando um código comunitário é encontrado no conteúdo atual.
+- [x] Continuar usando os sete códigos conhecidos como fallback quando a Wiki não os listar.
+- [x] Garantir que códigos também encontrados na tabela global Promo Codes permaneçam em `unclassified`, e não sejam reclassificados como comunidade ou criador.
+- [x] Adicionar regressões para um novo código comunitário sem URL de resgate explícita, reverificação dos sete códigos conhecidos e precedência da tabela global.
+- [ ] Validar a extração ao vivo da Wiki e confirmar quais códigos comunitários são efetivamente encontrados no conteúdo atual.
+- [ ] Confirmar os dados e o deploy após o merge.
