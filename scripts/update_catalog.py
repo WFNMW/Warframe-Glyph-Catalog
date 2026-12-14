@@ -20,9 +20,19 @@ HISTORY_PATH = ROOT / "data" / "history.json"
 PROMO_URL = "https://wiki.warframe.com/w/Promo_Codes"
 GLYPH_URL = "https://wiki.warframe.com/w/Glyph"
 API_URL = "https://wiki.warframe.com/api.php"
-COMMUNITY_CODES = {
-    "brazilcommunitydiscord", "germancommunitydiscord", "conclavediscord",
-    "warframecommunitydiscord", "warframewiki", "warframerunway", "r/warframe",
+COMMUNITY_CODE_FALLBACKS = (
+    "BrazilCommunityDiscord",
+    "GermanCommunityDiscord",
+    "ConclaveDiscord",
+    "WarframeCommunityDiscord",
+    "WarframeWiki",
+    "WarframeRunway",
+    "r/warframe",
+)
+COMMUNITY_CODES = {code.casefold() for code in COMMUNITY_CODE_FALLBACKS}
+COMMUNITY_FALLBACK_SOURCE = {
+    "name": "Warframe Forum — Glyph Codes",
+    "url": "https://forums.warframe.com/topic/992008-free-promocodes-and-content-creator-glyphs/",
 }
 CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{1,63}$")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -69,6 +79,7 @@ def normalize_header(value: str) -> str:
 class ParsedWikiPage:
     rows: list[dict]
     creator_links: list[str]
+    community_links: list[str]
     headings: set[str]
     table_headers: dict[str, list[list[str]]]
 
@@ -80,6 +91,8 @@ class WikiPageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.heading = ""
         self.heading_buffer: list[str] = []
+        self.heading_tag = "h2"
+        self.heading_stack: list[tuple[int, str]] = []
         self.in_heading = False
         self.in_cell = False
         self.cell_buffer: list[str] = []
@@ -90,6 +103,7 @@ class WikiPageParser(HTMLParser):
         self.table_headers: list[str] = []
         self.rows: list[dict] = []
         self.creator_links: list[str] = []
+        self.community_links: list[str] = []
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
@@ -97,6 +111,7 @@ class WikiPageParser(HTMLParser):
         attrs_dict = dict(attrs)
         if tag in {"h2", "h3", "h4"}:
             self.in_heading = True
+            self.heading_tag = tag
             self.heading_buffer = []
         elif tag == "table":
             self.table_headers = []
@@ -114,14 +129,21 @@ class WikiPageParser(HTMLParser):
             href = attrs_dict.get("href")
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
-                if "creator glyph" in self.heading:
+                section_titles = [title for _, title in self.heading_stack]
+                if any("creator glyph" in title for title in section_titles):
                     self.creator_links.append(full_url)
+                elif any("community glyph" in title for title in section_titles):
+                    self.community_links.append(full_url)
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"h2", "h3", "h4"} and self.in_heading:
             self.heading = normalize_section(" ".join("".join(self.heading_buffer).split()))
+            level = int(self.heading_tag[1])
+            while self.heading_stack and self.heading_stack[-1][0] >= level:
+                self.heading_stack.pop()
+            self.heading_stack.append((level, self.heading))
             self.headings.add(self.heading)
             self.in_heading = False
         elif tag in {"td", "th"} and self.in_cell:
@@ -166,6 +188,7 @@ def parse_wiki_document(html_text: str) -> ParsedWikiPage:
     return ParsedWikiPage(
         rows=parser.rows,
         creator_links=parser.creator_links,
+        community_links=parser.community_links,
         headings=parser.headings,
         table_headers=parser.table_headers_by_section,
     )
