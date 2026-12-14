@@ -341,8 +341,11 @@ def main() -> None:
                     assert metrics["selectorBottom"] <= metrics["topButtonTop"] - 7, (
                         f"{width}px: size selector overlaps the back-to-top button: {metrics}"
                     )
-                    assert metrics["selectorWidth"] <= 112 and metrics["selectorHeight"] <= 40, (
+                    assert metrics["selectorWidth"] <= 112 and metrics["selectorHeight"] <= 112, (
                         f"{width}px: floating size selector is too intrusive: {metrics}"
+                    )
+                    assert metrics["selectorHeight"] > metrics["selectorWidth"], (
+                        f"{width}px: floating size selector should remain vertically stacked: {metrics}"
                     )
                     expected_min = {"small": "155px", "medium": "210px", "large": "260px"}[size]
                     assert metrics["cardMin"] == expected_min, (
