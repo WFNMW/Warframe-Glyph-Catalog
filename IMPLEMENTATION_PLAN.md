@@ -38,6 +38,7 @@
 - [x] Atualizar o teste Chromium para confirmar que o rótulo não ocupa espaço e que somente as duas setas ficam visíveis.
 - [x] Preservar navegação, limites desabilitados, pesquisa, dez idiomas e layout móvel.
 - [x] Garantir que as duas setas permaneçam alinhadas ao extremo direito interno da barra flutuante em desktop e celular.
+- [x] Manter essa posição consistente também nos idiomas com direção de texto RTL.
 - [x] Manter as duas páginas HTML idênticas.
 
 ## Regras para próximas alterações
