@@ -332,8 +332,12 @@ class UpdaterFixtureTests(unittest.TestCase):
         promo = _promo_page(
             active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),)
         )
-        catalog, _ = self.run_update(_large_baseline(), promo, html)
+        catalog, history = self.run_update(_large_baseline(), promo, html)
         by_code = {item["code"]: item for item in catalog["records"]}
+        self.assertEqual(
+            history["events"][0]["verifiedCommunityCodes"],
+            sorted(update_catalog.COMMUNITY_CODE_FALLBACKS, key=str.casefold),
+        )
         for code in update_catalog.COMMUNITY_CODE_FALLBACKS:
             self.assertEqual(by_code[code]["category"], "community")
             self.assertEqual(by_code[code]["lastVerifiedAt"], today.isoformat())
