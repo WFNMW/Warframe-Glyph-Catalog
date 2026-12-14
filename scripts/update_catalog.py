@@ -107,12 +107,7 @@ class WikiPageParser(HTMLParser):
         self.creator_links: list[str] = []
         self.community_links: list[str] = []
         self.community_codes: list[str] = []
-        self.in_community_list_item = False
-        self.community_item_buffer: list[str] = []
-        self.community_list_item_has_link = False
-        self.in_community_paragraph = False
-        self.community_paragraph_buffer: list[str] = []
-        self.community_paragraph_has_link = False
+        self.in_community_anchor = False
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
@@ -122,18 +117,6 @@ class WikiPageParser(HTMLParser):
             self.in_heading = True
             self.heading_tag = tag
             self.heading_buffer = []
-        elif tag == "li" and any(
-            "community glyph" in title for _, title in self.heading_stack
-        ):
-            self.in_community_list_item = True
-            self.community_item_buffer = []
-            self.community_list_item_has_link = False
-        elif tag == "p" and any(
-            "community glyph" in title for _, title in self.heading_stack
-        ):
-            self.in_community_paragraph = True
-            self.community_paragraph_buffer = []
-            self.community_paragraph_has_link = False
         elif tag == "table":
             self.table_headers = []
         elif tag == "tr":
@@ -147,23 +130,24 @@ class WikiPageParser(HTMLParser):
             self.cell_buffer = []
             self.cell_links = []
         elif tag == "a":
+            section_titles = [title for _, title in self.heading_stack]
+            in_community_section = any("community glyph" in title for title in section_titles)
+            if in_community_section:
+                self.in_community_anchor = True
             href = attrs_dict.get("href")
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
-                section_titles = [title for _, title in self.heading_stack]
                 if any("creator glyph" in title for title in section_titles):
                     self.creator_links.append(full_url)
-                elif any("community glyph" in title for title in section_titles):
+                elif in_community_section:
                     self.community_links.append(full_url)
-                if self.in_community_list_item:
-                    self.community_list_item_has_link = True
-                if self.in_community_paragraph:
-                    self.community_paragraph_has_link = True
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in {"h2", "h3", "h4"} and self.in_heading:
+        if tag == "a" and self.in_community_anchor:
+            self.in_community_anchor = False
+        elif tag in {"h2", "h3", "h4"} and self.in_heading:
             self.heading = normalize_section(" ".join("".join(self.heading_buffer).split()))
             level = int(self.heading_tag[1])
             while self.heading_stack and self.heading_stack[-1][0] >= level:
@@ -181,28 +165,6 @@ class WikiPageParser(HTMLParser):
                 self.current_row.append(cell)
             self.in_cell = False
             self.current_cell_tag = ""
-        elif tag == "p" and self.in_community_paragraph:
-            candidate = " ".join("".join(self.community_paragraph_buffer).split())
-            if (
-                not self.community_paragraph_has_link
-                and is_valid_code_text(candidate)
-                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
-            ):
-                self.community_codes.append(candidate)
-            self.in_community_paragraph = False
-            self.community_paragraph_buffer = []
-            self.community_paragraph_has_link = False
-        elif tag == "li" and self.in_community_list_item:
-            candidate = " ".join("".join(self.community_item_buffer).split())
-            if (
-                not self.community_list_item_has_link
-                and is_valid_code_text(candidate)
-                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
-            ):
-                self.community_codes.append(candidate)
-            self.in_community_list_item = False
-            self.community_item_buffer = []
-            self.community_list_item_has_link = False
         elif tag == "tr" and self.current_row is not None:
             if self.current_row:
                 if self.current_row_is_header and all(cell["tag"] == "th" for cell in self.current_row):
@@ -226,10 +188,16 @@ class WikiPageParser(HTMLParser):
             self.heading_buffer.append(data)
         if self.in_cell:
             self.cell_buffer.append(data)
-        if self.in_community_list_item:
-            self.community_item_buffer.append(data)
-        if self.in_community_paragraph:
-            self.community_paragraph_buffer.append(data)
+        if (
+            not self.in_community_anchor
+            and any("community glyph" in title for _, title in self.heading_stack)
+        ):
+            candidate = " ".join(data.split())
+            if (
+                is_valid_code_text(candidate)
+                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
+            ):
+                self.community_codes.append(candidate)
 
 
 def parse_wiki_document(html_text: str) -> ParsedWikiPage:
