@@ -58,9 +58,7 @@ community_page = parse_wiki_document(community_fixture)
 assert "community glyphs" in community_page.headings
 assert "creator glyphs" in community_page.headings
 assert any("code=FixtureCommunity" in link for link in community_page.community_links)
-assert "FixtureCommunityText" in community_page.community_codes
-assert "FixtureCommunityNested" in community_page.community_codes
-assert "FixtureCommunity" not in community_page.community_codes
+assert community_page.community_codes == [], "Arbitrary Wiki text must not be inferred as promo codes"
 assert not ({"edit", "Market", "Platinum"} & set(community_page.community_codes))
 assert not any("code=FixtureCommunity" in link for link in community_page.creator_links)
 assert any("code=FixtureCreator" in link for link in community_page.creator_links)

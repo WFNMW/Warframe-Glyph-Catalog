@@ -30,7 +30,13 @@ COMMUNITY_CODE_FALLBACKS = (
     "r/warframe",
 )
 COMMUNITY_CODES = {code.casefold() for code in COMMUNITY_CODE_FALLBACKS}
-COMMUNITY_NON_CODE_LABELS = {"edit", "market", "platinum"}
+# Text fragments observed in the live Wiki HTML that are not promo codes.
+# Community extraction intentionally does not infer codes from arbitrary page text.
+COMMUNITY_NON_CODE_LABELS = {
+    "edit", "market", "platinum", "100", "150", "20", "25", "30", "40",
+    "50", "60", "70", "75", "90", "communities", "each.", "for",
+    "ph_glyph", "the",
+}
 COMMUNITY_FALLBACK_SOURCE = {
     "name": "Warframe Forum — Glyph Codes",
     "url": "https://forums.warframe.com/topic/992008-free-promocodes-and-content-creator-glyphs/",
@@ -107,7 +113,6 @@ class WikiPageParser(HTMLParser):
         self.creator_links: list[str] = []
         self.community_links: list[str] = []
         self.community_codes: list[str] = []
-        self.in_community_anchor = False
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
@@ -132,8 +137,6 @@ class WikiPageParser(HTMLParser):
         elif tag == "a":
             section_titles = [title for _, title in self.heading_stack]
             in_community_section = any("community glyph" in title for title in section_titles)
-            if in_community_section:
-                self.in_community_anchor = True
             href = attrs_dict.get("href")
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
@@ -145,9 +148,7 @@ class WikiPageParser(HTMLParser):
                     self.cell_links.append(full_url)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "a" and self.in_community_anchor:
-            self.in_community_anchor = False
-        elif tag in {"h2", "h3", "h4"} and self.in_heading:
+        if tag in {"h2", "h3", "h4"} and self.in_heading:
             self.heading = normalize_section(" ".join("".join(self.heading_buffer).split()))
             level = int(self.heading_tag[1])
             while self.heading_stack and self.heading_stack[-1][0] >= level:
@@ -188,16 +189,10 @@ class WikiPageParser(HTMLParser):
             self.heading_buffer.append(data)
         if self.in_cell:
             self.cell_buffer.append(data)
-        if (
-            not self.in_community_anchor
-            and any("community glyph" in title for _, title in self.heading_stack)
-        ):
-            candidate = " ".join(data.split())
-            if (
-                is_valid_code_text(candidate)
-                and candidate.casefold() not in COMMUNITY_NON_CODE_LABELS
-            ):
-                self.community_codes.append(candidate)
+        # The Community Glyph page contains navigation, prose, template tokens,
+        # and layout fragments alongside its actual list. Do not interpret raw
+        # text nodes as promo codes. Only validated official redemption URLs
+        # are dynamically trusted; known entries remain available via fallback.
 
 
 def parse_wiki_document(html_text: str) -> ParsedWikiPage:
