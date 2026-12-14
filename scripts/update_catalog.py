@@ -528,15 +528,24 @@ def update_item_records(
                 records.append(record)
                 by_code[folded] = record
 
+            existing_rewards = (
+                record.get("rewards", [])
+                if record.get("catalogType") == "items" and isinstance(record.get("rewards"), list)
+                else []
+            )
+            combined_rewards = list(dict.fromkeys([
+                *(reward for reward in existing_rewards if isinstance(reward, str) and reward.strip()),
+                *rewards,
+            ]))
             record.update({
                 "code": code,
                 "catalogType": "items",
                 "category": category,
                 "status": status,
                 "expiresAt": effective_expiry,
-                "type": type_text,
-                "context": context,
-                "rewards": rewards,
+                "type": type_text or record.get("type") or "Items",
+                "context": context or record.get("context", ""),
+                "rewards": combined_rewards,
                 "lastVerifiedAt": today_text,
             })
             if source not in record.setdefault("sources", []):
