@@ -37,6 +37,7 @@
 - [x] Preservar o nome da categoria como anúncio acessível para leitores de tela, sem ocupar espaço visual.
 - [x] Atualizar o teste Chromium para confirmar que o rótulo não ocupa espaço e que somente as duas setas ficam visíveis.
 - [x] Preservar navegação, limites desabilitados, pesquisa, dez idiomas e layout móvel.
+- [x] Garantir que as duas setas permaneçam alinhadas ao extremo direito interno da barra flutuante em desktop e celular.
 - [x] Manter as duas páginas HTML idênticas.
 
 ## Regras para próximas alterações
