@@ -381,19 +381,37 @@ def main() -> None:
     validate_promo_structure(promo_page)
     if not any("creator glyph" in heading for heading in glyph_page.headings):
         raise RuntimeError("Glyph page is missing its Creator Glyphs section; no files changed.")
+    if not any("community glyph" in heading for heading in glyph_page.headings):
+        raise RuntimeError("Glyph page is missing its Community Glyphs section; no files changed.")
 
     additions: list[str] = []
     expirations: list[str] = []
     warnings: list[str] = []
-    verified_creator = {
+    linked_creator = {
         candidate
         for link in glyph_page.creator_links
         if (candidate := code_from_link(link)) is not None
     }
-    validate_creator_coverage(verified_creator, records, by_code)
+    linked_community = {
+        candidate
+        for link in glyph_page.community_links
+        if (candidate := code_from_link(link)) is not None
+    }
+    linked_community_folds = {code.casefold() for code in linked_community}
+    community_candidate_codes = (
+        linked_community_folds
+        | COMMUNITY_CODES
+        | {
+            item["code"].casefold()
+            for item in records
+            if item.get("category") == "community"
+        }
+    )
 
     inactive_rows: list[tuple[str, str | None]] = []
     active_codes_seen: set[str] = set()
+    promo_glyph_codes: set[str] = set()
+    promo_non_glyph_codes: set[str] = set()
 
     # Process active entries immediately, but defer inactive entries until the
     # entire source has been scanned. This guarantees that an active row wins
@@ -421,7 +439,11 @@ def main() -> None:
         if not first:
             continue
         type_text = cells[type_index]["text"].casefold()
-        if "glyph" not in type_text:
+        folded = first.casefold()
+        if "glyph" in type_text:
+            promo_glyph_codes.add(folded)
+        else:
+            promo_non_glyph_codes.add(folded)
             continue
 
         try:
@@ -435,7 +457,6 @@ def main() -> None:
             warnings.append(f"Skipped {first}: {exc}")
             continue
 
-        folded = first.casefold()
         if is_inactive:
             inactive_rows.append((first, expiry))
             continue
@@ -472,11 +493,13 @@ def main() -> None:
             if status == "expired" and previous_status != "expired":
                 expirations.append(first)
         else:
-            # Undated or explicitly indefinite global codes stay outside the
-            # limited-time section; their classification is reviewed separately.
+            # Undated or explicitly indefinite global Glyph codes are not
+            # creator codes. Preserve a community classification when supported
+            # by the Community Glyphs section or the known fallback list.
+            global_category = "community" if folded in community_candidate_codes else "unclassified"
             if item is None:
                 item = {
-                    "code": first, "category": "unclassified", "status": "active",
+                    "code": first, "category": global_category, "status": "active",
                     "expiresAt": None, "sources": [], "firstSeenAt": today_text,
                     "lastVerifiedAt": today_text,
                 }
@@ -484,8 +507,8 @@ def main() -> None:
                 by_code[folded] = item
                 additions.append(first)
             else:
-                if item.get("category") not in {"creator", "community"}:
-                    item["category"] = "unclassified"
+                if item.get("category") != "community" or global_category == "community":
+                    item["category"] = global_category
                 item["status"] = "active"
                 item["expiresAt"] = None
                 item["lastVerifiedAt"] = today_text
@@ -513,6 +536,31 @@ def main() -> None:
         if not was_expired:
             expirations.append(first)
 
+    # The Promo Codes table is authoritative for global codes. Remove records
+    # that the current source explicitly identifies as non-Glyph rewards.
+    confirmed_non_glyph_codes = promo_non_glyph_codes - promo_glyph_codes
+    removed_non_glyphs: list[str] = []
+    for folded in sorted(confirmed_non_glyph_codes):
+        item = by_code.pop(folded, None)
+        if item is not None:
+            records.remove(item)
+            removed_non_glyphs.append(item["code"])
+
+    # A code appearing in the global Promo Codes table must not be re-added
+    # as a creator merely because it also appears in the Creator Glyphs list.
+    verified_creator = (
+        linked_creator
+        - promo_glyph_codes
+        - confirmed_non_glyph_codes
+        - community_candidate_codes
+    )
+    validate_creator_coverage(verified_creator, records, by_code)
+
+    verified_community_codes = (
+        linked_community
+        | set(COMMUNITY_CODE_FALLBACKS)
+    ) - confirmed_non_glyph_codes
+
     for code in sorted(verified_creator, key=str.casefold):
         folded = code.casefold()
         item = by_code.get(folded)
@@ -525,10 +573,37 @@ def main() -> None:
             records.append(item)
             by_code[folded] = item
             additions.append(code)
-        elif item["category"] != "temporary" and folded not in COMMUNITY_CODES:
+        elif item["category"] not in {"temporary", "community"} and folded not in COMMUNITY_CODES:
             item["category"] = "creator"
         item["lastVerifiedAt"] = today_text
         source = source_record("Warframe Wiki — Glyph / Creator Glyphs", GLYPH_URL)
+        if source not in item["sources"]:
+            item["sources"].append(source)
+
+    for code in sorted(verified_community_codes, key=str.casefold):
+        folded = code.casefold()
+        item = by_code.get(folded)
+        dynamically_verified = folded in linked_community_folds
+        if item is None:
+            item = {
+                "code": code, "category": "community", "status": "unknown",
+                "expiresAt": None, "sources": [], "firstSeenAt": today_text,
+                "lastVerifiedAt": today_text if dynamically_verified else None,
+            }
+            records.append(item)
+            by_code[folded] = item
+            additions.append(code)
+        else:
+            if item.get("category") != "temporary":
+                item["category"] = "community"
+            if dynamically_verified:
+                item["lastVerifiedAt"] = today_text
+
+        source = (
+            source_record("Warframe Wiki — Glyph / Community Glyphs", GLYPH_URL)
+            if dynamically_verified
+            else COMMUNITY_FALLBACK_SOURCE
+        )
         if source not in item["sources"]:
             item["sources"].append(source)
 
@@ -559,6 +634,7 @@ def main() -> None:
         "sources": [PROMO_URL, GLYPH_URL],
         "added": sorted(set(additions), key=str.casefold),
         "markedExpired": sorted(set(expirations), key=str.casefold),
+        "removedNonGlyph": sorted(set(removed_non_glyphs), key=str.casefold),
         "totalRecords": len(records),
     }
     history.setdefault("events", []).insert(0, event)
