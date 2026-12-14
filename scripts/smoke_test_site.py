@@ -197,6 +197,17 @@ def main() -> None:
                 assert actual_redeem == REDEEM_LABELS[language], (
                     f"{language}: redeem label mismatch: {actual_redeem!r}"
                 )
+                assert page.locator(".card .code-meta a").count() == 0, (
+                    f"{language}: individual source links should not be displayed on glyph cards"
+                )
+                copy_box = page.locator(".card .copy-btn").first.bounding_box()
+                redeem_box = page.locator(".card .redeem-btn").first.bounding_box()
+                assert copy_box and redeem_box and copy_box["y"] < redeem_box["y"], (
+                    f"{language}: Copy must be positioned above Redeem"
+                )
+                assert abs(copy_box["x"] - redeem_box["x"]) <= 1, (
+                    f"{language}: Copy and Redeem must share the same column"
+                )
                 assert page.locator("#previousCategory").get_attribute("aria-label") == PREVIOUS_CATEGORY_LABELS[language]
                 assert page.locator("#nextCategory").get_attribute("aria-label") == NEXT_CATEGORY_LABELS[language]
                 assert page.locator("#backToTop").get_attribute("aria-label") == BACK_TO_TOP_LABELS[language]
