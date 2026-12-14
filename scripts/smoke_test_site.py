@@ -97,6 +97,7 @@ def main() -> None:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            page.emulate_media(reduced_motion="reduce")
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
             page.on("requestfailed", lambda request: failed_requests.append(
@@ -231,8 +232,11 @@ def main() -> None:
             assert not previous_button.is_disabled()
             next_button.click()
             page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Community Glyphs'")
+            next_button.click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Expired Promo Codes'")
+            assert next_button.is_disabled(), "Next arrow should be disabled at the last category"
             previous_button.click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Community Glyphs'")
 
             # The floating top button appears only after scrolling and returns to the top.
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
