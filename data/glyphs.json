@@ -1,8 +1,36 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T04:40:26+00:00",
+  "generatedAt": "2026-12-14T04:44:00+00:00",
   "lastCheckedAt": "2026-12-14",
   "records": [
+    {
+      "code": "100",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "150",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
     {
       "code": "1999-QUINCY",
       "category": "temporary",
@@ -32,6 +60,62 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "20",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "25",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "30",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "40",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "4MORI4N",
       "category": "creator",
       "status": "unknown",
@@ -50,6 +134,34 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "50",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "60",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "6ixGatsu",
       "category": "creator",
       "status": "unknown",
@@ -65,6 +177,48 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "70",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "75",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "90",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -894,6 +1048,20 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "communities",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "ConclaveDiscord",
       "category": "community",
       "status": "unknown",
@@ -1382,6 +1550,20 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "each.",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "EdRick",
       "category": "creator",
       "status": "unknown",
@@ -1723,6 +1905,20 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "for",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -3324,6 +3520,20 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Ph_glyph",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "PherpLancer",
       "category": "creator",
       "status": "unknown",
@@ -4493,6 +4703,20 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "The",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
       "lastVerifiedAt": "2026-12-14"
     },
     {
