@@ -123,6 +123,7 @@
       padding: 12px;
       margin-bottom: 20px;
       display: grid;
+      direction: ltr;
       grid-template-columns: minmax(0, 1fr) auto auto;
       grid-template-areas: "search language category";
       gap: 8px;
@@ -132,6 +133,7 @@
 
     .search-wrapper {
       position: relative;
+      direction: inherit;
       grid-area: search;
       min-width: 0;
       width: 100%;
@@ -174,6 +176,7 @@
 
     .lang-wrapper {
       grid-area: language;
+      direction: inherit;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -471,6 +474,7 @@
 
     .category-stepper {
       grid-area: category;
+      direction: ltr;
       position: static;
       z-index: auto;
       display: flex;
@@ -482,6 +486,11 @@
       gap: 6px;
       min-width: 0;
       max-width: 100%;
+    }
+
+    html[dir="rtl"] .search-wrapper,
+    html[dir="rtl"] .lang-wrapper {
+      direction: rtl;
     }
 
     .category-stepper[hidden] { display: none; }
