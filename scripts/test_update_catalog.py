@@ -471,12 +471,12 @@ class UpdaterFixtureTests(unittest.TestCase):
         updated = {item["code"].casefold(): item for item in catalog["records"]}
 
         for code in ("SPECIALEFFECT", "Golden", "CARRYTHEFIRE"):
-            self.assertEqual(updated[code.casefold()]["category"], "unclassified")
+            self.assertEqual(updated[code.casefold()]["category"], "permanent")
             self.assertEqual(updated[code.casefold()]["status"], "active")
         self.assertIsNone(updated["carrythefire"]["expiresAt"])
         self.assertNotIn("CARRYTHEFIRE", {
             item["code"] for item in catalog["records"] if item["category"] == "community"
-        }, "A global Promo Codes entry must remain unclassified even if it appears under Community Glyphs")
+        }, "A global Promo Codes entry must remain permanent even if it appears under Community Glyphs")
         self.assertNotIn("parvos", updated)
         self.assertEqual(updated["freshcommunitycode"]["category"], "community")
         self.assertEqual(
