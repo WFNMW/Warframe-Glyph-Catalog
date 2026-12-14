@@ -559,6 +559,42 @@ class UpdaterFixtureTests(unittest.TestCase):
         self.assertEqual(by_code["QTCC10kBundle"]["category"], "temporary")
         self.assertEqual(by_code["QTCC10kBundle"]["catalogType"], "items")
 
+    def test_item_refresh_preserves_rewards_confirmed_by_another_source(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        official_scene = "Kullervo's Hold Captura Scene"
+        record = {
+            "code": "KULLERVO-PRIME",
+            "catalogType": "items",
+            "category": "temporary",
+            "status": "active",
+            "expiresAt": "2026-12-31",
+            "type": "Display; Captura Scene",
+            "context": "Kullervo Prime",
+            "rewards": [official_scene],
+            "sources": [{
+                "name": "Warframe — Tau Events",
+                "url": "https://www.warframe.com/en/tau/events",
+            }],
+        }
+        records = [record]
+        by_code = {record["code"].casefold(): record}
+        page = update_catalog.parse_wiki_document(_item_promo_page(
+            active=(("KULLERVO-PRIME", "Display", "Kullervo Prime",
+                     "2026-12-09 to 2026-12-31", "Brothers In Arms Prime Display by Kirdy"),)
+        ))
+
+        update_catalog.update_item_records(page, records, by_code, today)
+
+        self.assertEqual(
+            by_code["kullervo-prime"]["rewards"],
+            ["Kullervo's Hold Captura Scene", "Brothers In Arms Prime Display by Kirdy"],
+        )
+        self.assertEqual(
+            by_code["kullervo-prime"]["sources"][0]["url"],
+            "https://www.warframe.com/en/tau/events",
+        )
+        self.assertEqual(len(by_code["kullervo-prime"]["sources"]), 2)
+
     def test_item_reward_extractor_keeps_pure_glyph_codes_in_glyph_category(self) -> None:
         self.assertFalse(update_catalog.is_item_reward_row("Glyph", "Special Effect Glyph"))
         self.assertFalse(update_catalog.is_item_reward_row("Glyph", "Golden Parvos Glyph"))
