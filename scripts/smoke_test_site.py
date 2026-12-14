@@ -174,6 +174,8 @@ def main() -> None:
                 ) from error
             assert page.locator("#stats").inner_text().strip(), "Catalog count is blank"
             assert "unavailable" not in page.locator("#stats").inner_text().lower()
+            assert page.locator("#search").get_attribute("aria-label") == page.locator("#search").get_attribute("placeholder"), "Search field must have a descriptive accessible name"
+            assert page.locator("#clearSearch").get_attribute("aria-label") == page.locator("#clearSearch").get_attribute("title"), "Clear-search button must have a descriptive accessible name"
             assert page.locator("#stats").locator("xpath=..").get_attribute("class") == "header-meta"
             assert page.locator("#lastUpdated").locator("xpath=..").get_attribute("class") == "header-meta"
             assert page.locator("#categoryStepper").locator("xpath=..").get_attribute("class") == "controls-bar"
@@ -185,7 +187,12 @@ def main() -> None:
             assert page.locator("#glyphSizeControl").get_attribute("aria-label") == GLYPH_SIZE_LABELS["en"]["group"]
 
             # A rejected clipboard API plus a failed legacy fallback must never show success.
-            first_copy = page.locator(".card .copy-btn").first
+            first_card = page.locator(".card").first
+            first_code = first_card.get_attribute("data-code")
+            first_copy = first_card.locator(".copy-btn")
+            first_redeem = first_card.locator(".redeem-btn")
+            assert first_copy.get_attribute("aria-label") == f"Copy: {first_code}", "Copy button must identify its glyph code"
+            assert first_redeem.get_attribute("aria-label") == f"Redeem: {first_code}", "Redeem link must identify its glyph code"
             page.evaluate("""() => {
               Object.defineProperty(navigator, "clipboard", {
                 configurable: true,
@@ -198,6 +205,7 @@ def main() -> None:
                 "() => document.querySelector('.card .copy-btn').classList.contains('copy-failed')"
             )
             assert first_copy.inner_text().strip() == "Copy"
+            assert first_copy.get_attribute("aria-label") == f"Copy: {first_code}"
             assert not first_copy.evaluate("(el) => el.classList.contains('copied')")
             page.evaluate("""() => {
               Object.defineProperty(navigator, "clipboard", {
@@ -215,6 +223,19 @@ def main() -> None:
                 page.wait_for_timeout(50)
                 actual_copy = page.locator(".card .copy-btn").first.inner_text().strip()
                 actual_redeem = page.locator(".card .redeem-btn").first.inner_text().strip()
+                actual_code = page.locator(".card").first.get_attribute("data-code")
+                assert page.locator("#search").get_attribute("aria-label") == page.locator("#search").get_attribute("placeholder"), (
+                    f"{language}: search accessible name did not follow the selected language"
+                )
+                assert page.locator("#clearSearch").get_attribute("aria-label") == page.locator("#clearSearch").get_attribute("title"), (
+                    f"{language}: clear-search accessible name did not follow the selected language"
+                )
+                assert page.locator(".card .copy-btn").first.get_attribute("aria-label") == f"{copy_label}: {actual_code}", (
+                    f"{language}: Copy accessible name did not include its code"
+                )
+                assert page.locator(".card .redeem-btn").first.get_attribute("aria-label") == f"{REDEEM_LABELS[language]}: {actual_code}", (
+                    f"{language}: Redeem accessible name did not include its code"
+                )
                 assert actual_copy == copy_label, (
                     f"{language}: copy label mismatch: {actual_copy!r}"
                 )
