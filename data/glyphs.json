@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T04:23:38+00:00",
+  "generatedAt": "2026-12-14T04:32:45+00:00",
   "lastCheckedAt": "2026-12-14",
   "records": [
     {
@@ -1379,6 +1379,20 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "edit",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -2770,6 +2784,20 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Market",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "MCGamerCZ",
       "category": "creator",
       "status": "unknown",
@@ -3353,6 +3381,20 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "Platinum",
+      "category": "community",
+      "status": "unknown",
+      "expiresAt": null,
+      "sources": [
+        {
+          "name": "Warframe Wiki — Glyph / Community Glyphs",
+          "url": "https://wiki.warframe.com/w/Glyph"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
       "lastVerifiedAt": "2026-12-14"
     },
     {
