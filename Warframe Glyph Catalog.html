@@ -456,84 +456,70 @@
     }
 
 
-    .category-nav {
+    .category-stepper {
+      position: fixed;
+      right: 24px;
+      bottom: 96px;
+      z-index: 49;
       display: flex;
-      flex: 1 0 100%;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
-      width: 100%;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      gap: 5px;
+      max-width: calc(100vw - 28px);
     }
 
-    .category-nav[hidden] {
-      display: none;
-    }
+    .category-stepper[hidden] { display: none; }
 
-    .category-nav-label {
-      flex: 0 0 auto;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .category-nav-buttons {
-      display: flex;
-      flex: 1 1 auto;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .category-nav-button {
-      max-width: 100%;
-      min-width: 0;
-      padding: 7px 10px;
+    .category-stepper-current {
+      max-width: 160px;
+      padding: 5px 8px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: var(--surface);
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-      cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-    }
-
-    .category-nav-button:hover,
-    .category-nav-button.is-active {
+      background: rgba(19, 24, 34, 0.96);
       color: var(--text);
-      border-color: var(--accent);
-      background: rgba(0, 212, 255, 0.1);
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.32);
     }
 
-    .category-nav-button:focus-visible,
-    .category-nav-select:focus-visible,
+    .category-stepper-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(0, 212, 255, 0.5);
+      border-radius: 50%;
+      background: rgba(19, 24, 34, 0.96);
+      color: var(--accent);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      font: inherit;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s, border-color 0.2s;
+    }
+
+    .category-stepper-button:hover:not(:disabled) {
+      background: rgba(0, 212, 255, 0.14);
+    }
+
+    .category-stepper-button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .category-stepper-button:focus-visible,
     .back-to-top:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-    }
-
-    .category-nav-select {
-      display: none;
-      flex: 1 1 auto;
-      min-width: 0;
-      max-width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.88rem;
-    }
-
-    .category-heading {
-      scroll-margin-top: 190px;
     }
 
     .back-to-top {
@@ -574,23 +560,23 @@
     }
 
     @media (max-width: 640px) {
-      .category-nav {
-        padding-top: 8px;
+      .category-stepper {
+        right: 14px;
+        bottom: 72px;
+        gap: 4px;
       }
 
-      .category-nav-label,
-      .category-nav-buttons {
-        display: none;
+      .category-stepper-current {
+        max-width: 132px;
+        font-size: 0.65rem;
       }
 
-      .category-nav-select {
-        display: block;
-        width: 100%;
+      .category-stepper-button {
+        width: 36px;
+        height: 36px;
       }
 
-      .category-heading {
-        scroll-margin-top: 215px;
-      }
+      .category-heading { scroll-margin-top: 215px; }
 
       .back-to-top {
         right: 14px;
@@ -602,7 +588,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .back-to-top,
-      .category-nav-button {
+      .category-stepper-button {
         transition: none;
       }
     }
@@ -646,11 +632,7 @@
       </div>
       <span class="stats" id="stats">264 glyphs</span>
       <span class="last-updated" id="lastUpdated" aria-live="polite"></span>
-      <nav class="category-nav" id="categoryNav" aria-label="Categories" hidden>
-        <span class="category-nav-label" id="categoryNavLabel">Categories</span>
-        <div class="category-nav-buttons" id="categoryNavButtons"></div>
-        <select class="category-nav-select" id="categoryNavSelect" aria-label="Categories"></select>
-      </nav>
+
     </div>
 
     <main class="grid" id="list"><div class="empty-state" id="loadingState" role="status" aria-live="polite">Loading Warframe Glyph Catalog…</div></main>
@@ -661,6 +643,12 @@
         Images are loaded directly from the official Warframe Wiki (requires an internet connection). Newly added glyphs will appear in-game under <strong>Profile → Glyphs</strong> after redeeming.
       </p>
     </footer>
+  </div>
+
+  <div class="category-stepper" id="categoryStepper" role="group" aria-label="Category navigation" hidden>
+    <button type="button" class="category-stepper-button" id="previousCategory" aria-label="Previous category" title="Previous category" disabled>↑</button>
+    <span class="category-stepper-current" id="currentCategory" aria-live="polite"></span>
+    <button type="button" class="category-stepper-button" id="nextCategory" aria-label="Next category" title="Next category">↓</button>
   </div>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
@@ -906,16 +894,16 @@
     };
 
     const NAV_UI_LABELS = {
-      en: { categories: "Categories", backToTop: "Back to top" },
-      zh: { categories: "分类", backToTop: "返回顶部" },
-      hi: { categories: "श्रेणियाँ", backToTop: "ऊपर जाएँ" },
-      es: { categories: "Categorías", backToTop: "Volver arriba" },
-      fr: { categories: "Catégories", backToTop: "Retour en haut" },
-      ar: { categories: "الفئات", backToTop: "العودة إلى الأعلى" },
-      bn: { categories: "বিভাগ", backToTop: "উপরে ফিরে যান" },
-      pt: { categories: "Categorias", backToTop: "Voltar ao topo" },
-      ru: { categories: "Категории", backToTop: "Наверх" },
-      ja: { categories: "カテゴリー", backToTop: "トップへ戻る" }
+      en: { categoryNavigation: "Category navigation", previousCategory: "Previous category", nextCategory: "Next category", backToTop: "Back to top" },
+      zh: { categoryNavigation: "分类导航", previousCategory: "上一个分类", nextCategory: "下一个分类", backToTop: "返回顶部" },
+      hi: { categoryNavigation: "श्रेणी नेविगेशन", previousCategory: "पिछली श्रेणी", nextCategory: "अगली श्रेणी", backToTop: "ऊपर जाएँ" },
+      es: { categoryNavigation: "Navegación por categorías", previousCategory: "Categoría anterior", nextCategory: "Categoría siguiente", backToTop: "Volver arriba" },
+      fr: { categoryNavigation: "Navigation par catégories", previousCategory: "Catégorie précédente", nextCategory: "Catégorie suivante", backToTop: "Retour en haut" },
+      ar: { categoryNavigation: "التنقل بين الفئات", previousCategory: "الفئة السابقة", nextCategory: "الفئة التالية", backToTop: "العودة إلى الأعلى" },
+      bn: { categoryNavigation: "বিভাগ নেভিগেশন", previousCategory: "আগের বিভাগ", nextCategory: "পরের বিভাগ", backToTop: "উপরে ফিরে যান" },
+      pt: { categoryNavigation: "Navegação por categorias", previousCategory: "Categoria anterior", nextCategory: "Próxima categoria", backToTop: "Voltar ao topo" },
+      ru: { categoryNavigation: "Навигация по категориям", previousCategory: "Предыдущая категория", nextCategory: "Следующая категория", backToTop: "Наверх" },
+      ja: { categoryNavigation: "カテゴリー移動", previousCategory: "前のカテゴリー", nextCategory: "次のカテゴリー", backToTop: "トップへ戻る" }
     };
 
     const LANG_KEY = "wf_glyph_lang_v2";
@@ -1148,10 +1136,10 @@
     const statsEl = document.getElementById("stats");
     const langSelect = document.getElementById("langSelect");
     const lastUpdatedEl = document.getElementById("lastUpdated");
-    const categoryNavEl = document.getElementById("categoryNav");
-    const categoryNavLabelEl = document.getElementById("categoryNavLabel");
-    const categoryNavButtonsEl = document.getElementById("categoryNavButtons");
-    const categoryNavSelectEl = document.getElementById("categoryNavSelect");
+    const categoryStepperEl = document.getElementById("categoryStepper");
+    const previousCategoryEl = document.getElementById("previousCategory");
+    const nextCategoryEl = document.getElementById("nextCategory");
+    const currentCategoryEl = document.getElementById("currentCategory");
     const backToTopEl = document.getElementById("backToTop");
 
     function loadCardImage(card) {
@@ -1194,11 +1182,17 @@
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
       const navLabels = NAV_UI_LABELS[currentLang] || NAV_UI_LABELS.en;
-      categoryNavLabelEl.textContent = navLabels.categories;
-      categoryNavEl.setAttribute("aria-label", navLabels.categories);
-      categoryNavSelectEl.setAttribute("aria-label", navLabels.categories);
+      categoryStepperEl.setAttribute("aria-label", navLabels.categoryNavigation);
+      previousCategoryEl.setAttribute("aria-label", navLabels.previousCategory);
+      previousCategoryEl.title = navLabels.previousCategory;
+      nextCategoryEl.setAttribute("aria-label", navLabels.nextCategory);
+      nextCategoryEl.title = navLabels.nextCategory;
       backToTopEl.setAttribute("aria-label", navLabels.backToTop);
       backToTopEl.title = navLabels.backToTop;
+      if (visibleCategoryHeadings.length) {
+        currentCategoryEl.textContent = visibleCategoryHeadings[activeCategoryIndex].label;
+        currentCategoryEl.title = visibleCategoryHeadings[activeCategoryIndex].label;
+      }
       updateLastChecked();
     }
 
@@ -1207,25 +1201,24 @@
       lastUpdatedEl.textContent = `${labels.lastChecked}: ${catalogLastCheckedAt || labels.notChecked}`;
     }
 
-    let categoryNavScrollHandler = null;
+    let visibleCategoryHeadings = [];
+    let activeCategoryIndex = 0;
+    let categoryStepScrollHandler = null;
 
-    function setActiveCategory(targetId) {
-      categoryNavButtonsEl.querySelectorAll(".category-nav-button").forEach(button => {
-        const active = button.dataset.targetId === targetId;
-        button.classList.toggle("is-active", active);
-        if (active) {
-          button.setAttribute("aria-current", "location");
-        } else {
-          button.removeAttribute("aria-current");
-        }
-      });
-      if (categoryNavSelectEl.value !== targetId) {
-        categoryNavSelectEl.value = targetId;
-      }
+    function setActiveCategory(index) {
+      if (!visibleCategoryHeadings.length) return;
+      activeCategoryIndex = Math.max(0, Math.min(index, visibleCategoryHeadings.length - 1));
+      const category = visibleCategoryHeadings[activeCategoryIndex];
+      currentCategoryEl.textContent = category.label;
+      currentCategoryEl.title = category.label;
+      previousCategoryEl.disabled = activeCategoryIndex === 0;
+      nextCategoryEl.disabled = activeCategoryIndex >= visibleCategoryHeadings.length - 1;
     }
 
-    function scrollToCategory(targetId) {
-      const heading = document.getElementById(targetId);
+    function scrollToCategory(index) {
+      const category = visibleCategoryHeadings[index];
+      if (!category) return;
+      const heading = document.getElementById(category.id);
       if (!heading) return;
       const reduceMotion = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1233,47 +1226,41 @@
         behavior: reduceMotion ? "auto" : "smooth",
         block: "start"
       });
-      setActiveCategory(targetId);
+      setActiveCategory(index);
     }
 
-    function renderCategoryNav(categories) {
-      categoryNavButtonsEl.innerHTML = "";
-      categoryNavSelectEl.innerHTML = "";
-      categoryNavEl.hidden = categories.length === 0;
-      if (categoryNavScrollHandler) {
-        window.removeEventListener("scroll", categoryNavScrollHandler);
-        categoryNavScrollHandler = null;
+    function navigateCategory(direction) {
+      const nextIndex = activeCategoryIndex + direction;
+      if (nextIndex < 0 || nextIndex >= visibleCategoryHeadings.length) return;
+      scrollToCategory(nextIndex);
+    }
+
+    function renderCategoryStepper(categories) {
+      visibleCategoryHeadings = categories;
+      activeCategoryIndex = 0;
+      categoryStepperEl.hidden = categories.length < 2;
+      if (categoryStepScrollHandler) {
+        window.removeEventListener("scroll", categoryStepScrollHandler);
+        categoryStepScrollHandler = null;
       }
-      if (!categories.length) return;
+      if (categories.length < 2) return;
 
-      categories.forEach(category => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "category-nav-button";
-        button.dataset.targetId = category.id;
-        button.textContent = category.label;
-        button.addEventListener("click", () => scrollToCategory(category.id));
-        categoryNavButtonsEl.appendChild(button);
-
-        const option = document.createElement("option");
-        option.value = category.id;
-        option.textContent = category.label;
-        categoryNavSelectEl.appendChild(option);
-      });
-
-      setActiveCategory(categories[0].id);
-      categoryNavScrollHandler = () => {
+      setActiveCategory(0);
+      categoryStepScrollHandler = () => {
         const headings = listEl.querySelectorAll(".category-heading");
         if (!headings.length) return;
-        let current = headings[0];
-        headings.forEach(heading => {
-          if (heading.getBoundingClientRect().top <= 250) current = heading;
+        let currentIndex = 0;
+        headings.forEach((heading, index) => {
+          if (heading.getBoundingClientRect().top <= 250) currentIndex = index;
         });
-        setActiveCategory(current.id);
+        setActiveCategory(currentIndex);
       };
-      window.addEventListener("scroll", categoryNavScrollHandler, { passive: true });
-      categoryNavScrollHandler();
+      window.addEventListener("scroll", categoryStepScrollHandler, { passive: true });
+      categoryStepScrollHandler();
     }
+
+    previousCategoryEl.addEventListener("click", () => navigateCategory(-1));
+    nextCategoryEl.addEventListener("click", () => navigateCategory(1));
 
     function updateBackToTopVisibility() {
       const visible = window.scrollY > 360;
@@ -1304,7 +1291,7 @@
         : dict.filteredGlyphs(filtered.length, GLYPH_RECORDS.length);
 
       if (filtered.length === 0) {
-        renderCategoryNav([]);
+        renderCategoryStepper([]);
         listEl.innerHTML = `
           <div class="empty-state">
             ${dict.empty(filter)}
@@ -1396,7 +1383,7 @@
 
       listEl.innerHTML = "";
       listEl.appendChild(fragment);
-      renderCategoryNav(visibleCategories);
+      renderCategoryStepper(visibleCategories);
     }
 
     function escapeHtml(str) {
@@ -1455,10 +1442,6 @@
       searchEl.value = "";
       render("");
       searchEl.focus();
-    });
-
-    categoryNavSelectEl.addEventListener("change", () => {
-      scrollToCategory(categoryNavSelectEl.value);
     });
 
     applyStaticTranslations();
