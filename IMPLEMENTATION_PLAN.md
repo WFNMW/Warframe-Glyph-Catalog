@@ -41,6 +41,18 @@
 - [x] Manter essa posição consistente também nos idiomas com direção de texto RTL.
 - [x] Manter as duas páginas HTML idênticas.
 
+## Etapa atual — Tamanho dos glifos
+
+- [x] Adicionar seletor flutuante pequeno / médio / grande acima do botão de voltar ao topo.
+- [x] Fazer o tamanho ajustar a arte dos glifos, a densidade de cartões e os espaçamentos do catálogo.
+- [x] Manter o modo médio como padrão para preservar a aparência existente.
+- [x] Salvar a preferência localmente para que o tamanho escolhido continue após recarregar.
+- [x] Manter imagens oficiais proporcionais, sem cortes ou esticamento.
+- [x] Adaptar os três tamanhos a celulares de 375px e 320px sem rolagem horizontal.
+- [x] Traduzir os rótulos acessíveis para os dez idiomas.
+- [x] Testar posição do seletor, persistência, imagens e responsividade em Chromium.
+- [x] Manter as duas páginas HTML idênticas.
+
 ## Regras para próximas alterações
 
 1. Preservar o funcionamento do catálogo, cache de imagens e resgate oficial.
