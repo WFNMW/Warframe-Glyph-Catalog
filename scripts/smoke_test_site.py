@@ -341,7 +341,28 @@ def main() -> None:
                     )
 
             assert page.locator("#list article.card").count() == EXPECTED_COUNT
-            
+
+            # Active cards retain Copy, Redeem and Wiki, with category-specific Wiki destinations.
+            active_action_cases = {
+                "Pride2026": "https://wiki.warframe.com/w/Promo_Codes#Active_Codes",
+                "CARRYTHEFIRE": "https://wiki.warframe.com/w/Promo_Codes#Active_Codes",
+                "4MORI4N": "https://wiki.warframe.com/w/Glyph#Creator_Glyphs",
+                "BrazilCommunityDiscord": "https://wiki.warframe.com/w/Glyph#Community_Glyphs",
+            }
+            for code, wiki_url in active_action_cases.items():
+                card = page.locator(f"#list article[data-code='{code}']")
+                assert card.locator(".copy-btn").count() == 1, f"{code} should have Copy"
+                assert card.locator(".redeem-btn").count() == 1, f"{code} should have Redeem"
+                assert card.locator(".wiki-btn").count() == 1, f"{code} should have Wiki"
+                assert card.locator(".actions > *").count() == 3, f"{code} should have exactly three actions"
+                assert card.locator(".wiki-btn").get_attribute("href") == wiki_url, (
+                    f"{code} opened the wrong Wiki section"
+                )
+                assert card.locator(".wiki-btn").evaluate(
+                    "(wiki) => wiki.previousElementSibling?.classList.contains('redeem-btn')"
+                ), f"{code}: Wiki must appear directly below Redeem"
+
+            # Each size preset keeps the original artwork intact and the floating control
             # Each size preset keeps the original artwork intact and the floating control
             # stays directly above, aligned with, and clear of the back-to-top button.
             page.locator("#langSelect").select_option("en")
@@ -546,6 +567,8 @@ def main() -> None:
                     {"code": "ExpiresTomorrow", "category": "temporary", "status": "active", "expiresAt": tomorrow_utc},
                     {"code": "NoAnnouncedExpiry", "category": "temporary", "status": "active", "expiresAt": None},
                     {"code": "WikiMarkedExpired", "category": "temporary", "status": "expired", "expiresAt": tomorrow_utc},
+                    {"code": "ExpiredCreatorGlyph", "category": "creator", "status": "expired", "expiresAt": None},
+                    {"code": "ExpiredCommunityGlyph", "category": "community", "status": "expired", "expiresAt": None},
                 ],
             }
             # Keep the site's existing minimum-record safety check intact.
@@ -556,7 +579,7 @@ def main() -> None:
                     "status": "unknown",
                     "expiresAt": None,
                 }
-                for i in range(259)
+                for i in range(257)
             )
             expiry_page = browser.new_page(viewport={"width": 1440, "height": 1000})
             expiry_page.emulate_media(reduced_motion="reduce")
@@ -610,6 +633,24 @@ def main() -> None:
             assert rendered_category("WikiMarkedExpired") == "category-expired", (
                 "A Wiki-confirmed expired record was moved back to the active category"
             )
+
+            # Expired promo codes and explicitly expired glyph records expose Wiki only.
+            expired_wiki_cases = {
+                "StaleActiveExpiry": "https://wiki.warframe.com/w/Promo_Codes#Inactive_Codes",
+                "WikiMarkedExpired": "https://wiki.warframe.com/w/Promo_Codes#Inactive_Codes",
+                "ExpiredCreatorGlyph": "https://wiki.warframe.com/w/Glyph#Creator_Glyphs",
+                "ExpiredCommunityGlyph": "https://wiki.warframe.com/w/Glyph#Community_Glyphs",
+            }
+            for code, wiki_url in expired_wiki_cases.items():
+                card = expiry_page.locator(f"#list article[data-code='{code}']")
+                assert card.locator(".copy-btn").count() == 0, f"{code} must not have Copy"
+                assert card.locator(".redeem-btn").count() == 0, f"{code} must not have Redeem"
+                assert card.locator(".wiki-btn").count() == 1, f"{code} must retain Wiki"
+                assert card.locator(".actions > *").count() == 1, f"{code} must expose Wiki as its only action"
+                assert card.locator(".wiki-btn").get_attribute("href") == wiki_url, (
+                    f"{code} opened the wrong Wiki destination"
+                )
+
             for code in ("ExpiresToday", "ExpiresTomorrow", "NoAnnouncedExpiry"):
                 assert rendered_category(code) == "category-temporary", (
                     f"{code} should remain active in the UTC expiry boundary test"
@@ -617,6 +658,13 @@ def main() -> None:
             assert expiry_page.locator(
                 "#list article[data-code='ExpiresToday'] .status-pill"
             ).get_attribute("class").endswith("status-active")
+            active_fixture_card = expiry_page.locator("#list article[data-code='ExpiresToday']")
+            assert active_fixture_card.locator(".copy-btn").count() == 1
+            assert active_fixture_card.locator(".redeem-btn").count() == 1
+            assert active_fixture_card.locator(".wiki-btn").count() == 1
+            assert active_fixture_card.locator(".wiki-btn").get_attribute("href") == (
+                "https://wiki.warframe.com/w/Promo_Codes#Active_Codes"
+            )
             expiry_page.close()
 
             browser.close()
