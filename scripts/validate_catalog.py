@@ -12,7 +12,19 @@ history = json.loads((ROOT / "data/history.json").read_text(encoding="utf-8"))
 
 # Exercise the Wiki parser with a small fixture before relying on live source extraction.
 sys.path.insert(0, str(ROOT / "scripts"))
-from update_catalog import CODE_RE, ALLOWED_SOURCE_HOSTS, extract_expiry_date, is_active_codes_section, is_time_limited_active_code, parse_wiki_page
+from update_catalog import (
+    CODE_RE,
+    ALLOWED_SOURCE_HOSTS,
+    code_from_cell,
+    code_from_link,
+    extract_expiry_date,
+    is_active_codes_section,
+    is_time_limited_active_code,
+    parse_wiki_document,
+    parse_wiki_page,
+    parse_iso_dates,
+    validate_promo_structure,
+)
 
 fixture = """
 <h2>Creator Glyphs</h2>
@@ -21,6 +33,27 @@ fixture = """
 fixture_rows, fixture_links = parse_wiki_page(fixture)
 assert not fixture_rows, "The creator-list fixture should not need table rows"
 assert any("code=FixtureCreator" in link for link in fixture_links), "Creator-list links were not extracted"
+assert code_from_link("https://www.warframe.com/promocode?code=FixtureCreator") == "FixtureCreator"
+assert code_from_link("https://evil.example/x?code=FakeCode") is None
+assert code_from_link("https://www.warframe.com/other?code=FakeCode") is None
+assert code_from_link("http://www.warframe.com/promocode?code=FakeCode") is None
+assert code_from_cell({"text": "TBD", "links": []}) is None
+assert code_from_cell({"text": "FakeCode", "links": ["https://evil.example/x?code=FakeCode"]}, allow_plain_text=True) is None
+
+promo_fixture = """
+<h2>Active Codes</h2>
+<table><thead><tr><th>Code</th><th>Type</th><th>Context</th><th>Dates Active</th></tr></thead><tbody></tbody></table>
+<h2>Inactive Codes</h2>
+<table><thead><tr><th>Code</th><th>Type</th><th>Context</th><th>Dates Active</th></tr></thead><tbody></tbody></table>
+"""
+validate_promo_structure(parse_wiki_document(promo_fixture))
+try:
+    parse_iso_dates("2026-13-01")
+except ValueError:
+    pass
+else:
+    raise AssertionError("Impossible Wiki dates must be rejected at row level")
+
 assert extract_expiry_date([{}, {}, {}, {"text": "2025-12-25"}]) is None, "A single active date must not be treated as an expiry"
 assert extract_expiry_date([{}, {}, {}, {"text": "2024-12-18"}], inactive=True) is None, "A single inactive-table date may be a start date, not an expiry"
 assert extract_expiry_date([{}, {}, {}, {"text": "2026-07-01 to 2027-05-31"}]) == "2027-05-31"

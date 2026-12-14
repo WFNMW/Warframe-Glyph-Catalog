@@ -121,3 +121,17 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Adicionar testes estáticos do contrato do workflow: dependência, condição de fallback, permissões e separação entre coleta e publicação.
 - [ ] Simular uma falha da coleta no GitHub Actions e confirmar que o job de publicação ainda publica o último catálogo válido.
 - [ ] Confirmar o resultado completo da publicação pós-merge.
+
+
+## Etapa 3 — coleta estrita e validação estrutural
+
+- [x] Aceitar códigos vindos de links somente em URLs HTTPS de `warframe.com/promocode` ou `www.warframe.com/promocode`, com um único parâmetro `code`.
+- [x] Não aceitar hosts externos, HTTP, caminhos diferentes, parâmetros duplicados ou células com links não confiáveis.
+- [x] Ler texto simples somente da coluna `Code` de tabelas cuja estrutura foi reconhecida; rejeitar rótulos comuns como `Code`, `Creator`, `Active` e `TBD`.
+- [x] Exigir as seções `Active Codes` e `Inactive Codes` e cabeçalhos de tabela com `Code`, `Type` e `Dates Active`.
+- [x] Deixar de exigir que exista pelo menos um código temporário ativo; um catálogo sem temporários é um estado válido.
+- [x] Comparar a quantidade extraída de Creator Glyphs com registros conhecidos: exigir pelo menos 80% do conjunto anterior e interromper quando houver adição excepcional acima de 25% (com mínimo de tolerância de 25), para revisão.
+- [x] Ignorar somente a linha com data ISO impossível, emitir aviso e preservar o restante da atualização.
+- [x] Expandir os testes offline e o validador com HTML estruturado, links oficiais, URLs externas, texto solto, seções/tabelas ausentes, lista truncada e datas inválidas.
+- [ ] Executar os testes e validar a extração ao vivo da Wiki no GitHub Actions antes do merge.
+- [ ] Confirmar que a extração real da Wiki mantém a cobertura mínima e não detecta adições suspeitas.
