@@ -14,11 +14,11 @@
 ## Etapa atual — Navegação
 
 - [x] Adicionar botão flutuante para voltar ao topo, exibido somente após rolagem.
-- [x] Adicionar navegação rápida para as categorias presentes no resultado atual da pesquisa.
-- [x] Destacar a categoria que está em exibição.
-- [x] Usar seletor compacto de categorias em telas móveis.
+- [x] Adicionar controles flutuantes com setas para subir à categoria anterior e descer à próxima.
+- [x] Mostrar a categoria atual entre as setas e desativar os controles nos limites da lista.
+- [x] Ocultar os controles quando a pesquisa deixar apenas uma categoria.
 - [x] Traduzir os novos controles para os dez idiomas.
-- [x] Testar a navegação, o botão de retorno, pesquisa e responsividade em Chromium.
+- [x] Testar a navegação por setas, o botão de retorno, pesquisa e responsividade em Chromium.
 - [x] Manter as duas páginas HTML idênticas.
 
 ## Regras para próximas alterações

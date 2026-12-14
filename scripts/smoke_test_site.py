@@ -27,17 +27,29 @@ COPY_LABELS = {
     "ja": "コピー",
 }
 
-NAV_CATEGORY_LABELS = {
-    "en": "Categories",
-    "zh": "分类",
-    "hi": "श्रेणियाँ",
-    "es": "Categorías",
-    "fr": "Catégories",
-    "ar": "الفئات",
-    "bn": "বিভাগ",
-    "pt": "Categorias",
-    "ru": "Категории",
-    "ja": "カテゴリー",
+PREVIOUS_CATEGORY_LABELS = {
+    "en": "Previous category",
+    "zh": "上一个分类",
+    "hi": "पिछली श्रेणी",
+    "es": "Categoría anterior",
+    "fr": "Catégorie précédente",
+    "ar": "الفئة السابقة",
+    "bn": "আগের বিভাগ",
+    "pt": "Categoria anterior",
+    "ru": "Предыдущая категория",
+    "ja": "前のカテゴリー",
+}
+NEXT_CATEGORY_LABELS = {
+    "en": "Next category",
+    "zh": "下一个分类",
+    "hi": "अगली श्रेणी",
+    "es": "Categoría siguiente",
+    "fr": "Catégorie suivante",
+    "ar": "الفئة التالية",
+    "bn": "পরের বিভাগ",
+    "pt": "Próxima categoria",
+    "ru": "Следующая категория",
+    "ja": "次のカテゴリー",
 }
 BACK_TO_TOP_LABELS = {
     "en": "Back to top",
@@ -85,6 +97,7 @@ def main() -> None:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            page.emulate_media(reduced_motion="reduce")
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
             page.on("requestfailed", lambda request: failed_requests.append(
@@ -162,8 +175,8 @@ def main() -> None:
                 assert actual_redeem == REDEEM_LABELS[language], (
                     f"{language}: redeem label mismatch: {actual_redeem!r}"
                 )
-                assert page.locator("#categoryNavLabel").text_content().strip() == NAV_CATEGORY_LABELS[language]
-                assert page.locator("#categoryNav").get_attribute("aria-label") == NAV_CATEGORY_LABELS[language]
+                assert page.locator("#previousCategory").get_attribute("aria-label") == PREVIOUS_CATEGORY_LABELS[language]
+                assert page.locator("#nextCategory").get_attribute("aria-label") == NEXT_CATEGORY_LABELS[language]
                 assert page.locator("#backToTop").get_attribute("aria-label") == BACK_TO_TOP_LABELS[language]
 
                 for width in (1440, 375, 320):
@@ -172,7 +185,7 @@ def main() -> None:
                     metrics = page.evaluate("""() => {
                       const viewport = window.innerWidth;
                       const overflow = [...document.querySelectorAll(
-                        '.official-link, .info-pill, .controls-bar, .category-nav, .category-nav-button, .category-nav-select, .card, .btn, .back-to-top'
+                        '.official-link, .info-pill, .controls-bar, .category-stepper, .category-stepper-button, .category-stepper-current, .card, .btn, .back-to-top'
                       )].filter(element => {
                         const rect = element.getBoundingClientRect();
                         return rect.left < -1 || rect.right > viewport + 1;
@@ -202,15 +215,28 @@ def main() -> None:
             # Reset the viewport after the translation/responsive matrix.
             page.set_viewport_size({"width": 1440, "height": 1000})
 
-            # Desktop category shortcuts scroll to the matching section.
-            assert page.locator("#categoryNavButtons .category-nav-button").count() >= 3
-            creator_button = page.locator('#categoryNavButtons .category-nav-button[data-target-id="category-creator"]')
-            assert creator_button.count() == 1, "Creator category shortcut is missing"
-            creator_button.click()
-            page.wait_for_function(
-                "document.querySelector('#category-creator') && document.querySelector('#category-creator').getBoundingClientRect().top <= 240"
-            )
-            assert creator_button.get_attribute("aria-current") == "location"
+            # Return to English for deterministic category-heading assertions.
+            page.locator("#langSelect").select_option("en")
+
+            # Category arrows move one section at a time and update the active label.
+            stepper = page.locator("#categoryStepper")
+            previous_button = page.locator("#previousCategory")
+            next_button = page.locator("#nextCategory")
+            current_category = page.locator("#currentCategory")
+            assert stepper.is_visible(), "Category stepper is not visible when multiple sections exist"
+            assert current_category.inner_text().strip() == "Temporary Promo Codes"
+            assert previous_button.is_disabled(), "Previous arrow should be disabled at the first category"
+            assert not next_button.is_disabled(), "Next arrow should be enabled at the first category"
+            next_button.click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
+            assert not previous_button.is_disabled()
+            next_button.click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Community Glyphs'")
+            next_button.click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Expired Promo Codes'")
+            assert next_button.is_disabled(), "Next arrow should be disabled at the last category"
+            previous_button.click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Community Glyphs'")
 
             # The floating top button appears only after scrolling and returns to the top.
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -218,31 +244,30 @@ def main() -> None:
             assert page.locator("#backToTop").is_visible()
             page.locator("#backToTop").click()
             page.wait_for_function("window.scrollY < 10")
+            page.wait_for_function("getComputedStyle(document.querySelector('#backToTop')).visibility === 'hidden'")
             assert not page.locator("#backToTop").is_visible()
 
-            # Verify the search field still filters after changing languages.
+            # A search result in one category hides the category arrows.
             page.locator("#search").fill("Pride2026")
             assert page.locator("#list article.card").count() == 1, (
                 "Search did not filter the catalog"
             )
-            assert page.locator("#categoryNavButtons .category-nav-button").count() == 1
+            assert page.locator("#categoryStepper").is_hidden()
 
-            # Mobile uses a compact category selector instead of a row of buttons.
+            # Mobile keeps the same compact up/down category controls.
             page.set_viewport_size({"width": 375, "height": 900})
             page.locator("#search").fill("")
-            mobile_select = page.locator("#categoryNavSelect")
-            assert mobile_select.is_visible(), "Mobile category selector is not visible"
-            assert not page.locator("#categoryNavButtons").is_visible()
-            mobile_select.select_option("category-community")
-            page.wait_for_function(
-                "document.querySelector('#category-community') && document.querySelector('#category-community').getBoundingClientRect().top <= 260"
-            )
-            assert mobile_select.input_value() == "category-community"
+            assert page.locator("#categoryStepper").is_visible()
+            assert page.locator("#previousCategory").is_disabled()
+            page.locator("#nextCategory").click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
+            page.locator("#previousCategory").click()
+            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Temporary Promo Codes'")
 
             browser.close()
             print(
                 f"Browser smoke test passed: {EXPECTED_COUNT} cards, 10 languages, "
-                "category navigation, back-to-top, desktop 1440px and mobile 375px/320px, search, no JS errors."
+                "up/down category arrows, back-to-top, desktop 1440px and mobile 375px/320px, search, no JS errors."
             )
     finally:
         server.shutdown()
