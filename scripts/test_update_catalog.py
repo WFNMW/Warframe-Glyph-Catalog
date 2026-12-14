@@ -281,6 +281,53 @@ class UpdaterFixtureTests(unittest.TestCase):
             page.creator_links,
         )
 
+    def test_community_code_is_extracted_from_wiki_list_label_without_redeem_url(self) -> None:
+        html = """
+        <h2>Community Glyphs</h2>
+        <h3>Community Promo Codes</h3>
+        <ul><li><a href="/w/Community_Glyphs">NewCommunityX</a></li></ul>
+        <h2>Creator Glyphs</h2>
+        <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
+        """
+        page = update_catalog.parse_wiki_document(html)
+        self.assertIn("NewCommunityX", page.community_codes)
+        self.assertNotIn("NewCommunityX", {
+            update_catalog.code_from_link(link) for link in page.community_links
+        })
+
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        promo = _promo_page(
+            active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),)
+        )
+        catalog, _ = self.run_update(_large_baseline(), promo, html)
+        item = next(row for row in catalog["records"] if row["code"] == "NewCommunityX")
+        self.assertEqual(item["category"], "community")
+        self.assertEqual(item["lastVerifiedAt"], today.isoformat())
+        self.assertIn(
+            {"name": "Warframe Wiki — Glyph / Community Glyphs", "url": update_catalog.GLYPH_URL},
+            item["sources"],
+        )
+
+    def test_known_community_fallbacks_are_reverified_when_listed(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        community_codes = tuple(update_catalog.COMMUNITY_CODE_FALLBACKS)
+        records = _large_baseline()
+        promo = _promo_page(
+            active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),)
+        )
+        glyphs = _glyph_page(creators=("FixtureCreator",), community=community_codes)
+        catalog, _ = self.run_update(records, promo, glyphs)
+        community = next(
+            item for item in catalog["records"] if item["code"] == "BrazilCommunityDiscord"
+        )
+        self.assertEqual(community["lastVerifiedAt"], today.isoformat())
+        self.assertIn(
+            {"name": "Warframe Wiki — Glyph / Community Glyphs", "url": update_catalog.GLYPH_URL},
+            community["sources"],
+        )
+
     def test_known_community_fallbacks_are_preserved(self) -> None:
         records = _large_baseline(
             _record("BrazilCommunityDiscord", category="creator"),
@@ -324,7 +371,7 @@ class UpdaterFixtureTests(unittest.TestCase):
         )
         glyphs = _glyph_page(
             creators=("SPECIALEFFECT", "Golden", "CARRYTHEFIRE", "Parvos", "FixtureCreator"),
-            community=("FreshCommunityCode",),
+            community=("FreshCommunityCode", "CARRYTHEFIRE"),
         )
         catalog, history = self.run_update(records, promo, glyphs)
         updated = {item["code"].casefold(): item for item in catalog["records"]}
@@ -333,6 +380,9 @@ class UpdaterFixtureTests(unittest.TestCase):
             self.assertEqual(updated[code.casefold()]["category"], "unclassified")
             self.assertEqual(updated[code.casefold()]["status"], "active")
         self.assertIsNone(updated["carrythefire"]["expiresAt"])
+        self.assertNotIn("CARRYTHEFIRE", {
+            item["code"] for item in catalog["records"] if item["category"] == "community"
+        }, "A global Promo Codes entry must remain unclassified even if it appears under Community Glyphs")
         self.assertNotIn("parvos", updated)
         self.assertEqual(updated["freshcommunitycode"]["category"], "community")
         self.assertEqual(
