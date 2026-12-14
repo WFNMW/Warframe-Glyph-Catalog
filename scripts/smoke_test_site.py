@@ -66,6 +66,19 @@ BACK_TO_TOP_LABELS = {
     "ja": "トップへ戻る",
 }
 
+CATALOG_CATEGORY_LABELS = {
+    "en": {"group": "Catalog categories", "glyphs": "Glyphs", "items": "Items", "switch_to_items": "Go to item codes"},
+    "zh": {"group": "目录类别", "glyphs": "浮印", "items": "道具", "switch_to_items": "前往道具代码"},
+    "hi": {"group": "कैटलॉग श्रेणियाँ", "glyphs": "ग्लिफ़", "items": "आइटम", "switch_to_items": "आइटम कोड पर जाएँ"},
+    "es": {"group": "Categorías del catálogo", "glyphs": "Glifos", "items": "Objetos", "switch_to_items": "Ir a los códigos de objetos"},
+    "fr": {"group": "Catégories du catalogue", "glyphs": "Glyphes", "items": "Objets", "switch_to_items": "Voir les codes d’objets"},
+    "ar": {"group": "فئات الكتالوج", "glyphs": "الرموز", "items": "العناصر", "switch_to_items": "الانتقال إلى أكواد العناصر"},
+    "bn": {"group": "ক্যাটালগের বিভাগ", "glyphs": "গ্লিফ", "items": "আইটেম", "switch_to_items": "আইটেম কোডে যান"},
+    "pt": {"group": "Categorias do catálogo", "glyphs": "Glifos", "items": "Itens", "switch_to_items": "Ir para os códigos de itens"},
+    "ru": {"group": "Категории каталога", "glyphs": "Глифы", "items": "Предметы", "switch_to_items": "Перейти к кодам предметов"},
+    "ja": {"group": "カタログのカテゴリ", "glyphs": "グリフ", "items": "アイテム", "switch_to_items": "アイテムコードへ移動"},
+}
+
 GLYPH_SIZE_LABELS = {
     "en": {"group": "Glyph display size", "small": "Small glyphs", "medium": "Medium glyphs", "large": "Large glyphs"},
     "zh": {"group": "浮印大小", "small": "小型浮印", "medium": "中型浮印", "large": "大型浮印"},
@@ -186,6 +199,37 @@ def main() -> None:
             assert page.locator("body").get_attribute("data-glyph-size") == "medium", "Medium must be the default glyph size"
             assert page.locator("#glyphSizeControl").get_attribute("aria-label") == GLYPH_SIZE_LABELS["en"]["group"]
 
+            # Compact main category tabs sit below the header and remain separate from floating controls.
+            assert page.locator("#catalogTabs").is_visible()
+            assert page.locator("#glyphsTab").inner_text().strip() == "Glyphs"
+            assert page.locator("#itemsTab").inner_text().strip() == "Items"
+            assert page.locator("#glyphsTab").get_attribute("aria-pressed") == "true"
+            assert page.locator("#itemsTab").get_attribute("aria-pressed") == "false"
+            assert page.locator("#catalogSwitch").is_visible()
+            assert page.locator("#catalogSwitch").inner_text().strip() == "›"
+            tab_layout = page.evaluate("""() => ({
+              header: document.querySelector("header").getBoundingClientRect(),
+              tabs: document.querySelector("#catalogTabs").getBoundingClientRect(),
+              position: getComputedStyle(document.querySelector("#catalogTabs")).position,
+              buttons: [...document.querySelectorAll(".catalog-tab")].map(el => el.getBoundingClientRect())
+            })""")
+            assert tab_layout["position"] == "static"
+            assert tab_layout["tabs"]["top"] >= tab_layout["header"]["bottom"]
+            assert max(box["height"] for box in tab_layout["buttons"]) <= 40
+
+            # Both the compact tabs and the floating directional arrow switch the main category.
+            page.locator("#itemsTab").click()
+            assert page.locator("#itemsTab").get_attribute("aria-pressed") == "true"
+            assert page.locator("#catalogSwitch").inner_text().strip() == "‹"
+            assert page.locator("#catalogSwitch").get_attribute("aria-label") == "Go to glyph codes"
+            assert page.locator("#list article.card").count() == 0
+            assert page.locator("#categoryStepper").is_hidden()
+            assert page.locator("#list .empty-state").is_visible()
+            page.locator("#catalogSwitch").click()
+            page.wait_for_function("(expected) => document.querySelectorAll('#list article.card').length === expected", arg=EXPECTED_COUNT)
+            assert page.locator("#glyphsTab").get_attribute("aria-pressed") == "true"
+            assert page.locator("#catalogSwitch").inner_text().strip() == "›"
+
             # A rejected clipboard API plus a failed legacy fallback must never show success.
             first_card = page.locator(".card").first
             first_code = first_card.get_attribute("data-code")
@@ -257,6 +301,11 @@ def main() -> None:
                 assert page.locator("#nextCategory").get_attribute("aria-label") == NEXT_CATEGORY_LABELS[language]
                 assert page.locator("#backToTop").get_attribute("aria-label") == BACK_TO_TOP_LABELS[language]
                 assert page.locator("#glyphSizeControl").get_attribute("aria-label") == GLYPH_SIZE_LABELS[language]["group"]
+                category_labels = CATALOG_CATEGORY_LABELS[language]
+                assert page.locator("#catalogTabs").get_attribute("aria-label") == category_labels["group"]
+                assert page.locator("#glyphsTab").inner_text().strip() == category_labels["glyphs"]
+                assert page.locator("#itemsTab").inner_text().strip() == category_labels["items"]
+                assert page.locator("#catalogSwitch").get_attribute("aria-label") == category_labels["switch_to_items"]
                 for size in ("small", "medium", "large"):
                     size_button = page.locator(f'#glyphSizeControl [data-size="{size}"]')
                     assert size_button.get_attribute("aria-label") == GLYPH_SIZE_LABELS[language][size]
@@ -268,7 +317,7 @@ def main() -> None:
                     metrics = page.evaluate("""() => {
                       const viewport = window.innerWidth;
                       const overflow = [...document.querySelectorAll(
-                        '.official-link, .info-pill, .controls-bar, .category-stepper, .category-stepper-button, .category-stepper-current, .card, .btn, .back-to-top, .glyph-size-control, .glyph-size-button'
+                        '.official-link, .info-pill, .catalog-tabs, .catalog-tab, .catalog-switch, .controls-bar, .category-stepper, .category-stepper-button, .category-stepper-current, .card, .btn, .back-to-top, .glyph-size-control, .glyph-size-button'
                       )].filter(element => {
                         const rect = element.getBoundingClientRect();
                         return rect.left < -1 || rect.right > viewport + 1;
@@ -279,6 +328,8 @@ def main() -> None:
                       const controlsRect = controls.getBoundingClientRect();
                       const controlsStyle = getComputedStyle(controls);
                       const stepper = document.querySelector('#categoryStepper').getBoundingClientRect();
+                      const switchButton = document.querySelector('#catalogSwitch').getBoundingClientRect();
+                      const sizeControl = document.querySelector('#glyphSizeControl').getBoundingClientRect();
                       const button = document.querySelector('#previousCategory');
                       return {
                         viewport,
@@ -305,11 +356,31 @@ def main() -> None:
                         stepperButtons: [...document.querySelectorAll('#categoryStepper button')].map(el => ({
                           left: el.getBoundingClientRect().left,
                           right: el.getBoundingClientRect().right
-                        }))
+                        })),
+                        catalogSwitch: {
+                          left: switchButton.left, right: switchButton.right,
+                          top: switchButton.top, bottom: switchButton.bottom,
+                          width: switchButton.width, height: switchButton.height
+                        },
+                        sizeControl: {
+                          left: sizeControl.left, right: sizeControl.right, top: sizeControl.top
+                        }
                       };
                     }""")
                     assert metrics["documentWidth"] <= width + 1, (
                         f"{language} at {width}px: document overflow {metrics}"
+                    )
+                    assert abs(metrics["catalogSwitch"]["left"] - metrics["sizeControl"]["left"]) <= 1, (
+                        f"{language} at {width}px: category switch left edge is misaligned: {metrics}"
+                    )
+                    assert abs(metrics["catalogSwitch"]["right"] - metrics["sizeControl"]["right"]) <= 1, (
+                        f"{language} at {width}px: category switch right edge is misaligned: {metrics}"
+                    )
+                    assert metrics["catalogSwitch"]["height"] > metrics["catalogSwitch"]["width"], (
+                        f"{language} at {width}px: category switch should be slightly taller than wide: {metrics}"
+                    )
+                    assert metrics["catalogSwitch"]["bottom"] <= metrics["sizeControl"]["top"] - 7, (
+                        f"{language} at {width}px: category switch overlaps size controls: {metrics}"
                     )
                     assert not metrics["overflow"], (
                         f"{language} at {width}px: component overflow {metrics}"
