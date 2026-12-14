@@ -182,6 +182,28 @@ def main() -> None:
             assert page.locator("body").get_attribute("data-glyph-size") == "medium", "Medium must be the default glyph size"
             assert page.locator("#glyphSizeControl").get_attribute("aria-label") == GLYPH_SIZE_LABELS["en"]["group"]
 
+            # A rejected clipboard API plus a failed legacy fallback must never show success.
+            first_copy = page.locator(".card .copy-btn").first
+            page.evaluate("""() => {
+              Object.defineProperty(navigator, "clipboard", {
+                configurable: true,
+                value: { writeText: () => Promise.reject(new Error("permission denied")) }
+              });
+              document.execCommand = () => false;
+            }""")
+            first_copy.click()
+            page.wait_for_function(
+                "() => document.querySelector('.card .copy-btn').classList.contains('copy-failed')"
+            )
+            assert first_copy.inner_text().strip() == "Copy"
+            assert not first_copy.evaluate("(el) => el.classList.contains('copied')")
+            page.evaluate("""() => {
+              Object.defineProperty(navigator, "clipboard", {
+                configurable: true,
+                value: { writeText: () => Promise.resolve() }
+              });
+            }""")
+
             language_count = page.locator("#langSelect option").count()
             assert language_count == 10, f"Expected 10 languages, found {language_count}"
 
