@@ -588,7 +588,7 @@
       bottom: calc(24px + 48px + 10px);
       z-index: 51;
       display: inline-flex;
-      flex-direction: row;
+      flex-direction: column;
       align-items: center;
       gap: 2px;
       padding: 3px;
@@ -612,12 +612,19 @@
       border-radius: 7px;
       background: transparent;
       color: var(--muted);
-      font: inherit;
-      font-size: 0.7rem;
-      font-weight: 800;
-      line-height: 1;
       cursor: pointer;
       transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .glyph-size-button svg {
+      display: block;
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .glyph-size-button:hover {
@@ -812,9 +819,15 @@
   </div>
 
   <div class="glyph-size-control" id="glyphSizeControl" role="group" aria-label="Glyph display size">
-    <button type="button" class="glyph-size-button" data-size="small" aria-label="Small glyphs" title="Small glyphs" aria-pressed="false">S</button>
-    <button type="button" class="glyph-size-button is-active" data-size="medium" aria-label="Medium glyphs" title="Medium glyphs" aria-pressed="true">M</button>
-    <button type="button" class="glyph-size-button" data-size="large" aria-label="Large glyphs" title="Large glyphs" aria-pressed="false">L</button>
+    <button type="button" class="glyph-size-button" data-size="small" aria-label="Small glyphs" title="Small glyphs" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="4" height="4" rx=".6"/><rect x="10" y="3" width="4" height="4" rx=".6"/><rect x="17" y="3" width="4" height="4" rx=".6"/><rect x="3" y="10" width="4" height="4" rx=".6"/><rect x="10" y="10" width="4" height="4" rx=".6"/><rect x="17" y="10" width="4" height="4" rx=".6"/><rect x="3" y="17" width="4" height="4" rx=".6"/><rect x="10" y="17" width="4" height="4" rx=".6"/><rect x="17" y="17" width="4" height="4" rx=".6"/></svg>
+    </button>
+    <button type="button" class="glyph-size-button is-active" data-size="medium" aria-label="Medium glyphs" title="Medium glyphs" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </button>
+    <button type="button" class="glyph-size-button" data-size="large" aria-label="Large glyphs" title="Large glyphs" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M6 17l4-4 3 3 2-2 3 3"/></svg>
+    </button>
   </div>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
