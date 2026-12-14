@@ -149,6 +149,8 @@ class WikiPageParser(HTMLParser):
                 self.current_row_is_header = False
             self.cell_buffer = []
             self.cell_links = []
+        elif tag == "br" and self.in_cell:
+            self.cell_buffer.append("\n")
         elif tag == "a":
             section_titles = [title for _, title in self.heading_stack]
             in_community_code_section = self.in_creator_community_code_section()
@@ -174,6 +176,8 @@ class WikiPageParser(HTMLParser):
             self.heading_stack.append((level, self.heading))
             self.headings.add(self.heading)
             self.in_heading = False
+        elif tag == "a" and self.in_cell:
+            self.cell_buffer.append(" ")
         elif tag in {"td", "th"} and self.in_cell:
             cell = {
                 "text": " ".join("".join(self.cell_buffer).split()),
@@ -254,12 +258,80 @@ def header_index(headers: list[str], name: str) -> int | None:
         "code": {"code"},
         "type": {"type"},
         "dates active": {"dates active", "date active"},
+        "context": {"context"},
+        "rewards": {"reward", "rewards", "reward s"},
     }
     accepted = aliases.get(name, {name})
     for index, header in enumerate(headers):
         if normalize_header(header) in accepted:
             return index
     return None
+
+
+def codes_from_cell(cell: dict, *, allow_plain_text: bool = False) -> list[str]:
+    """Extract every exact public promo code in a structured Wiki Code cell."""
+    links = cell.get("links", [])
+    linked = list(dict.fromkeys(
+        code for link in links if (code := code_from_link(link)) is not None
+    ))
+    if linked:
+        return linked
+    if not allow_plain_text:
+        return []
+    for link in links:
+        try:
+            parsed = urllib.parse.urlparse(link)
+            trusted = (
+                parsed.scheme.casefold() == "https"
+                and (parsed.hostname or "").casefold() in ALLOWED_SOURCE_HOSTS
+            )
+        except (TypeError, ValueError):
+            trusted = False
+        if not trusted:
+            return []
+    raw = html.unescape(cell.get("text", "")).strip()
+    candidates = re.split(r"[\s,;]+", raw)
+    return list(dict.fromkeys(
+        candidate for part in candidates
+        if is_valid_code_text(candidate := part.strip())
+    ))
+
+
+ITEM_REWARD_KEYWORDS = re.compile(
+    r"\b(display|displays|decoration|decorations|booster|boosters|weapon|weapons|emote|mod|mods|palette|floof|floofs|syandana|skin|"
+    r"portrait|captura|credits|kuva|sigil|noggle|bust|scene|wings|hikou|braton|"
+    r"nikana|karak|skana|zylok|color)\b",
+    re.IGNORECASE,
+)
+
+
+def is_item_reward_row(type_text: str, rewards_text: str) -> bool:
+    """Classify mixed Glyph + non-Glyph bundles as Items; pure Glyph rewards stay separate."""
+    type_parts = [
+        normalize_header(part)
+        for part in re.split(r"[;,|]", type_text)
+        if normalize_header(part)
+    ]
+    rewards = rewards_text or ""
+    has_item_reward = bool(ITEM_REWARD_KEYWORDS.search(rewards))
+    has_non_glyph_type = any(part not in {"glyph", "glyphs"} for part in type_parts)
+    if not type_parts:
+        return bool(rewards.strip()) and (
+            has_item_reward or not re.search(r"\bglyphs?\b", rewards, re.IGNORECASE)
+        )
+    return has_non_glyph_type or has_item_reward
+
+
+def split_reward_items(value: str) -> list[str]:
+    """Turn the Wiki reward cell into readable individual entries."""
+    text = " ".join(html.unescape(value or "").split())
+    if not text:
+        return []
+    return list(dict.fromkeys(
+        part.strip(" \t\r\n•")
+        for part in re.split(r"\s*[,;]\s*", text)
+        if part.strip(" \t\r\n•")
+    ))
 
 
 def is_valid_code_text(value: str) -> bool:
@@ -355,6 +427,141 @@ def is_expiry_date_past(expires_at: str | None, today_utc: dt.date) -> bool:
 
 def source_record(name: str, url: str) -> dict:
     return {"name": name, "url": url}
+
+
+def update_item_records(
+    promo_page: ParsedWikiPage,
+    records: list[dict],
+    by_code: dict[str, dict],
+    today: dt.date,
+) -> set[str]:
+    """Merge non-Glyph and mixed-reward promo codes into the shared catalog."""
+    today_text = today.isoformat()
+    source = source_record("Warframe Wiki — Promo Codes", PROMO_URL)
+    verified_codes: set[str] = set()
+    previous_item_codes = {
+        item["code"].casefold()
+        for item in records
+        if item.get("catalogType") == "items"
+    }
+
+    for row in promo_page.rows:
+        section = normalize_section(row.get("section", ""))
+        active = is_active_codes_section(section)
+        inactive = section == "inactive codes"
+        if not active and not inactive:
+            continue
+
+        headers = row.get("headers", [])
+        if not has_required_promo_columns(headers):
+            continue
+        code_index = header_index(headers, "code")
+        type_index = header_index(headers, "type")
+        date_index = header_index(headers, "dates active")
+        context_index = header_index(headers, "context")
+        rewards_index = header_index(headers, "rewards")
+        if code_index is None or type_index is None or date_index is None:
+            continue
+        cells = row.get("cells", [])
+        if len(cells) <= max(code_index, type_index, date_index):
+            continue
+
+        type_text = cells[type_index].get("text", "").strip()
+        context = (
+            cells[context_index].get("text", "").strip()
+            if context_index is not None and len(cells) > context_index else ""
+        )
+        rewards_text = (
+            cells[rewards_index].get("text", "").strip()
+            if rewards_index is not None and len(cells) > rewards_index else ""
+        )
+        if not is_item_reward_row(type_text, rewards_text):
+            continue
+        if not type_text:
+            type_text = "Items"
+
+        codes = codes_from_cell(cells[code_index], allow_plain_text=True)
+        if not codes:
+            continue
+
+        active_dates = cells[date_index].get("text", "")
+        try:
+            expiry = extract_expiry_date(cells, inactive=inactive, date_index=date_index)
+            time_limited = active and is_time_limited_active_code(cells, date_index)
+        except ValueError as exc:
+            raise RuntimeError(f"Invalid item-reward dates in Wiki source: {exc}") from exc
+
+        rewards = split_reward_items(rewards_text)
+        for code in codes:
+            folded = code.casefold()
+            verified_codes.add(folded)
+            record = by_code.get(folded)
+
+            if inactive:
+                category = "temporary"
+                status = "expired"
+                effective_expiry = expiry or (record.get("expiresAt") if record else None)
+            else:
+                indefinite = "indefinite" in active_dates.casefold()
+                temporary = time_limited or (
+                    record is not None
+                    and record.get("catalogType") == "items"
+                    and record.get("category") == "temporary"
+                    and not indefinite
+                )
+                category = "temporary" if temporary else "permanent"
+                effective_expiry = None if indefinite else (
+                    expiry or (
+                        record.get("expiresAt")
+                        if record and record.get("catalogType") == "items" and temporary
+                        else None
+                    )
+                )
+                status = "expired" if is_expiry_date_past(effective_expiry, today) else "active"
+
+            if record is None:
+                record = {
+                    "code": code,
+                    "sources": [],
+                    "firstSeenAt": today_text,
+                }
+                records.append(record)
+                by_code[folded] = record
+
+            record.update({
+                "code": code,
+                "catalogType": "items",
+                "category": category,
+                "status": status,
+                "expiresAt": effective_expiry,
+                "type": type_text,
+                "context": context,
+                "rewards": rewards,
+                "lastVerifiedAt": today_text,
+            })
+            if source not in record.setdefault("sources", []):
+                record["sources"].append(source)
+
+    if previous_item_codes:
+        minimum_expected = math.ceil(len(previous_item_codes) * 0.65)
+        if len(verified_codes & previous_item_codes) < minimum_expected:
+            raise RuntimeError(
+                "Item-code extraction appears truncated "
+                f"(found={len(verified_codes & previous_item_codes)}, "
+                f"expected_at_least={minimum_expected}, previous={len(previous_item_codes)}); "
+                "refusing to update."
+            )
+
+    for record in records:
+        if record.get("catalogType") == "items":
+            if record.get("category") == "temporary" and is_expiry_date_past(record.get("expiresAt"), today):
+                record["status"] = "expired"
+            if record.get("category") not in {"temporary", "permanent"}:
+                raise RuntimeError(f"Invalid item-code category for {record.get('code')}")
+            if record.get("status") not in {"active", "expired", "unknown"}:
+                raise RuntimeError(f"Invalid item-code status for {record.get('code')}")
+
+    return verified_codes
 
 
 def validate_creator_coverage(
@@ -476,16 +683,18 @@ def main() -> None:
         if len(cells) <= max(code_index, type_index, date_index):
             continue
 
-        first = code_from_cell(cells[code_index], allow_plain_text=True)
-        if not first:
+        code_candidates = codes_from_cell(cells[code_index], allow_plain_text=True)
+        if not code_candidates:
             continue
+        first = code_candidates[0]
         type_text = cells[type_index]["text"].casefold()
+        rewards_index = header_index(headers, "rewards")
+        rewards_text = cells[rewards_index].get("text", "") if rewards_index is not None and len(cells) > rewards_index else ""
         folded = first.casefold()
-        if "glyph" in type_text:
-            promo_glyph_codes.add(folded)
-        else:
-            promo_non_glyph_codes.add(folded)
+        if is_item_reward_row(type_text, rewards_text):
+            promo_non_glyph_codes.update(code.casefold() for code in code_candidates)
             continue
+        promo_glyph_codes.add(folded)
 
         try:
             if is_active:
@@ -586,9 +795,9 @@ def main() -> None:
     confirmed_non_glyph_codes = promo_non_glyph_codes - promo_glyph_codes
     removed_non_glyphs: list[str] = []
     for folded in sorted(confirmed_non_glyph_codes):
-        item = by_code.pop(folded, None)
+        item = by_code.get(folded)
         if item is not None:
-            records.remove(item)
+            item["catalogType"] = "items"
             removed_non_glyphs.append(item["code"])
 
     # A code appearing in the global Promo Codes table must not be re-added
@@ -679,6 +888,8 @@ def main() -> None:
         if item["code"].casefold() in COMMUNITY_CODES:
             item["category"] = "community"
 
+    update_item_records(promo_page, records, by_code, today)
+
     if len({item["code"].casefold() for item in records}) != len(records):
         raise RuntimeError("Duplicate code detected after update; refusing to write.")
 
@@ -703,6 +914,7 @@ def main() -> None:
             key=str.casefold,
         ),
         "totalRecords": len(records),
+        "totalItemRecords": sum(item.get("catalogType") == "items" for item in records),
     }
     history.setdefault("events", []).insert(0, event)
     history["events"] = history["events"][:500]

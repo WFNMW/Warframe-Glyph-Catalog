@@ -348,6 +348,24 @@
       transition: opacity 0.25s ease;
     }
 
+    .item-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      height: 100%;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .item-placeholder .item-symbol {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
     .glyph-placeholder {
       display: flex;
       flex-direction: column;
@@ -447,6 +465,23 @@
       background: var(--accent-hover);
     }
 
+    .reward-details-btn {
+      width: 100%;
+      min-height: 36px;
+      background: #172234;
+      color: var(--text);
+      border: 1px solid var(--border);
+      min-height: 34px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      line-height: 1.25;
+    }
+
+    .reward-details-btn:hover {
+      background: #222f43;
+      border-color: var(--accent);
+    }
+
     .wiki-btn {
       background: #222b3c;
       color: var(--text);
@@ -455,6 +490,78 @@
 
     .wiki-btn:hover {
       background: #2d384e;
+    }
+
+    .reward-modal[hidden] { display: none; }
+
+    .reward-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(2, 6, 12, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .reward-modal-panel {
+      width: min(460px, 100%);
+      max-height: min(78vh, 620px);
+      overflow: auto;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #111a28;
+      color: var(--text);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+
+    .reward-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .reward-modal-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .reward-modal-close {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    .reward-modal-code {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin: 0 0 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .reward-modal-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .reward-modal-list li {
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .empty-state {
@@ -649,10 +756,10 @@
     .glyph-size-control {
       position: fixed;
       right: 24px;
-      bottom: calc(24px + 48px + 10px);
+      bottom: calc(24px + 42px + 10px);
       z-index: 51;
       display: inline-flex;
-      width: 48px;
+      width: 42px;
       box-sizing: border-box;
       flex-direction: column;
       align-items: center;
@@ -712,13 +819,13 @@
     .catalog-switch {
       position: fixed;
       right: 24px;
-      bottom: calc(24px + 48px + 10px + 102px + 8px);
+      bottom: calc(24px + 42px + 10px + 102px + 8px);
       z-index: 52;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 54px;
+      width: 42px;
+      height: 68px;
       padding: 0;
       border: 1px solid rgba(0, 212, 255, 0.55);
       border-radius: 10px;
@@ -748,8 +855,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border: 1px solid rgba(0, 212, 255, 0.55);
       border-radius: 10px;
       background: rgba(19, 24, 34, 0.96);
@@ -808,22 +915,22 @@
 
       .catalog-switch {
         right: 14px;
-        bottom: calc(16px + 44px + 8px + 102px + 8px);
-        width: 44px;
-        height: 50px;
+        bottom: calc(16px + 40px + 8px + 102px + 8px);
+        width: 40px;
+        height: 64px;
       }
 
       .back-to-top {
         right: 14px;
         bottom: 16px;
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
       }
 
       .glyph-size-control {
         right: 14px;
-        bottom: calc(16px + 44px + 8px);
-        width: 44px;
+        bottom: calc(16px + 40px + 8px);
+        width: 40px;
       }
     }
 
@@ -945,6 +1052,17 @@
   </div>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
+
+  <div class="reward-modal" id="rewardModal" hidden>
+    <section class="reward-modal-panel" role="dialog" aria-modal="true" aria-labelledby="rewardModalTitle">
+      <div class="reward-modal-header">
+        <h2 id="rewardModalTitle">Reward details</h2>
+        <button type="button" class="reward-modal-close" id="rewardModalClose" aria-label="Close reward details">×</button>
+      </div>
+      <p class="reward-modal-code" id="rewardModalCode"></p>
+      <ul class="reward-modal-list" id="rewardModalList"></ul>
+    </section>
+  </div>
 
   <script>
     const TRANSLATIONS = {
@@ -1210,16 +1328,16 @@
     };
 
     const CATALOG_CATEGORY_UI_LABELS = {
-      en: { group: "Catalog categories", glyphs: "Glyphs", items: "Items", switchToItems: "Go to item codes", switchToGlyphs: "Go to glyph codes", itemsEmpty: "No item-reward codes have been cataloged yet. Confirmed codes will appear here.", itemsCount: n => `${n} items`, filteredItems: (shown, total) => `${shown} of ${total} items` },
-      zh: { group: "目录类别", glyphs: "浮印", items: "道具", switchToItems: "前往道具代码", switchToGlyphs: "返回浮印代码", itemsEmpty: "目前还没有收录道具奖励代码。经过确认的代码会显示在这里。", itemsCount: n => `${n} 个道具`, filteredItems: (shown, total) => `${total} 个道具中显示 ${shown} 个` },
-      hi: { group: "कैटलॉग श्रेणियाँ", glyphs: "ग्लिफ़", items: "आइटम", switchToItems: "आइटम कोड पर जाएँ", switchToGlyphs: "ग्लिफ़ कोड पर लौटें", itemsEmpty: "अभी तक कोई आइटम-इनाम कोड सूचीबद्ध नहीं है। पुष्टि किए गए कोड यहाँ दिखेंगे।", itemsCount: n => `${n} आइटम`, filteredItems: (shown, total) => `${total} में से ${shown} आइटम` },
-      es: { group: "Categorías del catálogo", glyphs: "Glifos", items: "Objetos", switchToItems: "Ir a los códigos de objetos", switchToGlyphs: "Volver a los códigos de glifos", itemsEmpty: "Todavía no hay códigos con recompensas de objetos registrados. Los códigos confirmados aparecerán aquí.", itemsCount: n => `${n} objetos`, filteredItems: (shown, total) => `${shown} de ${total} objetos` },
-      fr: { group: "Catégories du catalogue", glyphs: "Glyphes", items: "Objets", switchToItems: "Voir les codes d’objets", switchToGlyphs: "Revenir aux codes de glyphes", itemsEmpty: "Aucun code offrant des objets n’est encore répertorié. Les codes confirmés apparaîtront ici.", itemsCount: n => `${n} objets`, filteredItems: (shown, total) => `${shown} sur ${total} objets` },
-      ar: { group: "فئات الكتالوج", glyphs: "الرموز", items: "العناصر", switchToItems: "الانتقال إلى أكواد العناصر", switchToGlyphs: "العودة إلى أكواد الرموز", itemsEmpty: "لم تتم إضافة أكواد مكافآت العناصر بعد. ستظهر هنا الأكواد التي تم التحقق منها.", itemsCount: n => `${n} عنصر`, filteredItems: (shown, total) => `${shown} من ${total} عنصر` },
-      bn: { group: "ক্যাটালগের বিভাগ", glyphs: "গ্লিফ", items: "আইটেম", switchToItems: "আইটেম কোডে যান", switchToGlyphs: "গ্লিফ কোডে ফিরে যান", itemsEmpty: "এখনও কোনো আইটেম-পুরস্কারের কোড যোগ করা হয়নি। নিশ্চিত কোডগুলো এখানে দেখা যাবে।", itemsCount: n => `${n}টি আইটেম`, filteredItems: (shown, total) => `${total}টির মধ্যে ${shown}টি আইটেম` },
-      pt: { group: "Categorias do catálogo", glyphs: "Glifos", items: "Itens", switchToItems: "Ir para os códigos de itens", switchToGlyphs: "Voltar para os códigos de glifos", itemsEmpty: "Ainda não há códigos com recompensas de itens cadastrados. Os códigos confirmados aparecerão aqui.", itemsCount: n => `${n} itens`, filteredItems: (shown, total) => `${shown} de ${total} itens` },
-      ru: { group: "Категории каталога", glyphs: "Глифы", items: "Предметы", switchToItems: "Перейти к кодам предметов", switchToGlyphs: "Вернуться к кодам глифов", itemsEmpty: "Коды с наградами в виде предметов пока не добавлены. Проверенные коды появятся здесь.", itemsCount: n => `${n} предметов`, filteredItems: (shown, total) => `${shown} из ${total} предметов` },
-      ja: { group: "カタログのカテゴリ", glyphs: "グリフ", items: "アイテム", switchToItems: "アイテムコードへ移動", switchToGlyphs: "グリフコードに戻る", itemsEmpty: "アイテム報酬コードはまだ登録されていません。確認済みのコードがここに表示されます。", itemsCount: n => `${n} 個のアイテム`, filteredItems: (shown, total) => `${total} 個中 ${shown} 個のアイテム` }
+      en: { group:"Catalog categories", glyphs:"Glyphs", items:"Items", switchToItems:"Go to item codes", switchToGlyphs:"Go to glyph codes", itemsEmpty:"No item-reward codes have been cataloged yet. Confirmed codes will appear here.", itemsCount:n=>`${n} items`, filteredItems:(s,t)=>`${s} of ${t} items`, viewRewards:"View rewards", viewGlyph:"Glyph details", rewardTitle:"Rewards", glyphTitle:"Glyph details", close:"Close", itemArt:"Item rewards", rewardFallback:"Reward information is not available." },
+      zh: { group:"目录类别", glyphs:"浮印", items:"道具", switchToItems:"前往道具代码", switchToGlyphs:"返回浮印代码", itemsEmpty:"目前还没有收录道具奖励代码。经过确认的代码会显示在这里。", itemsCount:n=>`${n} 个道具`, filteredItems:(s,t)=>`${t} 个道具中显示 ${s} 个`, viewRewards:"查看奖励", viewGlyph:"浮印详情", rewardTitle:"奖励内容", glyphTitle:"浮印详情", close:"关闭", itemArt:"道具奖励", rewardFallback:"暂无奖励详情。" },
+      hi: { group:"कैटलॉग श्रेणियाँ", glyphs:"ग्लिफ़", items:"आइटम", switchToItems:"आइटम कोड पर जाएँ", switchToGlyphs:"ग्लिफ़ कोड पर लौटें", itemsEmpty:"अभी तक कोई आइटम-इनाम कोड सूचीबद्ध नहीं है। पुष्टि किए गए कोड यहाँ दिखेंगे।", itemsCount:n=>`${n} आइटम`, filteredItems:(s,t)=>`${t} में से ${s} आइटम`, viewRewards:"इनाम देखें", viewGlyph:"ग्लिफ़ विवरण", rewardTitle:"इनाम", glyphTitle:"ग्लिफ़ विवरण", close:"बंद करें", itemArt:"आइटम इनाम", rewardFallback:"इनाम की जानकारी उपलब्ध नहीं है।" },
+      es: { group:"Categorías del catálogo", glyphs:"Glifos", items:"Objetos", switchToItems:"Ir a los códigos de objetos", switchToGlyphs:"Volver a los códigos de glifos", itemsEmpty:"Todavía no hay códigos con recompensas de objetos registrados. Los códigos confirmados aparecerán aquí.", itemsCount:n=>`${n} objetos`, filteredItems:(s,t)=>`${s} de ${t} objetos`, viewRewards:"Ver recompensas", viewGlyph:"Detalles del glifo", rewardTitle:"Recompensas", glyphTitle:"Detalles del glifo", close:"Cerrar", itemArt:"Recompensas", rewardFallback:"No hay información de recompensas." },
+      fr: { group:"Catégories du catalogue", glyphs:"Glyphes", items:"Objets", switchToItems:"Voir les codes d’objets", switchToGlyphs:"Revenir aux codes de glyphes", itemsEmpty:"Aucun code offrant des objets n’est encore répertorié. Les codes confirmés apparaîtront ici.", itemsCount:n=>`${n} objets`, filteredItems:(s,t)=>`${s} sur ${t} objets`, viewRewards:"Voir les récompenses", viewGlyph:"Détails du glyphe", rewardTitle:"Récompenses", glyphTitle:"Détails du glyphe", close:"Fermer", itemArt:"Récompenses", rewardFallback:"Aucune information sur les récompenses." },
+      ar: { group:"فئات الكتالوج", glyphs:"الرموز", items:"العناصر", switchToItems:"الانتقال إلى أكواد العناصر", switchToGlyphs:"العودة إلى أكواد الرموز", itemsEmpty:"لم تتم إضافة أكواد مكافآت العناصر بعد. ستظهر هنا الأكواد التي تم التحقق منها.", itemsCount:n=>`${n} عنصر`, filteredItems:(s,t)=>`${s} من ${t} عنصر`, viewRewards:"عرض المكافآت", viewGlyph:"تفاصيل الرمز", rewardTitle:"المكافآت", glyphTitle:"تفاصيل الرمز", close:"إغلاق", itemArt:"مكافآت العناصر", rewardFallback:"معلومات المكافآت غير متاحة." },
+      bn: { group:"ক্যাটালগের বিভাগ", glyphs:"গ্লিফ", items:"আইটেম", switchToItems:"আইটেম কোডে যান", switchToGlyphs:"গ্লিফ কোডে ফিরে যান", itemsEmpty:"এখনও কোনো আইটেম-পুরস্কারের কোড যোগ করা হয়নি। নিশ্চিত কোডগুলো এখানে দেখা যাবে।", itemsCount:n=>`${n}টি আইটেম`, filteredItems:(s,t)=>`${t}টির মধ্যে ${s}টি আইটেম`, viewRewards:"পুরস্কার দেখুন", viewGlyph:"গ্লিফের বিবরণ", rewardTitle:"পুরস্কার", glyphTitle:"গ্লিফের বিবরণ", close:"বন্ধ করুন", itemArt:"আইটেম পুরস্কার", rewardFallback:"পুরস্কারের তথ্য পাওয়া যায়নি।" },
+      pt: { group:"Categorias do catálogo", glyphs:"Glifos", items:"Itens", switchToItems:"Ir para os códigos de itens", switchToGlyphs:"Voltar para os códigos de glifos", itemsEmpty:"Ainda não há códigos com recompensas de itens cadastrados. Os códigos confirmados aparecerão aqui.", itemsCount:n=>`${n} itens`, filteredItems:(s,t)=>`${s} de ${t} itens`, viewRewards:"Ver recompensas", viewGlyph:"Detalhes do glifo", rewardTitle:"Recompensas", glyphTitle:"Detalhes do glifo", close:"Fechar", itemArt:"Recompensas de itens", rewardFallback:"As informações das recompensas não estão disponíveis." },
+      ru: { group:"Категории каталога", glyphs:"Глифы", items:"Предметы", switchToItems:"Перейти к кодам предметов", switchToGlyphs:"Вернуться к кодам глифов", itemsEmpty:"Коды с наградами в виде предметов пока не добавлены. Проверенные коды появятся здесь.", itemsCount:n=>`${n} предметов`, filteredItems:(s,t)=>`${s} из ${t} предметов`, viewRewards:"Посмотреть награды", viewGlyph:"Подробнее о глифе", rewardTitle:"Награды", glyphTitle:"Подробнее о глифе", close:"Закрыть", itemArt:"Награды за предметы", rewardFallback:"Информация о наградах недоступна." },
+      ja: { group:"カタログのカテゴリ", glyphs:"グリフ", items:"アイテム", switchToItems:"アイテムコードへ移動", switchToGlyphs:"グリフコードに戻る", itemsEmpty:"アイテム報酬コードはまだ登録されていません。確認済みのコードがここに表示されます。", itemsCount:n=>`${n} 個のアイテム`, filteredItems:(s,t)=>`${t} 個中 ${s} 個のアイテム`, viewRewards:"報酬を見る", viewGlyph:"グリフの詳細", rewardTitle:"報酬", glyphTitle:"グリフの詳細", close:"閉じる", itemArt:"アイテム報酬", rewardFallback:"報酬情報はありません。" }
     };
 
     const GLYPH_SIZE_UI_LABELS = {
@@ -1277,7 +1395,7 @@
         throw new Error('Catalog validation failed.');
       }
       GLYPH_RECORDS = records.slice().sort((a, b) => a.code.localeCompare(b.code, 'en', { sensitivity: 'base' }));
-      GLYPH_CODES = GLYPH_RECORDS.map(item => item.code);
+      GLYPH_CODES = GLYPH_RECORDS.filter(item => item.catalogType !== "items").map(item => item.code);
       catalogLastCheckedAt = data.lastCheckedAt || null;
     }
 
@@ -1477,6 +1595,12 @@
     const glyphsTabEl = document.getElementById("glyphsTab");
     const itemsTabEl = document.getElementById("itemsTab");
     const catalogSwitchEl = document.getElementById("catalogSwitch");
+    const rewardModalEl = document.getElementById("rewardModal");
+    const rewardModalTitleEl = document.getElementById("rewardModalTitle");
+    const rewardModalCodeEl = document.getElementById("rewardModalCode");
+    const rewardModalListEl = document.getElementById("rewardModalList");
+    const rewardModalCloseEl = document.getElementById("rewardModalClose");
+    let lastDetailsTrigger = null;
     const searchEl = document.getElementById("search");
     const clearBtn = document.getElementById("clearSearch");
     const statsEl = document.getElementById("stats");
@@ -1521,6 +1645,44 @@
     itemsTabEl.addEventListener("click", () => setCatalogCategory("items"));
     catalogSwitchEl.addEventListener("click", () => {
       setCatalogCategory(activeCatalogCategory === "glyphs" ? "items" : "glyphs");
+    });
+
+    function openRecordDetails(record, trigger) {
+      const labels = CATALOG_CATEGORY_UI_LABELS[currentLang] || CATALOG_CATEGORY_UI_LABELS.en;
+      const isItem = record.catalogType === "items";
+      const rewards = isItem
+        ? (Array.isArray(record.rewards) ? record.rewards : [])
+        : [record.category === "community" ? "Community Glyph" : "Content Creator Glyph"];
+      rewardModalTitleEl.textContent = isItem ? labels.rewardTitle : labels.glyphTitle;
+      rewardModalCodeEl.textContent = record.code;
+      rewardModalListEl.replaceChildren();
+      const entries = rewards.length ? rewards : [labels.rewardFallback];
+      entries.forEach(reward => {
+        const li = document.createElement("li");
+        li.textContent = reward;
+        rewardModalListEl.appendChild(li);
+      });
+      lastDetailsTrigger = trigger || null;
+      rewardModalCloseEl.setAttribute("aria-label", labels.close);
+      rewardModalEl.hidden = false;
+      document.body.style.overflow = "hidden";
+      rewardModalCloseEl.focus();
+    }
+
+    function closeRecordDetails() {
+      if (rewardModalEl.hidden) return;
+      rewardModalEl.hidden = true;
+      document.body.style.overflow = "";
+      if (lastDetailsTrigger && lastDetailsTrigger.isConnected) lastDetailsTrigger.focus();
+      lastDetailsTrigger = null;
+    }
+
+    rewardModalCloseEl.addEventListener("click", closeRecordDetails);
+    rewardModalEl.addEventListener("click", event => {
+      if (event.target === rewardModalEl) closeRecordDetails();
+    });
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeRecordDetails();
     });
 
     function loadCardImage(card) {
@@ -1587,18 +1749,21 @@
       document.documentElement.dir = dict.dir || "ltr";
       document.title = dict.docTitle;
       document.getElementById("t-title").textContent = dict.title;
-      document.getElementById("t-subtitle").textContent = dict.subtitle.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
+      const glyphCount = GLYPH_RECORDS.filter(record => record.catalogType !== "items").length;
+      document.getElementById("t-subtitle").textContent = dict.subtitle.replace(/264|২৬৪/g, String(glyphCount || 264));
       document.getElementById("t-official").textContent = dict.official;
       document.getElementById("t-pill").textContent = dict.pill;
       searchEl.placeholder = dict.searchPlaceholder;
       searchEl.setAttribute("aria-label", dict.searchPlaceholder);
       clearBtn.title = dict.clearTitle;
       clearBtn.setAttribute("aria-label", dict.clearTitle);
-      document.getElementById("t-footer1").textContent = dict.footer1.replace(/264|২৬৪/g, String(GLYPH_RECORDS.length || 264));
+      document.getElementById("t-footer1").textContent = dict.footer1.replace(/264|২৬৪/g, String(glyphCount || 264));
       document.getElementById("t-footer2").innerHTML = dict.footer2;
       langSelect.value = currentLang;
       updateGlyphSizeLabels();
       updateCatalogCategoryControls();
+      const categoryLabels = CATALOG_CATEGORY_UI_LABELS[currentLang] || CATALOG_CATEGORY_UI_LABELS.en;
+      rewardModalCloseEl.setAttribute("aria-label", categoryLabels.close);
       const navLabels = NAV_UI_LABELS[currentLang] || NAV_UI_LABELS.en;
       categoryStepperEl.setAttribute("aria-label", navLabels.categoryNavigation);
       previousCategoryEl.setAttribute("aria-label", navLabels.previousCategory);
@@ -1755,7 +1920,12 @@
         ? GLYPH_RECORDS.filter(record => record.catalogType === "items")
         : GLYPH_RECORDS.filter(record => record.catalogType !== "items");
       const filtered = query
-        ? sourceRecords.filter(record => record.code.toLowerCase().includes(query))
+        ? sourceRecords.filter(record => {
+            const searchable = activeCatalogCategory === "items"
+              ? [record.code, record.type, record.context, ...(record.rewards || [])].join(" ").toLowerCase()
+              : record.code.toLowerCase();
+            return searchable.includes(query);
+          })
         : sourceRecords;
 
       if (activeCatalogCategory === "items") {
@@ -1819,18 +1989,28 @@
           card.dataset.code = code;
 
           const recordExpired = isRecordExpired(record);
+          const isItemRecord = record.catalogType === "items";
+          const detailsLabel = isItemRecord ? categoryLabels.viewRewards : categoryLabels.viewGlyph;
           const redeemUrl = `https://www.warframe.com/promocode?code=${encodeURIComponent(code)}`;
           const wikiUrl = getWikiUrl(record, recordExpired);
 
           card.innerHTML = `
             <div class="glyph-box">
-              <img class="glyph-img" alt="${escapeHtml(dict.glyphAltPrefix)} ${escapeHtml(code)}" style="display:none;">
-              <div class="glyph-placeholder">
-                <span class="initials">${escapeHtml(getInitials(code))}</span>
-                <span>${escapeHtml(dict.glyphLabel)}</span>
-              </div>
+              ${isItemRecord ? `
+                <div class="item-placeholder">
+                  <span class="item-symbol" aria-hidden="true">📦</span>
+                  <span>${escapeHtml(categoryLabels.itemArt)}</span>
+                </div>
+              ` : `
+                <img class="glyph-img" alt="${escapeHtml(dict.glyphAltPrefix)} ${escapeHtml(code)}" style="display:none;">
+                <div class="glyph-placeholder">
+                  <span class="initials">${escapeHtml(getInitials(code))}</span>
+                  <span>${escapeHtml(dict.glyphLabel)}</span>
+                </div>
+              `}
             </div>
             <div class="code-name">${escapeHtml(code)}</div>
+            <button type="button" class="btn reward-details-btn" data-code-details="${escapeHtml(code)}" aria-label="${escapeHtml(detailsLabel)}: ${escapeHtml(code)}">${escapeHtml(detailsLabel)}</button>
             <div class="actions">
               ${recordExpired ? "" : `
                 <button type="button" class="btn copy-btn" aria-label="${escapeHtml(dict.copy)}: ${escapeHtml(code)}">${escapeHtml(dict.copy)}</button>
@@ -1860,9 +2040,11 @@
 
           const copyBtn = card.querySelector(".copy-btn");
           if (copyBtn) copyBtn.addEventListener("click", () => copyCode(code, copyBtn));
+          const detailsBtn = card.querySelector("[data-code-details]");
+          detailsBtn.addEventListener("click", () => openRecordDetails(record, detailsBtn));
 
           fragment.appendChild(card);
-          observer.observe(card);
+          if (!isItemRecord) observer.observe(card);
         });
       });
 
