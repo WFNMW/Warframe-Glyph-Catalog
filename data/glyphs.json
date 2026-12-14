@@ -705,7 +705,7 @@
     },
     {
       "code": "CARRYTHEFIRE",
-      "category": "unclassified",
+      "category": "permanent",
       "status": "active",
       "expiresAt": null,
       "sources": [
@@ -1879,7 +1879,7 @@
     },
     {
       "code": "Golden",
-      "category": "unclassified",
+      "category": "permanent",
       "status": "active",
       "expiresAt": null,
       "sources": [
@@ -4355,7 +4355,7 @@
     },
     {
       "code": "SPECIALEFFECT",
-      "category": "unclassified",
+      "category": "permanent",
       "status": "active",
       "expiresAt": null,
       "sources": [
