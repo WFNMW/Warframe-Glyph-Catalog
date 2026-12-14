@@ -81,7 +81,7 @@ class ParsedWikiPage:
     creator_links: list[str]
     community_links: list[str]
     community_codes: list[str]
-    headings: set[str>
+    headings: set[str]
     table_headers: dict[str, list[list[str]]]
 
 
