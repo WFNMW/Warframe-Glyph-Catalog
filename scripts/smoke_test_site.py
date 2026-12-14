@@ -520,9 +520,15 @@ def main() -> None:
             assert page.locator("#categoryStepper").is_visible()
             assert page.locator("#previousCategory").is_disabled()
             page.locator("#nextCategory").click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Content Creator Glyphs'")
+            page.wait_for_function(
+                "(label) => document.querySelector('#currentCategory')?.textContent === label",
+                arg=expected_categories[1],
+            )
             page.locator("#previousCategory").click()
-            page.wait_for_function("document.querySelector('#currentCategory').textContent === 'Temporary Promo Codes'")
+            page.wait_for_function(
+                "(label) => document.querySelector('#currentCategory')?.textContent === label",
+                arg=expected_categories[0],
+            )
 
             # Verify that a stale active status is overridden by a confirmed
             # expiration date using the browser's UTC calendar date.
