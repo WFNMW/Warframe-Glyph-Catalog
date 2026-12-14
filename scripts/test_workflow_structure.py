@@ -83,6 +83,11 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertIn("actions/deploy-pages@", self.publish)
         self.assertNotIn("python scripts/update_catalog.py", self.publish)
 
+    def test_pages_artifact_name_is_unique_for_each_run_attempt(self) -> None:
+        artifact_name = "github-pages-${{ github.run_attempt }}"
+        self.assertIn(f"name: {artifact_name}", self.publish)
+        self.assertIn(f"artifact_name: {artifact_name}", self.publish)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
