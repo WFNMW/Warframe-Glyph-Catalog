@@ -98,3 +98,13 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Expandir o smoke test Chromium para simular falha de cópia e garantir que o botão não indique sucesso.
 - [ ] Executar validação completa e smoke test Chromium no workflow antes do merge.
 - [x] Manter as duas páginas HTML idênticas.
+
+
+## Etapa 1 — testes de regressão do atualizador
+
+- [x] Adicionar fixtures HTML da Wiki executadas offline, sem alterar os dados reais.
+- [x] Cobrir extração de links de criadores e interpretação de intervalos de datas confirmadas.
+- [x] Adicionar casos de regressão para links externos e caminhos que não sejam de resgate, palavras soltas, zero códigos temporários, expiração de registros ausentes, reativação, conflito entre tabelas ativa/inativa, subseção de comunidade, fonte truncada e datas impossíveis.
+- [x] Executar os fixtures no workflow de validação de PR e antes da coleta/publicação automática.
+- [x] Marcar temporariamente os comportamentos já conhecidos como `expectedFailure`: eles aparecem explicitamente como falhas esperadas sem deixar o pipeline vermelho; cada marcador deverá ser removido no PR que corrigir o respectivo problema.
+- [x] Usar somente a biblioteca padrão do Python; nenhuma dependência adicional foi introduzida.
