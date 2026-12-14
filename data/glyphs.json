@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T06:58:02+00:00",
+  "generatedAt": "2026-12-14T07:47:04+00:00",
   "lastCheckedAt": "2026-12-14",
   "records": [
     {
@@ -209,6 +209,28 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "ANDROID-QV4RX",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2026-05-03",
+      "type": "Booster; Weapon; Emote",
+      "context": "",
+      "rewards": [
+        "3 Day Affinity Booster",
+        "Zylok",
+        "and Wolf Howl"
+      ],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -934,6 +956,26 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Conquer",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2021-01-11",
+      "type": "Cosmetics",
+      "context": "Quest to Conquer Cancer 2020",
+      "rewards": [
+        "Conquera Glyph and Sigil"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "CONQUERA2024",
       "category": "temporary",
       "status": "expired",
@@ -1282,6 +1324,46 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Discord100k",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2021-11-29",
+      "type": "Booster",
+      "context": "100,000 members in official community Discord server",
+      "rewards": [
+        "3-day Affinity Booster"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "DISCORD200K",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2024-08-15",
+      "type": "Booster",
+      "context": "200,000 members in official community Discord server",
+      "rewards": [
+        "3-day Affinity Booster"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "Disfusional",
       "category": "creator",
       "status": "unknown",
@@ -1354,6 +1436,29 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "DUVIRI-FURZE",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Stuff",
+      "context": "Pre-Duviri Release",
+      "rewards": [
+        "\"Tenno\" color palette",
+        "Battering Maneuver mod",
+        "Cunning Drift mod",
+        "Hikou"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "Dyana",
       "category": "creator",
       "status": "unknown",
@@ -1387,6 +1492,24 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "Earson",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2018-11-12",
+      "type": "Items",
+      "context": "Solaris United ARG Reward",
+      "rewards": [],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -1734,6 +1857,26 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "FN6B-8RML-MLH6-GM2N",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Weapon and cosmetic",
+      "context": "Plains of Eidolon post-release",
+      "rewards": [
+        "Vectis and Vectis Tekelu Skin"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "FR4G-TP",
       "category": "creator",
       "status": "unknown",
@@ -1767,6 +1910,27 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "FreeSword",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Weapon",
+      "context": "End of GHOULS: Part One comic",
+      "rewards": [
+        "Heat Sword and 5",
+        "000 Credits"
+      ],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -1943,6 +2107,28 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "hacksmith-bot",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Stuff",
+      "context": "TennoCon/2023",
+      "rewards": [
+        "Helios",
+        "Domestik Drone",
+        "3 Day Affinity Booster"
+      ],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -2438,6 +2624,29 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "KOUMEI-FHF8U",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2024-11-28",
+      "type": "Booster",
+      "context": "Part of Koumei and the Five Fates",
+      "rewards": [
+        "3-day Affinity Booster",
+        "Galatine",
+        "Tempo Royale",
+        "Uru Sugatra"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "Kr1ptonPlayer",
       "category": "creator",
       "status": "unknown",
@@ -2491,11 +2700,12 @@
       "firstSeenAt": "2026-12-09",
       "lastVerifiedAt": "2026-12-14",
       "catalogType": "items",
-      "type": "Display; Captura Scene",
-      "context": "Kullervo Prime promotional trailer",
+      "type": "Display and Captura scene",
+      "context": "Kullervo Prime Release",
       "rewards": [
         "Brothers In Arms Prime Display by Kirdy",
-        "Kullervo's Hold Captura Scene"
+        "Kullervo's Hold Captura Scene",
+        "Brothers In Arms Prime Display and Kullervo's Hold Scene"
       ]
     },
     {
@@ -3056,7 +3266,13 @@
         }
       ],
       "firstSeenAt": "2026-11-02",
-      "lastVerifiedAt": "2026-12-13"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Displays",
+      "context": "Movember 2026",
+      "rewards": [
+        "Movember Sirius And Orion Community Display Movember Shopkeep Moustache Display Frame Movember Tusker Moustache Display Frame Movember Master Moustache Display Frame"
+      ]
     },
     {
       "code": "MrRoadBlock",
@@ -3235,6 +3451,70 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "OldFriend",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Decoration and Booster",
+      "context": "The Sacrifice promo",
+      "rewards": [
+        "Orokin Tea Set decoration and a 3-day Affinity booster"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "OLDPEACE-QQKXJ",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2026-02-04",
+      "type": "Items",
+      "context": "The Old Peace promo",
+      "rewards": [
+        "Nikana",
+        "Nikana Dax Skin",
+        "Dax Portait"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "OLDPEACE-UAH6A",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2026-02-04",
+      "type": "Items",
+      "context": "The Old Peace promo",
+      "rewards": [
+        "Nikana",
+        "Nikana Dax Skin",
+        "Dax Portait"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "OOSIJ",
       "category": "creator",
       "status": "unknown",
@@ -3377,8 +3657,29 @@
       "type": "Decoration",
       "context": "",
       "rewards": [
-        "Golden Hand decoration"
+        "Golden Hand decoration",
+        "Adds Golden Hand decoration"
       ]
+    },
+    {
+      "code": "PCGamingShow2016",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Cosmetic",
+      "context": "PC Gaming Show 2016",
+      "rewards": [
+        "Dark Split-Sword Dulus Skin"
+      ],
+      "lastVerifiedAt": "2026-12-14"
     },
     {
       "code": "PherpLancer",
@@ -3478,7 +3779,13 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph; Decoration",
+      "context": "Pride Month 2022",
+      "rewards": [
+        "Pride 2022 Display & Glyph"
+      ]
     },
     {
       "code": "Pride2023",
@@ -3492,7 +3799,13 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph; Decoration",
+      "context": "Pride Month 2023",
+      "rewards": [
+        "Pride 2023 Display & Glyph"
+      ]
     },
     {
       "code": "Pride2025",
@@ -3506,7 +3819,15 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph; Decoration",
+      "context": "Pride Month 2025",
+      "rewards": [
+        "Pride Glyph IV",
+        "Pride Oro Decoration",
+        "Pride Qorvex Fusion Display"
+      ]
     },
     {
       "code": "Pride2026",
@@ -3675,7 +3996,8 @@
       "rewards": [
         "Display Glyph",
         "Bird 3 Floof",
-        "Conquera Glyph 7"
+        "Conquera Glyph 7",
+        "Bird 3 floof"
       ]
     },
     {
@@ -4296,6 +4618,66 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "SimarisCredits",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Booster",
+      "context": "TennoCon 2019",
+      "rewards": [
+        "3-Day Credit Booster"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "SimarisDisplay",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Decoration",
+      "context": "TennoCon 2019",
+      "rewards": [
+        "Simaris Orbiter Display"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "SimarisDucats",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Items",
+      "context": "TennoCon 2019",
+      "rewards": [
+        "500 Orokin Ducats"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "SkillUp",
       "category": "creator",
       "status": "unknown",
@@ -4383,6 +4765,46 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "SolarisUnited",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Sigil",
+      "context": "Update 24.0 (2018-11-08) launch",
+      "rewards": [
+        "Lift Together Sigil"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "SpaceNinja",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Platinum Discount",
+      "context": "",
+      "rewards": [
+        "One-time 20% Platinum discount"
+      ],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -4494,6 +4916,24 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Styanax",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Decoration",
+      "context": "Devstream 163",
+      "rewards": [],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "TacticalPotato",
       "category": "creator",
       "status": "unknown",
@@ -4577,6 +5017,90 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "TennoCon2022",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Items",
+      "context": "TennoCon/2022",
+      "rewards": [
+        "220",
+        "000 Credits",
+        "22 Riven Slivers",
+        "22",
+        "000 Kuva"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "TennoSkoom",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Items",
+      "context": "",
+      "rewards": [
+        "Eagle Mod Pack"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "TerminalBigFlip",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2018-11-12",
+      "type": "Cosmetic",
+      "context": "Solaris United ARG reward",
+      "rewards": [
+        "Pop! K-Drive Scrawl"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "TH3GR8D3SP41R",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Poster",
+      "context": "1999 ARG",
+      "rewards": [
+        "Warframe: 1999 On-Lyne Poster"
+      ],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -4802,6 +5326,26 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "TwoGrakata",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Boosters",
+      "context": "",
+      "rewards": [
+        "3-Day Credit Booster and 3-day Affinity Booster"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "UnrealYuki",
       "category": "creator",
       "status": "unknown",
@@ -4974,6 +5518,24 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "VoidCrystal",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Boosters",
+      "context": "",
+      "rewards": [],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "VoidFissureBR",
       "category": "creator",
       "status": "unknown",
@@ -5039,7 +5601,17 @@
         }
       ],
       "firstSeenAt": "2026-12-13",
-      "lastVerifiedAt": "2026-12-14"
+      "lastVerifiedAt": "2026-12-14",
+      "catalogType": "items",
+      "type": "Glyph, Decorations",
+      "context": "",
+      "rewards": [
+        "Voruna in Action Glyph",
+        "Steadfast Dynar Bust",
+        "Steadfast Lycath Bust",
+        "Steadfast Raksh Bust",
+        "Steadfast Ulfrun Bust"
+      ]
     },
     {
       "code": "VVhiteAngel",
@@ -5093,6 +5665,24 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "Warframe",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Boosters",
+      "context": "",
+      "rewards": [],
       "lastVerifiedAt": "2026-12-14"
     },
     {
@@ -5164,6 +5754,26 @@
       "lastVerifiedAt": "2026-12-14"
     },
     {
+      "code": "Wealth",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2020-05-25",
+      "type": "Boosters",
+      "context": "",
+      "rewards": [
+        "3-Day Credit Booster"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
       "code": "WealWest",
       "category": "creator",
       "status": "unknown",
@@ -5179,6 +5789,74 @@
         }
       ],
       "firstSeenAt": null,
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "WF-Death-Battle",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": null,
+      "type": "Items",
+      "context": "Death Battle crossover",
+      "rewards": [
+        "Excalibur Avalon Helmet",
+        "Excalibur In Action Glyph",
+        "Tenno Color Palette",
+        "Karak",
+        "and Prisma Skana"
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "WF-GCX-2021",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2021-08-21",
+      "type": "Items",
+      "context": "Gaming Community Expo 2021",
+      "rewards": [
+        "Thorac Syandana",
+        "Matisse Color Palette",
+        "and a 3-Day Affinity Booster ."
+      ],
+      "lastVerifiedAt": "2026-12-14"
+    },
+    {
+      "code": "WF-IRONMOUSE",
+      "sources": [
+        {
+          "name": "Warframe Wiki — Promo Codes",
+          "url": "https://wiki.warframe.com/w/Promo_Codes"
+        }
+      ],
+      "firstSeenAt": "2026-12-14",
+      "catalogType": "items",
+      "category": "temporary",
+      "status": "expired",
+      "expiresAt": "2025-12-31",
+      "type": "Items",
+      "context": "",
+      "rewards": [
+        "Daybreak Color Palette",
+        "Ghost Kuaka Floof",
+        "Awlspan Syandana"
+      ],
       "lastVerifiedAt": "2026-12-14"
     },
     {
