@@ -1058,16 +1058,16 @@
     };
 
     const CATEGORY_LABELS = {
-      en: { temporary: "Temporary Promo Codes", creator: "Content Creator Glyphs", community: "Community Glyphs", unclassified: "Needs Classification", expired: "Expired Promo Codes" },
-      zh: { temporary: "限时促销代码", creator: "内容创作者浮印", community: "社区浮印", unclassified: "待分类", expired: "已过期的促销代码" },
-      hi: { temporary: "अस्थायी प्रोमो कोड", creator: "कंटेंट क्रिएटर ग्लिफ़", community: "समुदाय ग्लिफ़", unclassified: "वर्गीकरण बाकी", expired: "समाप्त प्रोमो कोड" },
-      es: { temporary: "Códigos promocionales temporales", creator: "Glifos de creadores", community: "Glifos de la comunidad", unclassified: "Pendientes de clasificar", expired: "Códigos promocionales caducados" },
-      fr: { temporary: "Codes promotionnels temporaires", creator: "Glyphes de créateurs", community: "Glyphes communautaires", unclassified: "À classer", expired: "Codes promotionnels expirés" },
-      ar: { temporary: "أكواد ترويجية مؤقتة", creator: "رموز منشئي المحتوى", community: "رموز المجتمع", unclassified: "بانتظار التصنيف", expired: "أكواد ترويجية منتهية" },
-      bn: { temporary: "অস্থায়ী প্রোমো কোড", creator: "কনটেন্ট ক্রিয়েটর গ্লিফ", community: "কমিউনিটি গ্লিফ", unclassified: "শ্রেণিবিন্যাস বাকি", expired: "মেয়াদোত্তীর্ণ প্রোমো কোড" },
-      pt: { temporary: "Códigos promocionais temporários", creator: "Glifos de criadores de conteúdo", community: "Glifos da comunidade", unclassified: "Aguardando classificação", expired: "Códigos promocionais expirados" },
-      ru: { temporary: "Временные промокоды", creator: "Глифы авторов контента", community: "Глифы сообщества", unclassified: "Ожидает классификации", expired: "Истёкшие промокоды" },
-      ja: { temporary: "期間限定プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", unclassified: "未分類", expired: "期限切れのプロモコード" }
+      en: { temporary: "Temporary Promo Codes", permanent: "Permanent Promo Codes", creator: "Content Creator Glyphs", community: "Community Glyphs", expired: "Expired Promo Codes" },
+      zh: { temporary: "限时促销代码", permanent: "长期有效促销代码", creator: "内容创作者浮印", community: "社区浮印", expired: "已过期的促销代码" },
+      hi: { temporary: "अस्थायी प्रोमो कोड", permanent: "स्थायी प्रोमो कोड", creator: "कंटेंट क्रिएटर ग्लिफ़", community: "समुदाय ग्लिफ़", expired: "समाप्त प्रोमो कोड" },
+      es: { temporary: "Códigos promocionales temporales", permanent: "Códigos promocionales permanentes", creator: "Glifos de creadores", community: "Glifos de la comunidad", expired: "Códigos promocionales caducados" },
+      fr: { temporary: "Codes promotionnels temporaires", permanent: "Codes promotionnels permanents", creator: "Glyphes de créateurs", community: "Glyphes communautaires", expired: "Codes promotionnels expirés" },
+      ar: { temporary: "أكواد ترويجية مؤقتة", permanent: "أكواد ترويجية دائمة", creator: "رموز منشئي المحتوى", community: "رموز المجتمع", expired: "أكواد ترويجية منتهية" },
+      bn: { temporary: "অস্থায়ী প্রোমো কোড", permanent: "স্থায়ী প্রোমো কোড", creator: "কনটেন্ট ক্রিয়েটর গ্লিফ", community: "কমিউনিটি গ্লিফ", expired: "মেয়াদোত্তীর্ণ প্রোমো কোড" },
+      pt: { temporary: "Códigos promocionais temporários", permanent: "Códigos promocionais permanentes", creator: "Glifos de criadores de conteúdo", community: "Glifos da comunidade", expired: "Códigos promocionais expirados" },
+      ru: { temporary: "Временные промокоды", permanent: "Постоянные промокоды", creator: "Глифы авторов контента", community: "Глифы сообщества", expired: "Истёкшие промокоды" },
+      ja: { temporary: "期間限定プロモコード", permanent: "常設プロモコード", creator: "コンテンツクリエイターのグリフ", community: "コミュニティグリフ", expired: "期限切れのプロモコード" }
     };
 
     const CATALOG_UI_LABELS = {
@@ -1146,7 +1146,7 @@
       const records = data.records;
       const codes = records.map(item => item && typeof item.code === 'string' ? item.code.trim() : '');
       const normalized = codes.map(code => code.toLowerCase());
-      const validCategories = new Set(['temporary', 'creator', 'community', 'unclassified']);
+      const validCategories = new Set(['temporary', 'permanent', 'creator', 'community']);
       if (codes.length < 264 || codes.some(code => !code) || new Set(normalized).size !== codes.length || records.some(item => !validCategories.has(item.category))) {
         throw new Error('Catalog validation failed.');
       }
@@ -1613,7 +1613,7 @@
           && /^\d{4}-\d{2}-\d{2}$/.test(record.expiresAt)
           && record.expiresAt < todayUTC)
       );
-      const categoryOrder = ["temporary", "creator", "community", "unclassified", "expired"];
+      const categoryOrder = ["temporary", "permanent", "creator", "community", "expired"];
 
       categoryOrder.forEach(category => {
         const categoryRecords = filtered.filter(record => category === "expired"
