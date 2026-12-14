@@ -4,7 +4,8 @@
 
 - [x] Catálogo estruturado em JSON, com histórico de códigos e prevenção contra duplicatas.
 - [x] Atualização automática a partir das fontes públicas da Warframe Wiki.
-- [x] Separação entre códigos promocionais temporários, Content Creator Glyphs e Community Glyphs.
+- [x] Separação entre códigos promocionais temporários, permanentes, Content Creator Glyphs e Community Glyphs.
+- [x] Códigos promocionais sem prazo de expiração confirmado classificados como permanentes e exibidos logo após os temporários.
 - [x] Códigos temporários ativos no topo, ordenados pela data de expiração conhecida mais próxima.
 - [x] Preservação dos códigos expirados no histórico.
 - [x] Data da última verificação e links oficiais de resgate.
