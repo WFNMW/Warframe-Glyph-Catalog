@@ -149,5 +149,5 @@ Nenhuma outra mudança de interface foi priorizada. Novas ideias serão registra
 - [x] Adicionar testes offline para datas de ontem/hoje/amanhã, ausência sem data, reativação e conflito entre as tabelas em ordem invertida.
 - [x] Expandir o smoke test Chromium para verificar códigos vencidos, data de hoje, data futura e códigos sem data anunciada.
 - [x] Manter `index.html` e `Warframe Glyph Catalog.html` idênticos.
-- [ ] Executar todos os testes e a coleta real da Wiki no workflow de PR antes do merge.
+- [x] Executar todos os testes, o smoke test Chromium e a coleta real da Wiki no workflow de PR antes do merge.
 - [ ] Confirmar validação, coleta e publicação completas no workflow pós-merge.
