@@ -64,20 +64,20 @@ def _promo_page(
 
 
 def _glyph_page(*, creators: tuple[str, ...] = (), community: tuple[str, ...] = ()) -> str:
-    parts = ["<h2>Community Glyphs</h2>", "<h3>Community Promo Codes</h3>"]
-    if community:
-        parts.append("<ul>")
-        parts.extend(
-            f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
-            for code in community
-        )
-        parts.append("</ul>")
-    parts.append("<h2>Creator Glyphs</h2>")
+    parts = ["<h2>Creator Glyphs</h2>"]
     if creators:
         parts.append("<ul>")
         parts.extend(
             f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
             for code in creators
+        )
+        parts.append("</ul>")
+    parts.append("<h3>Community Glyphs</h3>")
+    if community:
+        parts.append("<ul>")
+        parts.extend(
+            f'<li><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></li>'
+            for code in community
         )
         parts.append("</ul>")
     return "".join(parts)
@@ -280,6 +280,76 @@ class UpdaterFixtureTests(unittest.TestCase):
             "https://www.warframe.com/promocode?code=FreshCommunityCode",
             page.creator_links,
         )
+
+    def test_creator_community_subsection_extracts_only_structured_code_links(self) -> None:
+        html = """
+        <h2>Community Glyphs</h2>
+        <ul><li><a href="/w/TopLevelCommunityGlyph">TopLevelCommunityGlyph</a></li></ul>
+        <h2>Creator Glyphs</h2>
+        <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
+        <h3>Community Glyphs</h3>
+        <p>The following glyphs are for the various warframe communities.</p>
+        <a href="https://wiki.warframe.com/w/File:WarframeWikiGlyph.png"></a>
+        <a href="https://warframe.com/promocode?code=BrazilCommunityDiscord">BrazilCommunityDiscord</a>
+        <a href="https://wiki.warframe.com/w/File:BRDiscordGlyph.png"></a>
+        <a href="https://warframe.com/promocode?code=WarframeWiki">WarframeWiki</a>
+        <a href="https://warframe.com/promocode?code=ConclaveDiscord">ConclaveDiscord</a>
+        <a href="https://wiki.warframe.com/w/File:FRCommunityDiscordGlyph.png"></a>
+        <a href="https://wiki.warframe.com/w/File:GermanDiscordGlyphW26.png"></a>
+        <a href="https://warframe.com/promocode?code=GermanCommunityDiscord">GermanCommunityDiscord</a>
+        <a href="https://wiki.warframe.com/w/File:KoreanCommunityDiscordGlyph.png"></a>
+        <a href="https://wiki.warframe.com/w/File:RedditGlyphW11.png"></a>
+        <a href="https://warframe.com/promocode?code=r/warframe">r/warframe</a>
+        <a href="https://wiki.warframe.com/w/File:WarframeRunwayGlyph.png"></a>
+        <a href="https://warframe.com/promocode?code=WarframeRunway">WarframeRunway</a>
+        <a href="https://wiki.warframe.com/w/File:WarframeCommunityDiscordGlyphW9.png"></a>
+        <a href="https://warframe.com/promocode?code=WarframeCommunityDiscord">WarframeCommunityDiscord</a>
+        <a href="https://evil.example/promocode?code=FakeCommunityCode">FakeCommunityCode</a>
+        """
+        page = update_catalog.parse_wiki_document(html)
+        self.assertEqual(
+            set(page.community_codes),
+            set(update_catalog.COMMUNITY_CODE_FALLBACKS),
+        )
+        self.assertNotIn(
+            "https://wiki.warframe.com/w/FixtureCreator",
+            page.community_links,
+        )
+        self.assertIn(
+            "https://www.warframe.com/promocode?code=FixtureCreator",
+            page.creator_links,
+        )
+        self.assertNotIn(
+            "https://wiki.warframe.com/w/TopLevelCommunityGlyph",
+            page.community_links,
+        )
+        self.assertNotIn(
+            "https://evil.example/promocode?code=FakeCommunityCode",
+            page.community_links,
+        )
+        self.assertNotIn(
+            "https://wiki.warframe.com/w/File:WarframeWikiGlyph.png",
+            page.community_links,
+        )
+
+        today = dt.datetime.now(dt.timezone.utc).date()
+        future = (today + dt.timedelta(days=7)).isoformat()
+        promo = _promo_page(
+            active=(("CurrentTemporary", f"{today.isoformat()} to {future}"),)
+        )
+        catalog, history = self.run_update(_large_baseline(), promo, html)
+        by_code = {item["code"]: item for item in catalog["records"]}
+        self.assertEqual(
+            history["events"][0]["verifiedCommunityCodes"],
+            sorted(update_catalog.COMMUNITY_CODE_FALLBACKS, key=str.casefold),
+        )
+        for code in update_catalog.COMMUNITY_CODE_FALLBACKS:
+            self.assertEqual(by_code[code]["category"], "community")
+            self.assertEqual(by_code[code]["lastVerifiedAt"], today.isoformat())
+            self.assertIn(
+                {"name": "Warframe Wiki — Glyph / Community Glyphs", "url": update_catalog.GLYPH_URL},
+                by_code[code]["sources"],
+            )
 
     def test_community_parser_does_not_infer_codes_from_unstructured_page_text(self) -> None:
         html = """

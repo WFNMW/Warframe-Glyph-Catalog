@@ -116,6 +116,21 @@ class WikiPageParser(HTMLParser):
         self.headings: set[str] = set()
         self.table_headers_by_section: dict[str, list[list[str]]] = {}
 
+    def in_creator_community_code_section(self) -> bool:
+        """The promo-code list is the Community Glyphs subsection under Creator Glyphs.
+
+        The separate top-level Community Glyphs section documents purchasable packs
+        and contains unrelated edit, price, and navigation links.
+        """
+        return (
+            bool(self.heading_stack)
+            and self.heading_stack[-1][1] == "community glyphs"
+            and any(
+                level == 2 and title == "creator glyphs"
+                for level, title in self.heading_stack[:-1]
+            )
+        )
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_dict = dict(attrs)
         if tag in {"h2", "h3", "h4"}:
@@ -136,14 +151,17 @@ class WikiPageParser(HTMLParser):
             self.cell_links = []
         elif tag == "a":
             section_titles = [title for _, title in self.heading_stack]
-            in_community_section = any("community glyph" in title for title in section_titles)
+            in_community_code_section = self.in_creator_community_code_section()
             href = attrs_dict.get("href")
             if href:
                 full_url = urllib.parse.urljoin("https://wiki.warframe.com", href)
-                if any("creator glyph" in title for title in section_titles):
+                if in_community_code_section:
+                    community_code = code_from_link(full_url)
+                    if community_code:
+                        self.community_links.append(full_url)
+                        self.community_codes.append(community_code)
+                elif any("creator glyph" in title for title in section_titles):
                     self.creator_links.append(full_url)
-                elif in_community_section:
-                    self.community_links.append(full_url)
                 if self.in_cell:
                     self.cell_links.append(full_url)
 
@@ -189,10 +207,6 @@ class WikiPageParser(HTMLParser):
             self.heading_buffer.append(data)
         if self.in_cell:
             self.cell_buffer.append(data)
-        # The Community Glyph page contains navigation, prose, template tokens,
-        # and layout fragments alongside its actual list. Do not interpret raw
-        # text nodes as promo codes. Only validated official redemption URLs
-        # are dynamically trusted; known entries remain available via fallback.
 
 
 def parse_wiki_document(html_text: str) -> ParsedWikiPage:
@@ -680,6 +694,14 @@ def main() -> None:
         "markedExpired": sorted(set(expirations), key=str.casefold),
         "removedNonGlyph": sorted(set(removed_non_glyphs), key=str.casefold),
         "removedInvalidCommunityLabels": sorted(set(removed_community_labels), key=str.casefold),
+        "verifiedCommunityCodes": sorted(
+            (
+                community_code_by_fold[folded]
+                for folded in dynamically_verified_community_folds
+                if folded in verified_community_folds
+            ),
+            key=str.casefold,
+        ),
         "totalRecords": len(records),
     }
     history.setdefault("events", []).insert(0, event)

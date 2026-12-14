@@ -42,24 +42,19 @@ assert code_from_cell({"text": "FakeCode", "links": ["https://evil.example/x?cod
 
 community_fixture = """
 <h2>Community Glyphs</h2>
-<h3>Community Promo Codes</h3>
-<p>FixtureCommunityText</p>
-<div><span>FixtureCommunityNested</span></div>
-<ul>
-  <li><a href="/w/edit">edit</a></li>
-  <li><a href="/w/Market">Market</a></li>
-  <li><a href="/w/Platinum">Platinum</a></li>
-  <li><a href="https://www.warframe.com/promocode?code=FixtureCommunity">FixtureCommunity</a></li>
-</ul>
+<ul><li><a href="/w/TopLevelCommunityNoise">TopLevelCommunityNoise</a></li></ul>
 <h2>Creator Glyphs</h2>
 <ul><li><a href="https://www.warframe.com/promocode?code=FixtureCreator">FixtureCreator</a></li></ul>
+<h3>Community Glyphs</h3>
+<a href="https://wiki.warframe.com/w/File:CommunityGlyph.png"></a>
+<a href="https://www.warframe.com/promocode?code=FixtureCommunity">FixtureCommunity</a>
 """
 community_page = parse_wiki_document(community_fixture)
 assert "community glyphs" in community_page.headings
 assert "creator glyphs" in community_page.headings
 assert any("code=FixtureCommunity" in link for link in community_page.community_links)
-assert community_page.community_codes == [], "Arbitrary Wiki text must not be inferred as promo codes"
-assert not ({"edit", "Market", "Platinum"} & set(community_page.community_codes))
+assert set(community_page.community_codes) == {"FixtureCommunity"}
+assert "TopLevelCommunityNoise" not in community_page.community_codes
 assert not any("code=FixtureCommunity" in link for link in community_page.creator_links)
 assert any("code=FixtureCreator" in link for link in community_page.creator_links)
 assert not any("code=FixtureCreator" in link for link in community_page.community_links)
