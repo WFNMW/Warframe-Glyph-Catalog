@@ -162,6 +162,8 @@ def main() -> None:
             assert page.locator("#stats").locator("xpath=..").get_attribute("class") == "header-meta"
             assert page.locator("#lastUpdated").locator("xpath=..").get_attribute("class") == "header-meta"
             assert page.locator("#categoryStepper").locator("xpath=..").get_attribute("class") == "controls-bar"
+            assert page.locator("#currentCategory").get_attribute("aria-live") == "polite"
+            assert page.locator("#currentCategory").get_attribute("class") == "category-stepper-current"
 
             language_count = page.locator("#langSelect option").count()
             assert language_count == 10, f"Expected 10 languages, found {language_count}"
@@ -195,6 +197,9 @@ def main() -> None:
                       });
                       const search = document.querySelector('#search').getBoundingClientRect();
                       const language = document.querySelector('#langSelect').getBoundingClientRect();
+                      const controls = document.querySelector('.controls-bar');
+                      const controlsRect = controls.getBoundingClientRect();
+                      const controlsStyle = getComputedStyle(controls);
                       const stepper = document.querySelector('#categoryStepper').getBoundingClientRect();
                       const button = document.querySelector('#previousCategory');
                       return {
@@ -210,8 +215,19 @@ def main() -> None:
                         languageBottom: language.bottom,
                         stepperTop: stepper.top,
                         stepperBottom: stepper.bottom,
+                        stepperRight: stepper.right,
+                        controlsInnerRight: controlsRect.right
+                          - parseFloat(controlsStyle.borderRightWidth)
+                          - parseFloat(controlsStyle.paddingRight),
                         buttonBorderRadius: getComputedStyle(button).borderRadius,
-                        stepperDisplay: getComputedStyle(document.querySelector('#categoryStepper')).display
+                        stepperDisplay: getComputedStyle(document.querySelector('#categoryStepper')).display,
+                        categoryLabelPosition: getComputedStyle(document.querySelector('#currentCategory')).position,
+                        categoryLabelWidth: document.querySelector('#currentCategory').getBoundingClientRect().width,
+                        categoryLabelHeight: document.querySelector('#currentCategory').getBoundingClientRect().height,
+                        stepperButtons: [...document.querySelectorAll('#categoryStepper button')].map(el => ({
+                          left: el.getBoundingClientRect().left,
+                          right: el.getBoundingClientRect().right
+                        }))
                       };
                     }""")
                     assert metrics["documentWidth"] <= width + 1, (
@@ -219,6 +235,9 @@ def main() -> None:
                     )
                     assert not metrics["overflow"], (
                         f"{language} at {width}px: component overflow {metrics}"
+                    )
+                    assert abs(metrics["stepperRight"] - metrics["controlsInnerRight"]) <= 2, (
+                        f"{language} at {width}px: category arrows are not at the far right edge of the floating bar: {metrics}"
                     )
                     if width <= 640:
                         assert metrics["searchBottom"] <= metrics["languageTop"] + 2, (
@@ -229,6 +248,18 @@ def main() -> None:
                         )
                     assert metrics["buttonBorderRadius"] == "9px", (
                         f"{language} at {width}px: category arrows are not square-style buttons: {metrics}"
+                    )
+                    assert metrics["categoryLabelPosition"] == "absolute", (
+                        f"{language} at {width}px: category label is still in the visual layout: {metrics}"
+                    )
+                    assert metrics["categoryLabelWidth"] <= 1 and metrics["categoryLabelHeight"] <= 1, (
+                        f"{language} at {width}px: category label still occupies visible layout space: {metrics}"
+                    )
+                    assert len(metrics["stepperButtons"]) == 2, (
+                        f"{language} at {width}px: expected only the two navigation arrows: {metrics}"
+                    )
+                    assert metrics["stepperButtons"][1]["left"] - metrics["stepperButtons"][0]["right"] <= 8, (
+                        f"{language} at {width}px: category arrows are not directly adjacent: {metrics}"
                     )
 
             assert page.locator("#list article.card").count() == EXPECTED_COUNT
@@ -248,7 +279,7 @@ def main() -> None:
             next_button = page.locator("#nextCategory")
             current_category = page.locator("#currentCategory")
             assert stepper.is_visible(), "Category stepper is not visible when multiple sections exist"
-            assert current_category.inner_text().strip() == "Temporary Promo Codes"
+            assert (current_category.text_content() or "").strip() == "Temporary Promo Codes"
             assert previous_button.is_disabled(), "Previous arrow should be disabled at the first category"
             assert not next_button.is_disabled(), "Next arrow should be enabled at the first category"
             next_button.click()
@@ -291,7 +322,8 @@ def main() -> None:
             browser.close()
             print(
                 f"Browser smoke test passed: {EXPECTED_COUNT} cards, 10 languages, "
-                "up/down category arrows, back-to-top, desktop 1440px and mobile 375px/320px, search, no JS errors."
+                "two visible category arrows with screen-reader-only active category, "
+                "back-to-top, desktop 1440px and mobile 375px/320px, search, no JS errors."
             )
     finally:
         server.shutdown()
