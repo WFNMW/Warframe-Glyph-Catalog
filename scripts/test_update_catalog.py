@@ -83,6 +83,44 @@ def _glyph_page(*, creators: tuple[str, ...] = (), community: tuple[str, ...] = 
     return "".join(parts)
 
 
+def _item_promo_row(
+    code: str,
+    *,
+    reward_type: str,
+    rewards: str,
+    dates: str = "",
+    context: str = "",
+) -> str:
+    return (
+        "<tr>"
+        f'<td><a href="https://www.warframe.com/promocode?code={quote(code)}">{code}</a></td>'
+        f"<td>{reward_type}</td><td>{context}</td><td>{dates}</td>"
+        f"<td>{rewards}</td><td></td></tr>"
+    )
+
+
+def _item_promo_page(
+    active: tuple[tuple[str, str, str, str, str], ...] = (),
+    inactive: tuple[tuple[str, str, str, str, str], ...] = (),
+) -> str:
+    headers = (
+        "<thead><tr><th>Code</th><th>Type</th><th>Context</th>"
+        "<th>Dates Active</th><th>Reward(s)</th><th>References</th></tr></thead><tbody>"
+    )
+    active_rows = "".join(
+        _item_promo_row(code, reward_type=kind, context=context, dates=dates, rewards=rewards)
+        for code, kind, context, dates, rewards in active
+    )
+    inactive_rows = "".join(
+        _item_promo_row(code, reward_type=kind, context=context, dates=dates, rewards=rewards)
+        for code, kind, context, dates, rewards in inactive
+    )
+    return (
+        "<h2>Active Codes</h2><table>" + headers + active_rows + "</tbody></table>"
+        + "<h2>Inactive Codes</h2><table>" + headers + inactive_rows + "</tbody></table>"
+    )
+
+
 def _record(code: str, *, category: str = "creator", status: str = "unknown",
             expires_at: str | None = None) -> dict:
     return {
@@ -477,12 +515,92 @@ class UpdaterFixtureTests(unittest.TestCase):
         self.assertNotIn("CARRYTHEFIRE", {
             item["code"] for item in catalog["records"] if item["category"] == "community"
         }, "A global Promo Codes entry must remain permanent even if it appears under Community Glyphs")
-        self.assertNotIn("parvos", updated)
+        self.assertEqual(updated["parvos"]["catalogType"], "items")
+        self.assertEqual(updated["parvos"]["category"], "permanent")
+        self.assertEqual(updated["parvos"]["rewards"], [])
         self.assertEqual(updated["freshcommunitycode"]["category"], "community")
         self.assertEqual(
             history["events"][0]["removedNonGlyph"],
             ["Parvos"],
         )
+
+    def test_item_reward_extractor_handles_temporary_permanent_expired_and_mixed_codes(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        page = update_catalog.parse_wiki_document(_item_promo_page(
+            active=(
+                ("KULLERVO-PRIME", "Display; Captura Scene", "Kullervo Prime", "2026-12-09 to 2026-12-31",
+                 "Brothers In Arms Prime Display, Kullervo's Hold Captura Scene"),
+                ("Parvos", "Decoration", "", "", "Adds Golden Hand decoration"),
+                ("Pride2026", "Glyph; Displays", "Pride Year 2026", "2026-07-01 to 2027-05-31",
+                 "Pride Lotus Symbol Glyph, Pride Frame Display, Pride Qorvex Fusion Display"),
+            ),
+            inactive=(
+                ("QTCC10kBundle", "Glyph; Decoration", "Quest to Conquer Cancer", "",
+                 "Display Glyph, Bird 3 Floof, Conquera Glyph 7"),
+            ),
+        ))
+        records: list[dict] = []
+        verified = update_catalog.update_item_records(page, records, {}, today)
+        by_code = {item["code"]: item for item in records}
+
+        self.assertEqual(verified, {"kullervo-prime", "parvos", "pride2026", "qtcc10kbundle"})
+        self.assertEqual(by_code["KULLERVO-PRIME"]["category"], "temporary")
+        self.assertEqual(by_code["KULLERVO-PRIME"]["expiresAt"], "2026-12-31")
+        self.assertEqual(by_code["KULLERVO-PRIME"]["rewards"], [
+            "Brothers In Arms Prime Display", "Kullervo's Hold Captura Scene"
+        ])
+        self.assertEqual(by_code["Parvos"]["category"], "permanent")
+        self.assertEqual(by_code["Parvos"]["rewards"], ["Adds Golden Hand decoration"])
+        self.assertEqual(by_code["Pride2026"]["category"], "temporary")
+        self.assertEqual(by_code["Pride2026"]["rewards"], [
+            "Pride Lotus Symbol Glyph", "Pride Frame Display", "Pride Qorvex Fusion Display"
+        ])
+        self.assertEqual(by_code["QTCC10kBundle"]["status"], "expired")
+        self.assertEqual(by_code["QTCC10kBundle"]["category"], "temporary")
+        self.assertEqual(by_code["QTCC10kBundle"]["catalogType"], "items")
+
+    def test_item_reward_extractor_keeps_pure_glyph_codes_in_glyph_category(self) -> None:
+        self.assertFalse(update_catalog.is_item_reward_row("Glyph", "Special Effect Glyph"))
+        self.assertFalse(update_catalog.is_item_reward_row("Glyph", "Golden Parvos Glyph"))
+        self.assertTrue(update_catalog.is_item_reward_row(
+            "Glyph; Displays",
+            "Pride Lotus Symbol Glyph, Pride Frame Display",
+        ))
+        self.assertTrue(update_catalog.is_item_reward_row("Decoration", "Golden Hand decoration"))
+
+    def test_item_code_cell_can_contain_multiple_official_codes(self) -> None:
+        cell = {
+            "text": "OLDPEACE-QQKXJ OLDPEACE-UAH6A",
+            "links": [
+                "https://www.warframe.com/promocode?code=OLDPEACE-QQKXJ",
+                "https://www.warframe.com/promocode?code=OLDPEACE-UAH6A",
+            ],
+        }
+        self.assertEqual(
+            update_catalog.codes_from_cell(cell),
+            ["OLDPEACE-QQKXJ", "OLDPEACE-UAH6A"],
+        )
+        self.assertEqual(
+            update_catalog.split_reward_items("Nikana, Nikana Dax Skin, Dax Portrait"),
+            ["Nikana", "Nikana Dax Skin", "Dax Portrait"],
+        )
+
+    def test_item_reward_extraction_rejects_truncated_existing_set(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        old_records = [
+            {
+                "code": code, "catalogType": "items", "category": "temporary",
+                "status": "active", "expiresAt": None, "rewards": [],
+                "sources": [{"name": "Wiki", "url": update_catalog.PROMO_URL}],
+            }
+            for code in ("KnownItemA", "KnownItemB", "KnownItemC", "KnownItemD")
+        ]
+        by_code = {item["code"].casefold(): item for item in old_records}
+        page = update_catalog.parse_wiki_document(_item_promo_page(
+            active=(("KnownItemA", "Decoration", "", "", "A decoration"),)
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Item-code extraction appears truncated"):
+            update_catalog.update_item_records(page, old_records, by_code, today)
 
     def test_truncated_creator_source_is_rejected_against_previous_catalog(self) -> None:
         today = dt.datetime.now(dt.timezone.utc).date()
